@@ -1,28 +1,31 @@
-# SPA Academy — Mobile App
+# SPA Academy — Flutter Mobile App
 
-SPA Academy is being developed as a **Flutter mobile application** for Android and iOS. The repository now contains the Flutter package configuration and the first Arabic, right-to-left mobile dashboard.
+SPA Academy is a Flutter mobile learning application targeting Android and iOS. The repository contains the Dart application UI, package manifest, tests, and CI configuration.
 
-## Mobile app source
+## Source files
 
-- `pubspec.yaml` — Flutter package and dependencies
-- `lib/main.dart` — mobile UI, dashboard, course cards, progress display, and bottom navigation
+- `lib/main.dart` — Arabic RTL mobile dashboard and navigation.
+- `pubspec.yaml` — Flutter package configuration.
+- `test/widget_test.dart` — dashboard smoke test.
+- `.github/workflows/flutter-checks.yml` — CI analysis, tests, and Android debug build.
+- `docs/PROJECT_STATUS.md` — implemented scope and remaining work.
 
-## Run with Flutter
+## Run locally
 
-1. Install the Flutter SDK and Android Studio (Android) or Xcode (iOS).
-2. From the repository root, run:
-
-   ```sh
-   flutter pub get
-   flutter run
-   ```
-
-To generate platform runner folders if they are not present yet:
+Install Flutter SDK and Android Studio, then from the repository root:
 
 ```sh
 flutter create . --platforms=android,ios
+flutter pub get
+flutter run
+```
+
+For Android CI/build, the workflow generates the Android runner files before analysis and build. To build locally after platform generation:
+
+```sh
+flutter build apk --debug
 ```
 
 ## Current stage
 
-This is the initial mobile UI foundation, not a finished learning platform. The displayed courses, progress, and weekly activity are sample data. Navigation screens and real course content, accounts, backend services, and persistence still need implementation. The Flutter app has not yet been built or tested on a device in this environment.
+This is an initial mobile UI foundation. Course names, progress, and weekly activity are sample data. Authentication, actual lesson content, backend/database, persistence, complete secondary screens, app branding assets, and release signing remain to be implemented. The project should be considered build-verified only after the GitHub Actions workflow passes.
