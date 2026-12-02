@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/material.dart';
 
 void main() => runApp(const SpaAcademyApp());
@@ -114,7 +116,7 @@ class _AcademyHomeState extends State<AcademyHome> {
     final icons = [Icons.language_rounded, Icons.menu_book_rounded, Icons.forum_rounded];
     final progress = double.parse(c[3]);
     return Container(padding: const EdgeInsets.all(14), decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)), child: Row(children: [
-      Container(width: 52, height: 52, decoration: BoxDecoration(color: colors[index].withOpacity(.11), borderRadius: BorderRadius.circular(16)), child: Icon(icons[index], color: colors[index], size: 26)),
+      Container(width: 52, height: 52, decoration: BoxDecoration(color: colors[index].withValues(alpha: .11), borderRadius: BorderRadius.circular(16)), child: Icon(icons[index], color: colors[index], size: 26)),
       const SizedBox(width: 12),
       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(c[0], style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: ink)),
@@ -202,12 +204,6 @@ class _AcademyHomeState extends State<AcademyHome> {
       Text(title, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: ink)), const SizedBox(height: 3), Text(subtitle, style: const TextStyle(fontSize: 10, color: Color(0xFF8792A5))),
     ])), const Icon(Icons.chevron_left_rounded, color: Color(0xFF9AA5B5)),
   ])))));
-
-  Widget _placeholder(String title) => Padding(padding: const EdgeInsets.all(22), child: Container(padding: const EdgeInsets.all(25), decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(22)), child: Column(children: [
-    const Icon(Icons.auto_stories_rounded, color: blue, size: 44), const SizedBox(height: 12),
-    Text(title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: ink)), const SizedBox(height: 7),
-    const Text('سيتم إضافة محتوى هذا القسم في مراحل التطوير القادمة.', textAlign: TextAlign.center, style: TextStyle(color: Color(0xFF8792A5), height: 1.6)),
-  ])));
 
   Widget _bottomNav(List<String> labels) {
     const icons = [
