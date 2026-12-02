@@ -31,6 +31,7 @@ Supporting implementation:
 Important limitations:
 - User, course, vocabulary, and related records are sample/in-memory data.
 - Login/signup is not backed by configured production authentication.
+- The native login screen is explicitly labelled as a **demo preview**. Its role selector only switches prototype screens; it does not authenticate users or grant real permissions.
 - Gemini calls require valid runtime configuration and network access; no API key should be committed.
 - Firebase project configuration and production App Check provider setup need verification.
 - Role-based screens are not a substitute for server-side authorization.
@@ -50,6 +51,13 @@ The Flutter app is an independent UI client and currently uses sample data.
 
 - `.github/workflows/flutter-checks.yml`: Flutter dependency resolution, analysis, widget tests, Android debug APK build, and artifact upload (`spa-academy-debug-apk`).
 - `.github/workflows/android-native-checks.yml`: native Android unit tests, Gradle debug APK build, and artifact upload (`spa-academy-native-debug-apk`).
+
+**Verified successful run on 2026-12-02, commit `40714484d63cd8f84be53160aa0f8aa194acff60`:**
+- Native Android run: [46934824755](https://github.com/meteo2026net-oss/spa-academy/actions/runs/46934824755) — unit tests, debug APK build, and artifact upload succeeded.
+- Flutter run: [46934824765](https://github.com/meteo2026net-oss/spa-academy/actions/runs/46934824765) — dependency resolution, analyze, widget tests, debug APK build, and artifact upload succeeded.
+- Native artifact: `spa-academy-native-debug-apk`, 22,458,795 bytes, SHA-256 `de280f81b339d90f82348c66f294d1b011aba623647f01ab4b25ba8b813379b1`.
+- Flutter artifact: `spa-academy-debug-apk`, 69,850,563 bytes, SHA-256 `5f55b74453d8638a15fb08da8ec3e8a79dca325dbfc55196a8880b4bd551222e`.
+- Both artifacts expire on 2027-03-02. Download them from the Artifacts section of the linked workflow runs.
 
 The native Android workflow uses JDK 17 and Gradle 9.3.1. It is triggered when native Android or Gradle files change.
 
