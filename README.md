@@ -1,13 +1,10 @@
 # SPA Academy — Mobile Learning Platform
 
-SPA Academy is an Arabic-first learning platform repository containing two mobile client implementations:
+SPA Academy is an Arabic-first mobile learning platform. **Flutter is the canonical application and the only active product-development client**, located in `lib/` with widget tests in `test/`.
 
-- **Native Android:** Kotlin + Jetpack Compose in `app/`.
-- **Flutter client:** Dart UI in `lib/`, with widget tests in `test/`.
+The former Kotlin + Jetpack Compose implementation remains under `app/` as a legacy Android prototype for reference. It is not the canonical client and must not be treated as a second active product implementation.
 
-The repository currently preserves both implementations. They are separate clients, not a shared cross-platform codebase. The native Android app is the richer role-based prototype; the Flutter client is a separate UI foundation.
-
-## Native Android app
+## Legacy native Android prototype
 
 The Kotlin/Compose application includes these screen flows:
 
@@ -35,9 +32,9 @@ gradle :app:assembleDebug
 
 The native Android CI workflow runs the unit tests and creates a debug APK. Its artifact is named `spa-academy-native-debug-apk`.
 
-## Flutter client
+## Primary Flutter application
 
-The Flutter client currently provides:
+The primary Flutter application currently provides:
 
 - Arabic RTL dashboard and learning summary.
 - Courses list and sample course detail.
@@ -71,6 +68,6 @@ GitHub Actions runs Flutter analysis, widget tests, and an Android debug build. 
 
 ## Current product maturity
 
-This repository contains working UI prototypes and CI build pipelines, not yet a production learning service. Course/user data is currently sample/local state. Real authentication, persistent database, curriculum/media delivery, enrollment/payment rules, role authorization, progress synchronization, accessibility review, release signing, and store release still require implementation and verification.
+The Flutter application currently contains a working UI prototype and CI build pipeline, not yet a production learning service. Course/user data is currently sample/local state. Real authentication, persistent database, curriculum/media delivery, enrollment/payment rules, role authorization, progress synchronization, accessibility review, release signing, and store release still require implementation and verification.
 
 See [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) for the tracked status and next milestones. For Firebase, App Check, Gemini configuration, and secret handling, see [docs/CONFIGURATION_AND_SECRETS.md](docs/CONFIGURATION_AND_SECRETS.md).
