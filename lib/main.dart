@@ -210,10 +210,66 @@ class _AcademyHomeState extends State<AcademyHome> {
   ])));
 
   Widget _bottomNav(List<String> labels) {
-    const icons = [Icons.home_rounded, Icons.play_circle_outline_rounded, Icons.explore_outlined, Icons.person_outline_rounded];
-    return Container(decoration: const BoxDecoration(color: Colors.white, boxShadow: [BoxShadow(color: Color(0x0A17243A), blurRadius: 16, offset: Offset(0, -3))]), child: SafeArea(top: false, child: Padding(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7), child: Row(children: List.generate(4, (i) => Expanded(child: InkWell(borderRadius: BorderRadius.circular(14), onTap: () => setState(() => selected = i), child: Padding(padding: const EdgeInsets.symmetric(vertical: 6), child: Column(mainAxisSize: MainAxisSize.min, children: [
-      Icon(icons[i], size: 22, color: selected == i ? blue : const Color(0xFF9AA5B5)), const SizedBox(height: 4),
-      Text(labels[i], style: TextStyle(fontSize: 10, fontWeight: selected == i ? FontWeight.w800 : FontWeight.w500, color: selected == i ? blue : const Color(0xFF9AA5B5))),
-    ]))))))));)
+    const icons = [
+      Icons.home_rounded,
+      Icons.play_circle_outline_rounded,
+      Icons.explore_outlined,
+      Icons.person_outline_rounded,
+    ];
+    return Container(
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        boxShadow: [
+          BoxShadow(
+            color: Color(0x0A17243A),
+            blurRadius: 16,
+            offset: Offset(0, -3),
+          ),
+        ],
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+          child: Row(
+            children: List.generate(
+              4,
+              (i) => Expanded(
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(14),
+                  onTap: () => setState(() => selected = i),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 6),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          icons[i],
+                          size: 22,
+                          color: selected == i ? blue : const Color(0xFF9AA5B5),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          labels[i],
+                          style: TextStyle(
+                            fontSize: 10,
+                            fontWeight: selected == i
+                                ? FontWeight.w800
+                                : FontWeight.w500,
+                            color: selected == i
+                                ? blue
+                                : const Color(0xFF9AA5B5),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
