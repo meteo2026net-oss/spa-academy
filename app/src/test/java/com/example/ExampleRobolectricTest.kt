@@ -9,7 +9,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [36])
+// Keep the host-side test on a stable Robolectric SDK while the app compiles against API 36.
+@Config(sdk = [35])
 class ExampleRobolectricTest {
 
   @Test
