@@ -15,8 +15,8 @@ jobs:
         with:
           channel: stable
           cache: true
-      - name: Generate Android runner files
-        run: flutter create . --platforms=android
+      - name: Generate Android and iOS runner files
+        run: flutter create . --platforms=android,ios
       - name: Resolve packages
         run: flutter pub get
       - name: Analyze
