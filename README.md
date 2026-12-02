@@ -1,31 +1,76 @@
-# SPA Academy — Flutter Mobile App
+# SPA Academy — Mobile Learning Platform
 
-SPA Academy is a Flutter mobile learning application targeting Android and iOS. The repository contains the Dart application UI, package manifest, tests, and CI configuration.
+SPA Academy is an Arabic-first learning platform repository containing two mobile client implementations:
 
-## Source files
+- **Native Android:** Kotlin + Jetpack Compose in `app/`.
+- **Flutter client:** Dart UI in `lib/`, with widget tests in `test/`.
 
-- `lib/main.dart` — Arabic RTL dashboard, courses, course-detail sheet, explore, profile, and bottom navigation.
-- `pubspec.yaml` — Flutter package configuration.
-- `test/widget_test.dart` — dashboard and navigation widget tests.
-- `.github/workflows/flutter-checks.yml` — CI analysis, tests, and Android debug build.
-- `docs/PROJECT_STATUS.md` — implemented scope and remaining work.
+The repository currently preserves both implementations. They are separate clients, not a shared cross-platform codebase. The native Android app is the richer role-based prototype; the Flutter client is a separate UI foundation.
 
-## Run locally
+## Native Android app
 
-Install Flutter SDK and Android Studio, then from the repository root:
+The Kotlin/Compose application includes these screen flows:
+
+- Welcome and login/signup UI.
+- Student dashboard and course details.
+- Vocabulary library and pronunciation coach.
+- Gemini AI chat.
+- Instructor dashboard.
+- Branch manager dashboard.
+- General administration dashboard.
+- Content manager dashboard.
+
+Supporting code includes role/course/lesson data models, a ViewModel, text-to-speech helper, Firebase App Check initialization, Compose theme, and launcher assets.
+
+### Build and test
+
+Requirements: JDK 17 and Gradle 9.3.1.
+
+From the repository root:
 
 ```sh
-flutter create . --platforms=android,ios
+gradle :app:testDebugUnitTest
+gradle :app:assembleDebug
+```
+
+The native Android CI workflow runs the unit tests and creates a debug APK. Its artifact is named `spa-academy-native-debug-apk`.
+
+## Flutter client
+
+The Flutter client currently provides:
+
+- Arabic RTL dashboard and learning summary.
+- Courses list and sample course detail.
+- Explore categories.
+- Profile and achievements.
+- Bottom navigation and widget tests.
+
+### Run locally
+
+Install Flutter SDK, then:
+
+```sh
 flutter pub get
 flutter run
 ```
 
-For Android CI/build, the workflow generates the Android runner files before analysis and build. To build locally after platform generation:
+Build a debug APK:
 
 ```sh
 flutter build apk --debug
 ```
 
-## Current stage
+GitHub Actions runs Flutter analysis, widget tests, and an Android debug build. Its artifact is named `spa-academy-debug-apk`.
 
-This is an initial mobile UI foundation with dashboard, courses, explore, and profile views. Course names, progress, weekly activity, and lesson rows are sample data. Authentication, actual lesson content, backend/database, persistence, complete secondary screens, app branding assets, and release signing remain to be implemented. The project should be considered build-verified only after the GitHub Actions workflow passes.
+## Configuration and security
+
+- Do not commit API keys, Firebase service-account files, signing keys, or production secrets.
+- `.env.example` documents the optional Gemini API key variable. Configure actual values through an approved secret-management mechanism.
+- Firebase App Check initialization is present in the native app. Production Firebase configuration and provider setup must be completed and verified before release.
+- The current native login/signup screen is UI flow only until a real authentication provider and backend are configured.
+
+## Current product maturity
+
+This repository contains working UI prototypes and CI build pipelines, not yet a production learning service. Course/user data is currently sample/local state. Real authentication, persistent database, curriculum/media delivery, enrollment/payment rules, role authorization, progress synchronization, accessibility review, release signing, and store release still require implementation and verification.
+
+See [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) for the tracked status and next milestones.
