@@ -10,7 +10,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Security
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -27,9 +26,9 @@ import com.example.viewmodel.SpaViewModel
 @Composable
 fun LoginSignupScreen(viewModel: SpaViewModel) {
     var isSignUp by remember { mutableStateOf(false) }
-    var email by remember { mutableStateOf("ahmad.hussein@spa-academy.org") }
-    var password by remember { mutableStateOf("••••••••") }
-    var fullName by remember { mutableStateOf("أحمد محمد الحسين") }
+    var email by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
+    var fullName by remember { mutableStateOf("") }
     var selectedRole by remember { mutableStateOf(UserRole.STUDENT) }
 
     Scaffold(
@@ -61,9 +60,31 @@ fun LoginSignupScreen(viewModel: SpaViewModel) {
                 fontWeight = FontWeight.Bold
             )
 
-            // Role selection for demo/testing
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.tertiaryContainer
+                ),
+                shape = RoundedCornerShape(14.dp)
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Text(
+                        text = "وضع المعاينة التجريبي",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        text = "هذه الشاشة لا تتصل بخدمة مصادقة ولا تنشئ حساباً حقيقياً. اختيار الدور يفتح واجهة تجريبية فقط، ولا يمنح صلاحيات فعلية.",
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
+            }
+
             Text(
-                text = "اختر نوع الحساب (الصلاحية):",
+                text = "اختر الواجهة التي تريد معاينتها:",
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.align(Alignment.Start)
@@ -104,30 +125,33 @@ fun LoginSignupScreen(viewModel: SpaViewModel) {
                 OutlinedTextField(
                     value = fullName,
                     onValueChange = { fullName = it },
-                    label = { Text("الاسم الكامل") },
+                    label = { Text("الاسم الكامل (للمعاينة فقط)") },
                     leadingIcon = { Icon(Icons.Default.Person, contentDescription = null) },
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp)
+                    shape = RoundedCornerShape(12.dp),
+                    singleLine = true
                 )
             }
 
             OutlinedTextField(
                 value = email,
                 onValueChange = { email = it },
-                label = { Text("البريد الإلكتروني") },
+                label = { Text("البريد الإلكتروني (غير مُرسل)") },
                 leadingIcon = { Icon(Icons.Default.Person, contentDescription = null) },
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp)
+                shape = RoundedCornerShape(12.dp),
+                singleLine = true
             )
 
             OutlinedTextField(
                 value = password,
                 onValueChange = { password = it },
-                label = { Text("كلمة المرور") },
+                label = { Text("كلمة المرور (غير مُرسلة)") },
                 leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null) },
                 visualTransformation = PasswordVisualTransformation(),
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp)
+                shape = RoundedCornerShape(12.dp),
+                singleLine = true
             )
 
             Button(
@@ -148,7 +172,7 @@ fun LoginSignupScreen(viewModel: SpaViewModel) {
                 colors = ButtonDefaults.buttonColors(containerColor = LightBlue)
             ) {
                 Text(
-                    text = if (isSignUp) "إنشاء الحساب والانطلاق" else "تسجيل الدخول",
+                    text = "فتح واجهة المعاينة",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = SurfaceLight
@@ -157,7 +181,7 @@ fun LoginSignupScreen(viewModel: SpaViewModel) {
 
             TextButton(onClick = { isSignUp = !isSignUp }) {
                 Text(
-                    text = if (isSignUp) "لديك حساب بالفعل؟ تسجيل الدخول" else "ليس لديك حساب؟ إنشاء حساب جديد",
+                    text = if (isSignUp) "العودة إلى شاشة الدخول التجريبية" else "معاينة نموذج إنشاء حساب",
                     color = LightBlue
                 )
             }
