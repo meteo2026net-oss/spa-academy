@@ -4,9 +4,9 @@ SPA Academy is a Flutter mobile learning application targeting Android and iOS. 
 
 ## Source files
 
-- `lib/main.dart` — Arabic RTL mobile dashboard and navigation.
+- `lib/main.dart` — Arabic RTL dashboard, courses, course-detail sheet, explore, profile, and bottom navigation.
 - `pubspec.yaml` — Flutter package configuration.
-- `test/widget_test.dart` — dashboard smoke test.
+- `test/widget_test.dart` — dashboard and navigation widget tests.
 - `.github/workflows/flutter-checks.yml` — CI analysis, tests, and Android debug build.
 - `docs/PROJECT_STATUS.md` — implemented scope and remaining work.
 
@@ -28,4 +28,4 @@ flutter build apk --debug
 
 ## Current stage
 
-This is an initial mobile UI foundation. Course names, progress, and weekly activity are sample data. Authentication, actual lesson content, backend/database, persistence, complete secondary screens, app branding assets, and release signing remain to be implemented. The project should be considered build-verified only after the GitHub Actions workflow passes.
+This is an initial mobile UI foundation with dashboard, courses, explore, and profile views. Course names, progress, weekly activity, and lesson rows are sample data. Authentication, actual lesson content, backend/database, persistence, complete secondary screens, app branding assets, and release signing remain to be implemented. The project should be considered build-verified only after the GitHub Actions workflow passes.
