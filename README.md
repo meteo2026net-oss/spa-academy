@@ -1,23 +1,28 @@
-# SPA Academy
+# SPA Academy — Mobile App
 
-A polished, responsive learning dashboard starter for SPA Academy.
+SPA Academy is being developed as a **Flutter mobile application** for Android and iOS. The repository now contains the Flutter package configuration and the first Arabic, right-to-left mobile dashboard.
 
-## Current UI
+## Mobile app source
 
-- Arabic RTL dashboard layout
-- Responsive sidebar navigation with mobile drawer
-- Course cards with progress indicators
-- Learning summary statistics and weekly activity
-- Search/filter across displayed courses
-- Lightweight toast feedback for UI actions
-- Single-file, dependency-free HTML/CSS/JavaScript interface
+- `pubspec.yaml` — Flutter package and dependencies
+- `lib/main.dart` — mobile UI, dashboard, course cards, progress display, and bottom navigation
 
-## Run locally
+## Run with Flutter
 
-Open `index.html` in a modern browser. The page does not require a build step or package installation.
+1. Install the Flutter SDK and Android Studio (Android) or Xcode (iOS).
+2. From the repository root, run:
 
-## Notes
+   ```sh
+   flutter pub get
+   flutter run
+   ```
 
-This repository was empty when the interface refresh began, so the current commit establishes a visual foundation rather than editing an existing app. Course progress and activity values are sample display data. Navigation sections other than the dashboard show a placeholder message until their real functionality is connected.
+To generate platform runner folders if they are not present yet:
 
-The interface uses Google Fonts when available and falls back to system fonts.
+```sh
+flutter create . --platforms=android,ios
+```
+
+## Current stage
+
+This is the initial mobile UI foundation, not a finished learning platform. The displayed courses, progress, and weekly activity are sample data. Navigation screens and real course content, accounts, backend services, and persistence still need implementation. The Flutter app has not yet been built or tested on a device in this environment.
