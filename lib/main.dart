@@ -56,7 +56,9 @@ class _AcademyHomeState extends State<AcademyHome> {
           SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(20, 18, 20, 14), child: Text(names[selected], style: const TextStyle(fontSize: 25, fontWeight: FontWeight.w800, color: ink)))),
           if (selected == 1) SliverPadding(padding: const EdgeInsets.symmetric(horizontal: 18), sliver: SliverList.builder(
             itemCount: courseData.length, itemBuilder: (context, i) => Padding(padding: const EdgeInsets.only(bottom: 12), child: _course(courseData[i], i)),
-          )) else SliverToBoxAdapter(child: _placeholder(names[selected])),
+          ))
+          else if (selected == 2) SliverToBoxAdapter(child: _explore())
+          else SliverToBoxAdapter(child: _profile()),
         ],
         const SliverToBoxAdapter(child: SizedBox(height: 24)),
       ])),
@@ -133,6 +135,44 @@ class _AcademyHomeState extends State<AcademyHome> {
       return Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.end, children: [Container(width: 17, height: bars[i], decoration: BoxDecoration(color: i == 5 ? blue : const Color(0xFFE7EEFC), borderRadius: BorderRadius.circular(8))), const SizedBox(height: 7), Text(days[i], style: const TextStyle(fontSize: 10, color: Color(0xFF8994A5)))]));
     }))),
   ])));
+
+  Widget _explore() => Padding(padding: const EdgeInsets.symmetric(horizontal: 18), child: Column(children: [
+    _exploreTile('اللغات', 'طوّر مهاراتك في اللغات العالمية', Icons.translate_rounded, const Color(0xFFEAF1FF), blue, () => setState(() => selected = 1)),
+    _exploreTile('المهارات الشخصية', 'تواصل، تفكير وإبداع', Icons.lightbulb_outline_rounded, const Color(0xFFFFF2E4), const Color(0xFFE99A36), () => notice('سيتم إضافة مسارات المهارات قريباً')),
+    _exploreTile('التعلّم اليومي', 'خطوات قصيرة نحو هدفك', Icons.today_rounded, const Color(0xFFE5F8F2), const Color(0xFF22A887), () => notice('تم اختيار خطة التعلّم اليومي')),
+    const SizedBox(height: 14),
+    Container(width: double.infinity, padding: const EdgeInsets.all(18), decoration: BoxDecoration(color: const Color(0xFF17385F), borderRadius: BorderRadius.circular(20)), child: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text('ابدأ اليوم', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 16)),
+      SizedBox(height: 5), Text('اختر موضوعاً جديداً وتعلّم شيئاً مفيداً كل يوم.', style: TextStyle(color: Color(0xFFD9E9FF), height: 1.5, fontSize: 12)),
+    ])),
+  ]));
+
+  Widget _exploreTile(String title, String subtitle, IconData icon, Color tint, Color color, VoidCallback tap) => Padding(padding: const EdgeInsets.only(bottom: 12), child: Material(color: Colors.white, borderRadius: BorderRadius.circular(19), child: InkWell(onTap: tap, borderRadius: BorderRadius.circular(19), child: Padding(padding: const EdgeInsets.all(16), child: Row(children: [
+    Container(width: 48, height: 48, decoration: BoxDecoration(color: tint, borderRadius: BorderRadius.circular(15)), child: Icon(icon, color: color, size: 25)),
+    const SizedBox(width: 13), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(title, style: const TextStyle(fontWeight: FontWeight.w800, color: ink, fontSize: 14)),
+      const SizedBox(height: 4), Text(subtitle, style: const TextStyle(color: Color(0xFF8792A5), fontSize: 11)),
+    ])), const Icon(Icons.chevron_left_rounded, color: Color(0xFF9AA5B5)),
+  ])))));
+
+  Widget _profile() => Padding(padding: const EdgeInsets.symmetric(horizontal: 18), child: Column(children: [
+    Container(width: double.infinity, padding: const EdgeInsets.all(22), decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(22)), child: Column(children: [
+      Container(width: 76, height: 76, decoration: BoxDecoration(color: const Color(0xFFEAF1FF), borderRadius: BorderRadius.circular(25)), child: const Icon(Icons.person_rounded, size: 42, color: blue)),
+      const SizedBox(height: 12), const Text('متعلّم SPA Academy', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: ink)),
+      const SizedBox(height: 4), const Text('رحلتك التعليمية مستمرة', style: TextStyle(fontSize: 11, color: Color(0xFF8792A5))),
+    ])),
+    const SizedBox(height: 14),
+    _profileRow(Icons.workspace_premium_rounded, 'إنجازاتي', 'تابع الشارات والتقدم', () => notice('سيتم ربط الإنجازات بحسابك')),
+    _profileRow(Icons.notifications_outlined, 'الإشعارات', 'تذكيرات التعلّم', () => notice('الإشعارات قيد الإعداد')),
+    _profileRow(Icons.settings_outlined, 'الإعدادات', 'اللغة والمظهر', () => notice('الإعدادات قيد التطوير')),
+    _profileRow(Icons.help_outline_rounded, 'المساعدة', 'الدعم والأسئلة الشائعة', () => notice('سيتم إضافة مركز المساعدة')),
+  ]));
+
+  Widget _profileRow(IconData icon, String title, String subtitle, VoidCallback tap) => Padding(padding: const EdgeInsets.only(bottom: 10), child: Material(color: Colors.white, borderRadius: BorderRadius.circular(17), child: InkWell(onTap: tap, borderRadius: BorderRadius.circular(17), child: Padding(padding: const EdgeInsets.all(15), child: Row(children: [
+    Icon(icon, color: blue, size: 23), const SizedBox(width: 12), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(title, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: ink)), const SizedBox(height: 3), Text(subtitle, style: const TextStyle(fontSize: 10, color: Color(0xFF8792A5))),
+    ])), const Icon(Icons.chevron_left_rounded, color: Color(0xFF9AA5B5)),
+  ])))));
 
   Widget _placeholder(String title) => Padding(padding: const EdgeInsets.all(22), child: Container(padding: const EdgeInsets.all(25), decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(22)), child: Column(children: [
     const Icon(Icons.auto_stories_rounded, color: blue, size: 44), const SizedBox(height: 12),
