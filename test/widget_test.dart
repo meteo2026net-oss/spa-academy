@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:spa_academy/main.dart';
 
@@ -20,4 +21,19 @@ void main() {
     expect(find.text('إنجازاتي'), findsOneWidget);
     expect(find.text('الإعدادات'), findsOneWidget);
   });
+  testWidgets('course search filters results and can be cleared', (tester) async {
+    await tester.pumpWidget(const SpaAcademyApp());
+    await tester.tap(find.byIcon(Icons.search_rounded));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const ValueKey('course-search')), 'قواعد اللغة');
+    await tester.pumpAndSettle();
+
+    expect(find.text('قواعد اللغة'), findsOneWidget);
+    expect(find.text('اللغة الإنجليزية'), findsNothing);
+
+    await tester.tap(find.byIcon(Icons.close_rounded));
+    await tester.pumpAndSettle();
+    expect(find.text('اللغة الإنجليزية'), findsOneWidget);
+  });
+
 }
