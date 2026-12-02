@@ -29,6 +29,10 @@ class _AcademyHomeState extends State<AcademyHome> {
   int selected = 0;
   String search = '';
   bool searching = false;
+
+  List<List<String>> get filteredCourses => courseData
+      .where((course) => course[0].toLowerCase().contains(search.trim().toLowerCase()))
+      .toList();
   final courseData = const [
     ['اللغة الإنجليزية', 'المستوى A1 · 24 درساً', '68', '0.68'],
     ['قواعد اللغة', 'أساسيات وتطبيقات', '42', '0.42'],
@@ -47,17 +51,31 @@ class _AcademyHomeState extends State<AcademyHome> {
           SliverToBoxAdapter(child: _stats()),
           SliverToBoxAdapter(child: _section('تابع تعلّمك', 'عرض الكل', () => setState(() => selected = 1))),
           SliverPadding(padding: const EdgeInsets.symmetric(horizontal: 18), sliver: SliverList.builder(
-            itemCount: courseData.where((c) => c[0].contains(search)).length,
+            itemCount: filteredCourses.isEmpty ? 1 : filteredCourses.length,
             itemBuilder: (context, i) {
-              final list = courseData.where((c) => c[0].contains(search)).toList();
-              return Padding(padding: const EdgeInsets.only(bottom: 12), child: _course(list[i], i));
+              if (filteredCourses.isEmpty) {
+                return const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 28),
+                  child: Center(child: Text('لا توجد دورات تطابق بحثك', style: TextStyle(color: Color(0xFF8792A5)))),
+                );
+              }
+              return Padding(padding: const EdgeInsets.only(bottom: 12), child: _course(filteredCourses[i], courseData.indexOf(filteredCourses[i])));
             },
           )),
           SliverToBoxAdapter(child: _weekly()),
         ] else ...[
           SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(20, 18, 20, 14), child: Text(names[selected], style: const TextStyle(fontSize: 25, fontWeight: FontWeight.w800, color: ink)))),
           if (selected == 1) SliverPadding(padding: const EdgeInsets.symmetric(horizontal: 18), sliver: SliverList.builder(
-            itemCount: courseData.length, itemBuilder: (context, i) => Padding(padding: const EdgeInsets.only(bottom: 12), child: _course(courseData[i], i)),
+            itemCount: filteredCourses.isEmpty ? 1 : filteredCourses.length,
+            itemBuilder: (context, i) {
+              if (filteredCourses.isEmpty) {
+                return const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 28),
+                  child: Center(child: Text('لا توجد دورات تطابق بحثك', style: TextStyle(color: Color(0xFF8792A5)))),
+                );
+              }
+              return Padding(padding: const EdgeInsets.only(bottom: 12), child: _course(filteredCourses[i], courseData.indexOf(filteredCourses[i])));
+            },
           ))
           else if (selected == 2) SliverToBoxAdapter(child: _explore())
           else SliverToBoxAdapter(child: _profile()),
@@ -75,8 +93,11 @@ class _AcademyHomeState extends State<AcademyHome> {
       Text('SPA Academy', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: ink)),
       Text('أكاديمية التعلّم الذكي', style: TextStyle(fontSize: 11, color: Color(0xFF8792A5))),
     ])),
-    if (searching) SizedBox(width: 130, child: TextField(autofocus: true, onChanged: (v) => setState(() => search = v), decoration: InputDecoration(hintText: 'ابحث عن دورة', isDense: true, filled: true, fillColor: Colors.white, border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none))))
-    else _action(Icons.search_rounded, () => setState(() => searching = true)),
+    if (searching) ...[
+      SizedBox(width: 118, child: TextField(key: const ValueKey('course-search'), autofocus: true, onChanged: (v) => setState(() => search = v), decoration: InputDecoration(hintText: 'ابحث عن دورة', isDense: true, filled: true, fillColor: Colors.white, border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none)))),
+      const SizedBox(width: 5),
+      _action(Icons.close_rounded, () => setState(() { searching = false; search = ''; })),
+    ] else _action(Icons.search_rounded, () => setState(() => searching = true)),
     const SizedBox(width: 7), _action(Icons.notifications_none_rounded, () => notice('لا توجد إشعارات جديدة')),
   ]));
 
