@@ -2,12 +2,9 @@
 
 ## Repository structure
 
-The repository currently contains two independent mobile clients:
+The project decision is now explicit: **Flutter is the canonical SPA Academy application and the only active product-development client.** It lives under `lib/`, uses `pubspec.yaml`, and has widget tests under `test/`.
 
-1. **Native Android:** Kotlin + Jetpack Compose under `app/`, with Gradle configuration at the root.
-2. **Flutter UI client:** Dart under `lib/`, package configuration in `pubspec.yaml`, and widget tests under `test/`.
-
-These are separate implementations. They do not yet share a backend or a common data layer.
+The Kotlin + Jetpack Compose implementation under `app/` is retained as a legacy Android prototype/reference. It is not a second active product client. The two codebases do not share a backend or data layer.
 
 ## Native Android implementation
 
@@ -39,13 +36,13 @@ Important limitations:
 ## Flutter implementation
 
 Committed screens/features:
-- Arabic RTL dashboard, progress cards, weekly activity, and search.
+- Arabic RTL dashboard, progress cards, weekly activity, and searchable course lists (including clear-search and empty-result states).
 - Bottom navigation for home, courses, explore, and profile.
 - Course list and sample course-detail sheet.
 - Explore categories and profile/achievement/settings views.
 - Widget tests for dashboard rendering and navigation.
 
-The Flutter app is an independent UI client and currently uses sample data.
+The primary Flutter app currently uses sample data and local UI state. It is the only client to receive new product features going forward.
 
 ## CI and build outputs
 
@@ -63,7 +60,7 @@ The native Android workflow uses JDK 17 and Gradle 9.3.1. It is triggered when n
 
 ## Next implementation milestones
 
-1. **Choose the canonical mobile client:** decide whether Kotlin Android remains the primary Android app and whether Flutter is retained as a separate experiment or developed as the cross-platform client.
+1. **Flutter product foundation:** continue separating screens, models, and repositories into maintainable modules; add navigation, loading/error/empty states, and accessibility coverage.
 2. **Backend and identity:** design a secure backend, authentication, account recovery, server-side role authorization, and audit logging.
 3. **Persistent learning data:** courses, levels, units, lessons, media references, enrollments, subscriptions, quizzes, attendance, and progress.
 4. **Content delivery:** approved curriculum import, audio/video/reading materials, downloads, and offline behavior.
