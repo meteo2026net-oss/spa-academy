@@ -96,12 +96,12 @@ class _AcademyHomeState extends State<AcademyHome> {
     if (searching) ...[
       SizedBox(width: 118, child: TextField(key: const ValueKey('course-search'), autofocus: true, onChanged: (v) => setState(() => search = v), decoration: InputDecoration(hintText: 'ابحث عن دورة', isDense: true, filled: true, fillColor: Colors.white, border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none)))),
       const SizedBox(width: 5),
-      _action(Icons.close_rounded, () => setState(() { searching = false; search = ''; })),
-    ] else _action(Icons.search_rounded, () => setState(() => searching = true)),
+      _action(Icons.close_rounded, () => setState(() { searching = false; search = ''; }), key: const ValueKey('clear-search')),
+    ] else _action(Icons.search_rounded, () => setState(() => searching = true), key: const ValueKey('open-search')),
     const SizedBox(width: 7), _action(Icons.notifications_none_rounded, () => notice('لا توجد إشعارات جديدة')),
   ]));
 
-  Widget _action(IconData icon, VoidCallback tap) => Material(color: Colors.white, borderRadius: BorderRadius.circular(14), child: InkWell(onTap: tap, borderRadius: BorderRadius.circular(14), child: SizedBox(width: 40, height: 40, child: Icon(icon, color: ink))));
+  Widget _action(IconData icon, VoidCallback tap, {Key? key}) => Material(key: key, color: Colors.white, borderRadius: BorderRadius.circular(14), child: InkWell(onTap: tap, borderRadius: BorderRadius.circular(14), child: SizedBox(width: 40, height: 40, child: Icon(icon, color: ink))));
 
   Widget _hero() => Padding(padding: const EdgeInsets.fromLTRB(18, 14, 18, 18), child: Container(
     padding: const EdgeInsets.all(22),
