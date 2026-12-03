@@ -217,6 +217,7 @@ class _VocabularyReviewScreenState extends State<VocabularyReviewScreen> {
                     const SizedBox(height: 14),
                     if (!_revealed)
                       FilledButton.icon(
+                        key: const ValueKey('reveal-meaning'),
                         onPressed: () => setState(() => _revealed = true),
                         icon: const Icon(Icons.visibility_rounded),
                         label: const Text('إظهار المعنى'),

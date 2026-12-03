@@ -283,12 +283,23 @@ void main() {
 
   testWidgets('vocabulary marked for review is saved and prioritized', (tester) async {
     SharedPreferences.setMockInitialValues({});
+    tester.view.physicalSize = const Size(800, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
     await tester.pumpWidget(const MaterialApp(home: VocabularyReviewScreen()));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('إظهار المعنى'));
+    final revealButton = find.byKey(const ValueKey('reveal-meaning'));
+    await tester.ensureVisible(revealButton);
+    await tester.tap(revealButton);
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('mark-for-review')));
+    expect(find.text('مرحباً'), findsOneWidget);
+
+    final reviewButton = find.byKey(const ValueKey('mark-for-review'));
+    await tester.ensureVisible(reviewButton);
+    await tester.tap(reviewButton);
     await tester.pumpAndSettle();
 
     final preferences = await SharedPreferences.getInstance();
