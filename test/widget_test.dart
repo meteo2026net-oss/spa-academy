@@ -106,6 +106,37 @@ void main() {
     expect(find.text('التحية والتعريف بالنفس'), findsOneWidget);
   });
 
+  testWidgets('repeating a completed lesson preserves its first completion date', (tester) async {
+    const firstCompletion = '2020-01-02T09:30:00.000';
+    SharedPreferences.setMockInitialValues({
+      'spa_academy_completed_english_a1': ['0-0'],
+      'spa_academy_completed_at_english_a1_0-0': firstCompletion,
+    });
+    tester.view.physicalSize = const Size(800, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const SpaAcademyApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('open-course-0')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('التحية والتعريف بالنفس'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('My name is Sara.'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('تحقق من الإجابة'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('إكمال الدرس'));
+    await tester.pumpAndSettle();
+
+    final preferences = await SharedPreferences.getInstance();
+    expect(
+      preferences.getString('spa_academy_completed_at_english_a1_0-0'),
+      firstCompletion,
+    );
+  });
+
   testWidgets('weekly activity chart reflects saved lesson completion dates', (tester) async {
     final now = DateTime.now();
     final twoDaysAgo = DateTime(now.year, now.month, now.day).subtract(const Duration(days: 2));
