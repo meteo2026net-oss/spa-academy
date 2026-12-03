@@ -34,7 +34,7 @@ class _AcademyHomeState extends State<AcademyHome> {
   final Map<String, int> completedCounts = {};
   List<int> weeklyCompletions = List<int>.filled(7, 0);
   static const courseIds = ['english_a1', 'grammar_basics', 'conversation'];
-  static const lessonTotals = [12, 7, 6];
+  static const lessonTotals = [16, 7, 6];
 
   @override
   void initState() {
@@ -82,7 +82,7 @@ class _AcademyHomeState extends State<AcademyHome> {
       .where((course) => course[0].toLowerCase().contains(search.trim().toLowerCase()))
       .toList();
   final courseData = const [
-    ['اللغة الإنجليزية', 'المستوى A1 · 12 درساً', '68', '0.68'],
+    ['اللغة الإنجليزية', 'المستوى A1 · 16 درساً', '68', '0.68'],
     ['قواعد اللغة', 'أساسيات وتطبيقات', '42', '0.42'],
     ['مهارات المحادثة', 'تحدث بثقة وطلاقة', '25', '0.25'],
   ];
