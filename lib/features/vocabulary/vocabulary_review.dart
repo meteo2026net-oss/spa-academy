@@ -26,6 +26,18 @@ const starterVocabulary = <VocabularyWord>[
   VocabularyWord('beautiful', 'Beautiful', 'جميل', 'It is a beautiful day.', 'الحياة اليومية'),
   VocabularyWord('important', 'Important', 'مهم', 'Practice is important.', 'الدراسة'),
   VocabularyWord('usually', 'Usually', 'عادةً', 'I usually walk to school.', 'الحياة اليومية'),
+  VocabularyWord('goodbye', 'Goodbye', 'إلى اللقاء', 'Goodbye, see you tomorrow.', 'التحية'),
+  VocabularyWord('please', 'Please', 'من فضلك', 'Please open the window.', 'التحية'),
+  VocabularyWord('thank_you', 'Thank you', 'شكراً لك', 'Thank you for your help.', 'التحية'),
+  VocabularyWord('mother', 'Mother', 'أم', 'My mother is at home.', 'العائلة'),
+  VocabularyWord('father', 'Father', 'أب', 'My father likes tea.', 'العائلة'),
+  VocabularyWord('sister', 'Sister', 'أخت', 'My sister is a student.', 'العائلة'),
+  VocabularyWord('book', 'Book', 'كتاب', 'This is my English book.', 'الدراسة'),
+  VocabularyWord('class', 'Class', 'صف / حصة', 'Our class starts at nine.', 'الدراسة'),
+  VocabularyWord('learn', 'Learn', 'يتعلّم', 'I learn English every day.', 'الدراسة'),
+  VocabularyWord('food', 'Food', 'طعام', 'The food is ready.', 'الحياة اليومية'),
+  VocabularyWord('home', 'Home', 'منزل', 'I go home after school.', 'الحياة اليومية'),
+  VocabularyWord('today', 'Today', 'اليوم', 'Today is a good day.', 'الحياة اليومية'),
 ];
 
 class VocabularyReviewScreen extends StatefulWidget {
