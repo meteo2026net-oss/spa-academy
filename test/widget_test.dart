@@ -374,7 +374,7 @@ void main() {
     await tester.pumpWidget(const MaterialApp(home: VocabularyQuizScreen()));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byKey(const ValueKey('quiz-option-welcome')));
+    await tester.tap(find.byKey(const ValueKey('quiz-option-friend')));
     await tester.pumpAndSettle();
     final preferences = await SharedPreferences.getInstance();
     expect(preferences.getStringList('spa_academy_review_again_v1'), ['hello']);
