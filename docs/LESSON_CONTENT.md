@@ -36,3 +36,7 @@ Flutter widget tests cover dashboard rendering, navigation, search, opening a co
 - Learners can mark a word as mastered or keep it in the review queue.
 - Mastered word IDs are stored locally with SharedPreferences under a versioned key; this feature is device-local and is not synchronized across accounts or devices.
 - A widget test verifies meaning reveal, mastery progress, and local persistence.
+
+### Vocabulary topic filters
+
+The starter vocabulary set is grouped into greetings, family, study, and daily life. Topic chips filter the remaining review queue without changing the overall mastered-word count. Selecting a topic resets the current card and hides any previously revealed answer.
