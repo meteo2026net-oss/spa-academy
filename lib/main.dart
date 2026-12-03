@@ -35,7 +35,7 @@ class _AcademyHomeState extends State<AcademyHome> {
       .where((course) => course[0].toLowerCase().contains(search.trim().toLowerCase()))
       .toList();
   final courseData = const [
-    ['اللغة الإنجليزية', 'المستوى A1 · 24 درساً', '68', '0.68'],
+    ['اللغة الإنجليزية', 'المستوى A1 · 8 دروس', '68', '0.68'],
     ['قواعد اللغة', 'أساسيات وتطبيقات', '42', '0.42'],
     ['مهارات المحادثة', 'تحدث بثقة وطلاقة', '25', '0.25'],
   ];
@@ -146,7 +146,7 @@ class _AcademyHomeState extends State<AcademyHome> {
         const SizedBox(height: 9), ClipRRect(borderRadius: BorderRadius.circular(9), child: LinearProgressIndicator(value: progress, minHeight: 6, backgroundColor: const Color(0xFFEFF2F7), color: colors[index])),
         const SizedBox(height: 5), Text('${c[2]}% مكتمل', style: TextStyle(fontSize: 10, color: colors[index], fontWeight: FontWeight.w700)),
       ])),
-      IconButton(onPressed: () => _openCourse(c, index), icon: const Icon(Icons.chevron_left_rounded, color: Color(0xFF9AA5B5))),
+      IconButton(key: ValueKey('open-course-$index'), onPressed: () => _openCourse(c, index), icon: const Icon(Icons.chevron_left_rounded, color: Color(0xFF9AA5B5))),
     ]));
   }
 
