@@ -260,6 +260,7 @@ class _AcademyHomeState extends State<AcademyHome> {
     _exploreTile('اللغات', 'طوّر مهاراتك في اللغات العالمية', Icons.translate_rounded, const Color(0xFFEAF1FF), blue, () => setState(() => selected = 1)),
     _exploreTile('المهارات الشخصية', 'تواصل، تفكير وإبداع', Icons.lightbulb_outline_rounded, const Color(0xFFFFF2E4), const Color(0xFFE99A36), () => notice('سيتم إضافة مسارات المهارات قريباً')),
     _exploreTile('مراجعة المفردات', 'تعلّم كلمات جديدة وراجعها مع أمثلة', Icons.style_rounded, const Color(0xFFE5F8F2), const Color(0xFF22A887), () => Navigator.push(context, MaterialPageRoute(builder: (_) => const VocabularyReviewScreen()))),
+    _exploreTile('اختبر مفرداتك', 'اختبار قصير مع نتيجة محفوظة وأفضل أداء', Icons.quiz_rounded, const Color(0xFFEAF1FF), blue, () => Navigator.push(context, MaterialPageRoute(builder: (_) => const VocabularyQuizScreen()))),
     const SizedBox(height: 14),
     Container(width: double.infinity, padding: const EdgeInsets.all(18), decoration: BoxDecoration(color: const Color(0xFF17385F), borderRadius: BorderRadius.circular(20)), child: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text('ابدأ اليوم', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 16)),

@@ -320,4 +320,32 @@ void main() {
         containsAll(['Family', 'Friend', 'Mother', 'Father', 'Sister']));
   });
 
+  testWidgets('vocabulary quiz scores answers and saves the final result', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    tester.view.physicalSize = const Size(800, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const MaterialApp(home: VocabularyQuizScreen()));
+    await tester.pumpAndSettle();
+    expect(find.text('السؤال 1 من 10'), findsOneWidget);
+
+    for (var question = 0; question < 10; question++) {
+      await tester.tap(find.byKey(const ValueKey('quiz-correct-answer')));
+      await tester.pumpAndSettle();
+      expect(find.text('إجابة صحيحة، أحسنت!'), findsOneWidget);
+      final next = find.byKey(const ValueKey('quiz-next'));
+      await tester.ensureVisible(next);
+      await tester.tap(next);
+      await tester.pumpAndSettle();
+    }
+
+    expect(find.text('100%'), findsOneWidget);
+    final preferences = await SharedPreferences.getInstance();
+    expect(preferences.getInt('spa_academy_vocabulary_quiz_last_v1'), 100);
+    expect(preferences.getInt('spa_academy_vocabulary_quiz_best_v1'), 100);
+    expect(preferences.getInt('spa_academy_vocabulary_quiz_attempts_v1'), 1);
+  });
+
 }
