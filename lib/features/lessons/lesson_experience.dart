@@ -229,6 +229,12 @@ const Map<String, List<LessonUnit>> lessonCatalog = {
       Lesson('أيام الأسبوع والوقت', '10 دقائق', 'تتعلم أيام الأسبوع والتعبير عن المواعيد.', ['Monday إلى Sunday', 'What day is it? للسؤال عن اليوم', 'at مع الساعة المحددة'], 'My class is on Monday at nine.', 'ما اليوم الذي يأتي بعد Tuesday؟', ['Monday', 'Wednesday', 'Friday'], 1, 'Wednesday يأتي بعد Tuesday.'),
       Lesson('مراجعة المستوى الأول', '12 دقيقة', 'تراجع التحية والتعريف بالنفس والضمائر والأسئلة الأساسية.', ['ابدأ بالتحية ثم عرّف بنفسك', 'استخدم am و is و are بشكل صحيح', 'اختر أداة السؤال المناسبة'], 'Hello, I am Noor. I live in Amman and I speak Arabic.', 'اختر الجملة الصحيحة.', ['He are happy.', 'I am ready.', 'They is here.'], 1, 'I am هي الصيغة الصحيحة مع I.'),
     ]),
+    LessonUnit('الأسرة والمنزل والتسوّق', [
+      Lesson('أفراد الأسرة', '9 دقائق', 'تتعلم أسماء أفراد الأسرة وكيف تصف علاقتك بهم بجمل قصيرة.', ['mother = الأم و father = الأب', 'sister = الأخت و brother = الأخ', 'my family تعني عائلتي'], 'I have one brother and two sisters.', 'ما معنى كلمة parents؟', ['الأصدقاء', 'الوالدان', 'الأطفال'], 1, 'Parents تعني الوالدين: الأم والأب.'),
+      Lesson('وصف المنزل والغرف', '10 دقائق', 'تتعرف على مفردات المنزل وتصف مكان الأشياء.', ['kitchen = المطبخ و bedroom = غرفة النوم', 'living room = غرفة الجلوس', 'There is للمفرد و There are للجمع'], 'There are two bedrooms in my house.', 'أي كلمة تعني المطبخ؟', ['Kitchen', 'Garden', 'Bathroom'], 0, 'Kitchen تعني المطبخ.'),
+      Lesson('الطعام والشراب', '10 دقائق', 'تستخدم أسماء أطعمة ومشروبات شائعة للتحدث عن وجباتك.', ['bread = خبز و water = ماء', 'fruit = فاكهة و vegetables = خضروات', 'I like… للتعبير عن الإعجاب'], 'I like fruit, but I do not like coffee.', 'ما معنى vegetables؟', ['الفواكه', 'الخضروات', 'المشروبات'], 1, 'Vegetables تعني الخضروات.'),
+      Lesson('التسوّق والأسعار', '11 دقيقة', 'تسأل عن سعر منتج وتفهم الأرقام والتعبيرات البسيطة في المتجر.', ['How much is it? للسؤال عن السعر', 'It costs… لذكر السعر', 'cheap = رخيص و expensive = غالٍ'], 'How much is this bag? — It is ten pounds.', 'ما العبارة المناسبة للسؤال عن السعر؟', ['How old are you?', 'How much is it?', 'Where do you live?'], 1, 'How much is it? هي العبارة الشائعة للسؤال عن السعر.'),
+    ]),
   ],
   'grammar_basics': [
     LessonUnit('بناء الجملة والأسماء', [
