@@ -55,7 +55,11 @@ void main() {
     expect(find.text('ماذا ستتعلم؟'), findsOneWidget);
     expect(find.text('اختبر فهمك'), findsOneWidget);
 
-    await tester.tap(find.text('How are you?'));
+    final wrongOption = find.byType(RadioListTile<int>).at(1);
+    await tester.ensureVisible(wrongOption);
+    await tester.tap(wrongOption);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('تحقق من الإجابة'));
     await tester.tap(find.text('تحقق من الإجابة'));
     await tester.pumpAndSettle();
     expect(find.textContaining('ليست الإجابة الصحيحة'), findsOneWidget);
