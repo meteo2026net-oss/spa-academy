@@ -37,7 +37,7 @@ Important limitations:
 
 Committed screens/features:
 - Arabic RTL dashboard, progress cards, weekly activity, and searchable course lists (including clear-search and empty-result states). Dashboard course cards and overall completion statistics now derive from locally persisted lesson completions.
-- Three sample course tracks with a structured lesson catalogue: English A1 (16 lessons), grammar basics (7 lessons), and conversation (6 lessons), for 29 sample lessons total.
+- Three sample course tracks with a structured lesson catalogue: English A1 (16 lessons), grammar basics (10 lessons), and conversation (6 lessons), for 32 sample lessons total.
 - Unit/lesson navigation, learning objectives, key points, worked examples, multiple-choice quizzes, answer feedback/retry, and lesson completion persisted locally on the current device (scoped by course).
 - Bottom navigation for home, courses, explore, and profile.
 - Explore categories and profile/achievement/settings views.
@@ -119,3 +119,12 @@ Do not describe this project as production-ready until backend persistence, auth
 - Added a widget test covering the four new lessons and the updated A1 course total.
 - Previous CI run 47048937761 completed analysis successfully but its widget tests failed on the stale A1 count assertion; APK build and artifact upload were skipped. The corrected commit triggers a fresh CI run.
 - Content remains original sample material and is not a complete or accredited A1 syllabus. Audio, video, backend delivery, and cross-device progress sync remain outstanding.
+
+
+## Follow-up update — 2026-12-03 (grammar foundations expansion)
+
+- Expanded the grammar basics sample course from 7 to 10 lessons.
+- Added practical lessons on a/an/the, future statements with will, and basic place prepositions.
+- Updated the Flutter dashboard lesson denominator and progress expectations to 32 sample lessons across all three tracks.
+- Added widget coverage for the three new grammar lessons and corrected the saved-progress test to use the updated 10-lesson grammar total and 9% aggregate progress.
+- These additions remain sample learning content; they do not constitute a complete grammar syllabus or a certified course.
