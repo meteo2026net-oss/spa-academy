@@ -137,3 +137,10 @@ Do not describe this project as production-ready until backend persistence, auth
 - Added widget coverage for all three new conversation lessons.
 - Fixed a stale test scroll target in the dashboard progress test: it searched for the old grammar total (7 lessons) after the displayed total had already been updated to 10. The assertion and scroll target now use the same current value.
 - The preceding CI run passed Flutter analysis and 10 widget tests; one dashboard progress test failed because its scroll finder still targeted the removed old text. The APK step was skipped by the workflow after the test failure. A fresh CI run is required to verify this correction and the expanded conversation catalogue.
+
+
+## CI follow-up — 2026-12-03
+
+- The latest Flutter workflow on the 35-lesson update failed during `flutter analyze` because a comma was missing between two conversation lessons in `lib/features/lessons/lesson_experience.dart`.
+- Fixed the lesson catalog separator in commit `22db9630f8c45ff888bd64dce4cd850c4aad6c5b`.
+- A fresh workflow run must confirm analysis, widget tests, and Android APK build; no APK is considered available until the workflow artifact is verified.
