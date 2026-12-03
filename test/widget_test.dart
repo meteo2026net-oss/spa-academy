@@ -79,7 +79,7 @@ void main() {
     final completeLesson = find.text('إكمال الدرس');
     await tester.tap(completeLesson);
     await tester.pumpAndSettle();
-    expect(find.text('1 من 8 درس مكتمل'), findsOneWidget);
+    expect(find.text('1 من 12 درس مكتمل'), findsOneWidget);
     final preferences = await SharedPreferences.getInstance();
     expect(
       DateTime.tryParse(preferences.getString('spa_academy_completed_at_english_a1_0-0') ?? ''),
@@ -90,7 +90,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('open-course-0')));
     await tester.pumpAndSettle();
-    expect(find.text('1 من 8 درس مكتمل'), findsOneWidget);
+    expect(find.text('1 من 12 درس مكتمل'), findsOneWidget);
   });
 
   testWidgets('continue learning opens the first course with unfinished lessons', (tester) async {
@@ -165,7 +165,26 @@ void main() {
     expect(find.text('1 من 8 دروس'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('2 من 7 دروس'), 280);
     expect(find.text('2 من 7 دروس'), findsOneWidget);
-    expect(find.text('14%'), findsOneWidget);
+    expect(find.text('12%'), findsOneWidget);
+  });
+
+  testWidgets('English A1 includes the extended family and home unit', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    tester.view.physicalSize = const Size(800, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const SpaAcademyApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('open-course-0')));
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(find.text('الأسرة والمنزل والتسوّق'), 300);
+    expect(find.text('الأسرة والمنزل والتسوّق'), findsOneWidget);
+    expect(find.text('أفراد الأسرة'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('التسوّق والأسعار'), 260);
+    expect(find.text('التسوّق والأسعار'), findsOneWidget);
   });
 
 }
