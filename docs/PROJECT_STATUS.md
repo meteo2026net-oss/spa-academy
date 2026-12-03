@@ -38,12 +38,12 @@ Important limitations:
 Committed screens/features:
 - Arabic RTL dashboard, progress cards, weekly activity, and searchable course lists (including clear-search and empty-result states).
 - Three sample course tracks with a structured lesson catalogue: English A1 (8 lessons), grammar basics (7 lessons), and conversation (6 lessons).
-- Unit/lesson navigation, learning objectives, key points, worked examples, multiple-choice quizzes, answer feedback/retry, and in-session completion progress.
+- Unit/lesson navigation, learning objectives, key points, worked examples, multiple-choice quizzes, answer feedback/retry, and lesson completion persisted locally on the current device (scoped by course).
 - Bottom navigation for home, courses, explore, and profile.
 - Explore categories and profile/achievement/settings views.
 - Widget tests for dashboard rendering, navigation, search, lesson content, quiz retry, and lesson completion.
 
-The primary Flutter app currently uses sample data and local UI state. It is the only client to receive new product features going forward.
+The primary Flutter app currently uses sample data and local UI state. Lesson completion is saved with local device preferences and restored when a course is reopened; it is not account-backed or synchronized between devices. It is the only client to receive new product features going forward.
 
 ## CI and build outputs
 
@@ -61,7 +61,7 @@ The native Android workflow uses JDK 17 and Gradle 9.3.1. It is triggered when n
 
 ## Next implementation milestones
 
-1. **Flutter product foundation:** continue separating screens, models, and repositories into maintainable modules; add navigation, loading/error/empty states, and accessibility coverage.
+1. **Flutter product foundation:** continue separating screens, models, and repositories into maintainable modules; add navigation, loading/error/empty states, and accessibility coverage. Local lesson progress persistence is implemented; cross-device synchronization remains pending.
 2. **Backend and identity:** design a secure backend, authentication, account recovery, server-side role authorization, and audit logging.
 3. **Persistent learning data:** courses, levels, units, lessons, media references, enrollments, subscriptions, quizzes, attendance, and progress.
 4. **Content delivery:** approved curriculum import, audio/video/reading materials, downloads, and offline behavior.
