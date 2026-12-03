@@ -144,7 +144,7 @@ class _AcademyHomeState extends State<AcademyHome> {
       const SizedBox(height: 8),
       const Text('رحلتك نحو المعرفة\nتبدأ بخطوة اليوم', style: TextStyle(color: Colors.white, fontSize: 23, height: 1.4, fontWeight: FontWeight.w800)),
       const SizedBox(height: 17),
-      ElevatedButton.icon(onPressed: () => notice('تم فتح مسار التعلّم'), icon: const Icon(Icons.arrow_back_rounded, size: 18), label: const Text('تابع التعلّم'), style: ElevatedButton.styleFrom(backgroundColor: Colors.white, foregroundColor: navy, elevation: 0, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13)))),
+      ElevatedButton.icon(key: const ValueKey('continue-learning'), onPressed: _continueLearning, icon: const Icon(Icons.arrow_back_rounded, size: 18), label: const Text('تابع التعلّم'), style: ElevatedButton.styleFrom(backgroundColor: Colors.white, foregroundColor: navy, elevation: 0, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13)))),
     ]),
   ));
 
@@ -183,6 +183,17 @@ class _AcademyHomeState extends State<AcademyHome> {
       ])),
       IconButton(key: ValueKey('open-course-$index'), onPressed: () => _openCourse(c, index), icon: const Icon(Icons.chevron_left_rounded, color: Color(0xFF9AA5B5))),
     ]));
+  }
+
+  Future<void> _continueLearning() async {
+    for (var index = 0; index < courseIds.length; index++) {
+      final completed = completedCounts[courseIds[index]] ?? 0;
+      if (completed < lessonTotals[index]) {
+        await _openCourse(courseData[index], index);
+        return;
+      }
+    }
+    notice('أحسنت! أكملت جميع الدروس المتاحة حالياً.');
   }
 
   Future<void> _openCourse(List<String> course, int index) async {
