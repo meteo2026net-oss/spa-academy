@@ -246,15 +246,18 @@ const Map<String, List<LessonUnit>> lessonCatalog = {
     LessonUnit('بناء الجملة والأسماء', [
       Lesson('ترتيب الكلمات في الجملة', '9 دقائق', 'تتعرف على الترتيب الشائع: فاعل ثم فعل ثم مفعول أو تكملة.', ['ابدأ غالباً بالفاعل', 'يأتي الفعل بعد الفاعل', 'تأتي بقية المعلومات بعد الفعل'], 'Mona reads a book.', 'ما الترتيب الأساسي الصحيح؟', ['Verb + Subject + Object', 'Subject + Verb + Object', 'Object + Verb + Subject'], 1, 'الترتيب الأساسي هو الفاعل ثم الفعل ثم المفعول.'),
       Lesson('الأسماء المفردة والجمع', '10 دقائق', 'تتعلم تكوين الجمع المنتظم وبعض صيغ الجمع الشائعة.', ['نضيف s في حالات كثيرة', 'نضيف es لبعض النهايات', 'توجد جموع غير منتظمة مثل children'], 'one book → two books', 'ما جمع كلمة box؟', ['boxs', 'boxes', 'boxies'], 1, 'نضيف es إلى الكلمات المنتهية بـ x.'),
+      Lesson('أدوات التنكير والتعريف a و an و the', '10 دقائق', 'تتعرف على الفرق بين a و an و the في الأسماء المفردة.', ['a قبل صوت ساكن: a book', 'an قبل صوت متحرك: an apple', 'the لشيء محدد أو معروف'], 'I have an umbrella and a bag. The bag is blue.', 'أي اختيار صحيح؟', ['a apple', 'an apple', 'the apple دائماً دون سياق'], 1, 'نستخدم an قبل apple لأنها تبدأ بصوت متحرك.')
     ]),
     LessonUnit('الأزمنة الأساسية', [
       Lesson('المضارع البسيط', '12 دقيقة', 'تستخدمه للعادات والحقائق والأمور المتكررة.', ['I work every day.', 'نضيف s غالباً مع he و she و it', 'نستخدم do و does في الأسئلة'], 'She works in a school.', 'He ___ coffee.', ['drink', 'drinks', 'drinking'], 1, 'نضيف s إلى الفعل مع He في المضارع البسيط.'),
       Lesson('المضارع المستمر', '12 دقيقة', 'تستخدمه للتعبير عن حدث يجري الآن.', ['am / is / are + verb-ing', 'نستخدم now كثيراً', 'اختر be وفق الفاعل'], 'They are studying now.', 'I ___ reading.', ['am', 'is', 'are'], 0, 'نستخدم am مع I.'),
       Lesson('الماضي البسيط', '13 دقيقة', 'تتعرف على الأحداث المنتهية في الماضي.', ['الأفعال المنتظمة غالباً تنتهي بـ ed', 'توجد أفعال غير منتظمة مثل went', 'نستخدم did في السؤال والنفي'], 'We visited our friends yesterday.', 'ما الماضي من go؟', ['goed', 'went', 'gone'], 1, 'Went هو الماضي البسيط من go.'),
+      Lesson('المستقبل باستخدام will', '10 دقائق', 'تستخدم will للتحدث عن قرارات وتوقعات مستقبلية بسيطة.', ['will + الفعل بصيغته الأساسية', 'will not أو won’t للنفي', 'Will you…? للسؤال'], 'I will call you tomorrow.', 'أكمل الجملة: She will ___ tomorrow.', ['comes', 'coming', 'come'], 2, 'بعد will نستخدم الفعل بصيغته الأساسية come.')
     ]),
     LessonUnit('النفي والمراجعة', [
       Lesson('النفي وتكوين الأسئلة', '11 دقيقة', 'تستخدم not و do و does و did في الجمل الأساسية.', ['do not مع I و you و we و they', 'does not مع he و she و it', 'did not للماضي'], 'She does not work on Friday.', 'They ___ play tennis.', ['does not', 'do not', 'is not'], 1, 'نستخدم do not مع They.'),
       Lesson('اختبار مراجعة القواعد', '10 دقائق', 'تطبق القواعد في ترتيب الجملة والأزمنة والنفي.', ['راجع الفاعل والفعل', 'حدد زمن الجملة من سياقها', 'تحقق من توافق الفعل مع الفاعل'], 'Yesterday, Ali watched a film.', 'أي جملة في الماضي البسيط؟', ['Ali watches TV.', 'Ali is watching TV.', 'Ali watched TV.'], 2, 'Watched صيغة الماضي البسيط للفعل watch.'),
+      Lesson('حروف الجر الأساسية للمكان', '10 دقائق', 'تستخدم in و on و under و next to لوصف مكان الأشياء.', ['in = داخل', 'on = على سطح', 'under = تحت و next to = بجانب'], 'The keys are on the table.', 'أين المفاتيح في الجملة؟', ['تحت الطاولة', 'على الطاولة', 'داخل الحقيبة'], 1, 'On the table تعني على الطاولة.')
     ]),
   ],
   'conversation': [
