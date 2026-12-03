@@ -189,3 +189,11 @@ Do not describe this project as production-ready until backend persistence, auth
 - Added the official `material_ui` dependency (currently pinned by compatible caret range at `^1.12.0`).
 - This is a compatibility migration; it does not change the app's user-facing learning flow.
 - A new CI run must verify dependency resolution, analysis, widget tests, and Android debug APK upload before the migration is considered validated.
+
+
+## CI follow-up — vocabulary widget test corrections (2026-12-03)
+
+- Inspected the failed Flutter 3.50.1 CI run: analysis passed, while 14 widget tests passed and two vocabulary tests failed.
+- The review-again test used a text finder for an action label that was not reliably discoverable after the reveal interaction. Added a stable widget key to the review-again action and updated the test to tap that key.
+- The expanded-vocabulary test incorrectly expected a later word (such as “Goodbye”) to be displayed immediately after selecting a topic, even though the screen intentionally shows one flashcard at a time. Replaced that UI assumption with direct assertions against the 24-word vocabulary catalogue and its topic membership.
+- A fresh CI run must pass all widget tests and complete the Android debug APK build before an APK can be offered.

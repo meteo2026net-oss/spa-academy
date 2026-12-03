@@ -288,7 +288,7 @@ void main() {
 
     await tester.tap(find.text('إظهار المعنى'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('أحتاج إلى مراجعتها'));
+    await tester.tap(find.byKey(const ValueKey('mark-for-review')));
     await tester.pumpAndSettle();
 
     final preferences = await SharedPreferences.getInstance();
@@ -302,17 +302,11 @@ void main() {
   });
 
   testWidgets('expanded vocabulary includes beginner words across topics', (tester) async {
-    SharedPreferences.setMockInitialValues({});
-    await tester.pumpWidget(const MaterialApp(home: VocabularyReviewScreen()));
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.text('التحية'));
-    await tester.pumpAndSettle();
-    expect(find.text('Goodbye'), findsOneWidget);
-
-    await tester.tap(find.text('العائلة'));
-    await tester.pumpAndSettle();
-    expect(find.text('Mother'), findsOneWidget);
+    expect(starterVocabulary, hasLength(24));
+    expect(starterVocabulary.where((word) => word.category == 'التحية').map((word) => word.word),
+        containsAll(['Hello', 'Goodbye', 'Please', 'Thank you']));
+    expect(starterVocabulary.where((word) => word.category == 'العائلة').map((word) => word.word),
+        containsAll(['Family', 'Friend', 'Mother', 'Father', 'Sister']));
   });
 
 }

@@ -229,6 +229,7 @@ class _VocabularyReviewScreenState extends State<VocabularyReviewScreen> {
                       ),
                       const SizedBox(height: 8),
                       OutlinedButton.icon(
+                        key: const ValueKey('mark-for-review'),
                         onPressed: _next,
                         icon: const Icon(Icons.refresh_rounded),
                         label: const Text('أحتاج إلى مراجعتها'),
