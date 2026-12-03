@@ -57,9 +57,11 @@ void main() {
 
     final wrongOption = find.byType(RadioListTile<int>).at(1);
     await tester.ensureVisible(wrongOption);
+    await tester.pumpAndSettle();
     await tester.tap(wrongOption);
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('تحقق من الإجابة'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('تحقق من الإجابة'));
     await tester.pumpAndSettle();
     expect(find.textContaining('ليست الإجابة الصحيحة'), findsOneWidget);
