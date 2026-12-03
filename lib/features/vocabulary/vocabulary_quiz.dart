@@ -35,9 +35,8 @@ class _VocabularyQuizScreenState extends State<VocabularyQuizScreen> {
       starterVocabulary[(sourceIndex + 11) % starterVocabulary.length],
     ];
     // Rotate and alternate direction so the correct answer is not always first.
-    final shift = _questionIndex % options.length;
-    final rotated = [...options.skip(shift), ...options.take(shift)];
-    return _questionIndex.isOdd ? rotated.reversed.toList() : rotated;
+    final shift = (_questionIndex * 2) % options.length;
+    return [...options.skip(shift), ...options.take(shift)];
   }
 
   int get _scorePercent => ((_correctAnswers / _questions.length) * 100).round();
