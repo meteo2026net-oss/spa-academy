@@ -37,7 +37,7 @@ Important limitations:
 
 Committed screens/features:
 - Arabic RTL dashboard, progress cards, weekly activity, and searchable course lists (including clear-search and empty-result states). Dashboard course cards and overall completion statistics now derive from locally persisted lesson completions.
-- Three sample course tracks with a structured lesson catalogue: English A1 (16 lessons), grammar basics (10 lessons), and conversation (6 lessons), for 32 sample lessons total.
+- Three sample course tracks with a structured lesson catalogue: English A1 (16 lessons), grammar basics (10 lessons), and conversation (9 lessons), for 35 sample lessons total.
 - Unit/lesson navigation, learning objectives, key points, worked examples, multiple-choice quizzes, answer feedback/retry, and lesson completion persisted locally on the current device (scoped by course).
 - Bottom navigation for home, courses, explore, and profile.
 - Explore categories and profile/achievement/settings views.
@@ -128,3 +128,12 @@ Do not describe this project as production-ready until backend persistence, auth
 - Updated the Flutter dashboard lesson denominator and progress expectations to 32 sample lessons across all three tracks.
 - Added widget coverage for the three new grammar lessons and corrected the saved-progress test to use the updated 10-lesson grammar total and 9% aggregate progress.
 - These additions remain sample learning content; they do not constitute a complete grammar syllabus or a certified course.
+
+
+## Follow-up update — 2026-12-03 (conversation practice expansion and CI regression fix)
+
+- Expanded the conversation sample track from 6 to 9 lessons with phone calls, polite requests for help, and arranging a meeting.
+- Updated the Flutter course total to 35 sample lessons across English A1 (16), grammar basics (10), and conversation (9).
+- Added widget coverage for all three new conversation lessons.
+- Fixed a stale test scroll target in the dashboard progress test: it searched for the old grammar total (7 lessons) after the displayed total had already been updated to 10. The assertion and scroll target now use the same current value.
+- The preceding CI run passed Flutter analysis and 10 widget tests; one dashboard progress test failed because its scroll finder still targeted the removed old text. The APK step was skipped by the workflow after the test failure. A fresh CI run is required to verify this correction and the expanded conversation catalogue.
