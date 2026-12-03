@@ -98,6 +98,7 @@ void main() {
 
     expect(find.text('03'), findsNWidgets(2));
     expect(find.text('1 من 8 دروس'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('2 من 7 دروس'), 280);
     expect(find.text('2 من 7 دروس'), findsOneWidget);
     expect(find.text('14%'), findsOneWidget);
   });
