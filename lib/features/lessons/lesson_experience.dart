@@ -66,17 +66,20 @@ class _CourseLessonsScreenState extends State<CourseLessonsScreen> {
   Widget _lessonTile(Lesson lesson, int unitIndex, int lessonIndex) {
     final key = '$unitIndex-$lessonIndex';
     final done = completed.contains(key);
-    return ListTile(
-      contentPadding: const EdgeInsets.symmetric(horizontal: 2),
-      leading: CircleAvatar(radius: 19, backgroundColor: done ? const Color(0xFFE5F8F2) : const Color(0xFFEAF1FF),
-        child: Icon(done ? Icons.check_rounded : Icons.play_arrow_rounded, color: done ? const Color(0xFF22A887) : _blue)),
-      title: Text(lesson.title, style: const TextStyle(color: _ink, fontSize: 13, fontWeight: FontWeight.w800)),
-      subtitle: Text('درس · ' + lesson.duration, style: const TextStyle(color: _muted, fontSize: 10)),
-      trailing: Icon(done ? Icons.check_circle : Icons.chevron_left_rounded, color: done ? const Color(0xFF22A887) : _muted),
-      onTap: () async {
-        final result = await Navigator.push<bool>(context, MaterialPageRoute(builder: (_) => LessonDetailScreen(lesson: lesson, number: lessonIndex + 1)));
-        if (result == true && mounted) setState(() => completed.add(key));
-      },
+    return Material(
+      color: Colors.transparent,
+      child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 2),
+        leading: CircleAvatar(radius: 19, backgroundColor: done ? const Color(0xFFE5F8F2) : const Color(0xFFEAF1FF),
+          child: Icon(done ? Icons.check_rounded : Icons.play_arrow_rounded, color: done ? const Color(0xFF22A887) : _blue)),
+        title: Text(lesson.title, style: const TextStyle(color: _ink, fontSize: 13, fontWeight: FontWeight.w800)),
+        subtitle: Text('درس · ' + lesson.duration, style: const TextStyle(color: _muted, fontSize: 10)),
+        trailing: Icon(done ? Icons.check_circle : Icons.chevron_left_rounded, color: done ? const Color(0xFF22A887) : _muted),
+        onTap: () async {
+          final result = await Navigator.push<bool>(context, MaterialPageRoute(builder: (_) => LessonDetailScreen(lesson: lesson, number: lessonIndex + 1)));
+          if (result == true && mounted) setState(() => completed.add(key));
+        },
+      ),
     );
   }
 }
