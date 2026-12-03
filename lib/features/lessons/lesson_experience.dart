@@ -235,6 +235,12 @@ const Map<String, List<LessonUnit>> lessonCatalog = {
       Lesson('الطعام والشراب', '10 دقائق', 'تستخدم أسماء أطعمة ومشروبات شائعة للتحدث عن وجباتك.', ['bread = خبز و water = ماء', 'fruit = فاكهة و vegetables = خضروات', 'I like… للتعبير عن الإعجاب'], 'I like fruit, but I do not like coffee.', 'ما معنى vegetables؟', ['الفواكه', 'الخضروات', 'المشروبات'], 1, 'Vegetables تعني الخضروات.'),
       Lesson('التسوّق والأسعار', '11 دقيقة', 'تسأل عن سعر منتج وتفهم الأرقام والتعبيرات البسيطة في المتجر.', ['How much is it? للسؤال عن السعر', 'It costs… لذكر السعر', 'cheap = رخيص و expensive = غالٍ'], 'How much is this bag? — It is ten pounds.', 'ما العبارة المناسبة للسؤال عن السعر؟', ['How old are you?', 'How much is it?', 'Where do you live?'], 1, 'How much is it? هي العبارة الشائعة للسؤال عن السعر.'),
     ]),
+    LessonUnit('الروتين والوقت والطقس', [
+      Lesson('الروتين اليومي', '10 دقائق', 'تصف أنشطتك المعتادة خلال اليوم باستخدام أفعال بسيطة.', ['wake up = أستيقظ و have breakfast = أتناول الفطور', 'go to work / school = أذهب إلى العمل أو المدرسة', 'usually تعني عادةً'], 'I usually wake up at seven and have breakfast.', 'ما معنى usually؟', ['نادراً', 'عادةً', 'غداً'], 1, 'Usually تعني عادةً، وتصف ما يحدث بشكل متكرر.'),
+      Lesson('الساعة والمواعيد اليومية', '10 دقائق', 'تسأل عن الوقت وتذكر موعداً بسيطاً خلال يومك.', ['What time is it? للسؤال عن الوقت', 'o’clock للساعة الكاملة', 'at eight تعني عند الساعة الثامنة'], 'My English lesson starts at nine o’clock.', 'أي عبارة تعني «كم الساعة؟»', ['What time is it?', 'What is your job?', 'Where is the bus?'], 0, 'What time is it? هي صيغة السؤال عن الوقت.'),
+      Lesson('الطقس والفصول', '9 دقائق', 'تصف حالة الطقس وتتعرف على كلمات شائعة للفصول.', ['sunny = مشمس و rainy = ماطر', 'cold = بارد و hot = حار', 'spring و summer و autumn و winter هي الفصول'], 'It is sunny and warm today.', 'ما معنى rainy؟', ['مشمس', 'ماطر', 'عاصف'], 1, 'Rainy تعني ماطر.'),
+      Lesson('الملابس والألوان', '10 دقائق', 'تسمي قطع ملابس وألواناً وتصف ما ترتديه.', ['shirt = قميص و jacket = سترة', 'trousers = بنطال و shoes = حذاء', 'ضع اللون قبل اسم الشيء: a blue shirt'], 'I am wearing a black jacket and blue jeans.', 'أين نضع اللون في عبارة a red bag؟', ['بعد كلمة bag', 'قبل كلمة bag', 'لا نستخدم اللون'], 1, 'في الإنجليزية يأتي اللون عادةً قبل الاسم: a red bag.'),
+    ]),
   ],
   'grammar_basics': [
     LessonUnit('بناء الجملة والأسماء', [
