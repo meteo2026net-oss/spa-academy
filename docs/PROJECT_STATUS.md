@@ -180,3 +180,12 @@ Do not describe this project as production-ready until backend persistence, auth
 - Added new words across greetings, family, study, and daily-life categories, each with an Arabic meaning and contextual example.
 - Updated progress totals and widget coverage for the expanded content.
 - The bank remains a starter resource, not a complete certified A1 syllabus.
+
+
+## CI follow-up — Flutter 3.50 Material package migration
+
+- The first retry after the vocabulary import correction reached analysis but still failed because Flutter 3.50 deprecates the SDK-bundled `package:flutter/material.dart` import.
+- Migrated the Flutter app, lesson screen, vocabulary screen, and widget tests to the official standalone `material_ui` package.
+- Added the official `material_ui` dependency (currently pinned by compatible caret range at `^1.12.0`).
+- This is a compatibility migration; it does not change the app's user-facing learning flow.
+- A new CI run must verify dependency resolution, analysis, widget tests, and Android debug APK upload before the migration is considered validated.

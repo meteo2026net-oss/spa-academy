@@ -34,6 +34,8 @@ The native Android CI workflow runs the unit tests and creates a debug APK. Its 
 
 ## Primary Flutter application
 
+The app uses Flutter's standalone `material_ui` package for Material widgets, matching Flutter 3.50+ and avoiding deprecated SDK-bundled Material imports.
+
 The primary Flutter application currently provides:
 
 - Arabic RTL dashboard with live course completion cards and summary statistics calculated from locally saved lesson progress.

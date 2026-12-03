@@ -1,6 +1,6 @@
 // ignore_for_file: deprecated_member_use, prefer_interpolation_to_compose_strings
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _navy = Color(0xFF17385F), _blue = Color(0xFF3978F6), _ink = Color(0xFF17243A), _muted = Color(0xFF8792A5);
