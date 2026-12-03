@@ -48,11 +48,13 @@ class _AcademyHomeState extends State<AcademyHome> {
       for (final id in courseIds) {
         values[id] = (preferences.getStringList('spa_academy_completed_$id') ?? const []).length;
       }
-      if (mounted) setState(() {
-        completedCounts
-          ..clear()
-          ..addAll(values);
-      });
+      if (mounted) {
+        setState(() {
+          completedCounts
+            ..clear()
+            ..addAll(values);
+        });
+      }
     } catch (_) {
       // The dashboard remains usable when local preferences are unavailable.
     }
