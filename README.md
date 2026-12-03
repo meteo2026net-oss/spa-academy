@@ -37,7 +37,7 @@ The native Android CI workflow runs the unit tests and creates a debug APK. Its 
 The primary Flutter application currently provides:
 
 - Arabic RTL dashboard with live course completion cards and summary statistics calculated from locally saved lesson progress.
-- Three sample course tracks with a structured lesson catalogue: English A1 (8 lessons), grammar basics (7 lessons), and conversation (6 lessons).
+- Three sample course tracks with a structured lesson catalogue: English A1 (12 lessons), grammar basics (7 lessons), and conversation (6 lessons), for 25 sample lessons in total.
 - Unit and lesson navigation, lesson explanations, key learning points, examples, and multiple-choice knowledge checks.
 - Course cards and dashboard completion statistics refresh from saved local progress when returning from a course.
 - The dashboard “Continue learning” action opens the first course that still has unfinished lessons, and shows a completion message when all current lessons are complete.
