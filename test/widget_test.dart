@@ -80,6 +80,11 @@ void main() {
     await tester.tap(completeLesson);
     await tester.pumpAndSettle();
     expect(find.text('1 من 8 درس مكتمل'), findsOneWidget);
+    final preferences = await SharedPreferences.getInstance();
+    expect(
+      DateTime.tryParse(preferences.getString('spa_academy_completed_at_english_a1_0-0') ?? ''),
+      isNotNull,
+    );
 
     await tester.pageBack();
     await tester.pumpAndSettle();
