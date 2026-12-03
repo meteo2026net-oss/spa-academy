@@ -172,3 +172,11 @@ Do not describe this project as production-ready until backend persistence, auth
 - Marking a word as mastered clears its review-again status.
 - Added widget coverage for persistence and priority after reopening the review screen.
 - These learning states remain local to the device; cross-device synchronization is not implemented.
+
+
+## Follow-up update — expanded beginner vocabulary
+
+- Expanded the review bank from 12 to 24 original beginner-level words.
+- Added new words across greetings, family, study, and daily-life categories, each with an Arabic meaning and contextual example.
+- Updated progress totals and widget coverage for the expanded content.
+- The bank remains a starter resource, not a complete certified A1 syllabus.
