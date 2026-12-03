@@ -1,6 +1,7 @@
 // ignore_for_file: deprecated_member_use, prefer_interpolation_to_compose_strings
 
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 const _navy = Color(0xFF17385F), _blue = Color(0xFF3978F6), _ink = Color(0xFF17243A), _muted = Color(0xFF8792A5);
 
@@ -24,6 +25,37 @@ class CourseLessonsScreen extends StatefulWidget {
 }
 class _CourseLessonsScreenState extends State<CourseLessonsScreen> {
   final Set<String> completed = {};
+  bool _isLoading = true;
+
+  String get _progressStorageKey => 'spa_academy_completed_${widget.courseId}';
+
+  @override
+  void initState() {
+    super.initState();
+    _loadProgress();
+  }
+
+  Future<void> _loadProgress() async {
+    try {
+      final preferences = await SharedPreferences.getInstance();
+      final saved = preferences.getStringList(_progressStorageKey) ?? const [];
+      if (mounted) setState(() => completed.addAll(saved));
+    } catch (_) {
+      // Keep the in-memory experience available if local storage is unavailable.
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
+  Future<void> _saveProgress() async {
+    try {
+      final preferences = await SharedPreferences.getInstance();
+      await preferences.setStringList(_progressStorageKey, completed.toList());
+    } catch (_) {
+      // A storage issue must not block lesson completion in the current session.
+    }
+  }
+
   List<LessonUnit> get units => lessonCatalog[widget.courseId] ?? const [];
   int get total => units.fold(0, (n, u) => n + u.lessons.length);
 
@@ -33,7 +65,11 @@ class _CourseLessonsScreenState extends State<CourseLessonsScreen> {
     return Directionality(textDirection: TextDirection.rtl, child: Scaffold(
       backgroundColor: const Color(0xFFF5F7FB),
       appBar: AppBar(backgroundColor: Colors.white, foregroundColor: _ink, elevation: 0, title: const Text('محتوى الدورة')),
-      body: units.isEmpty ? const Center(child: Text('لا توجد دروس متاحة لهذه الدورة')) : CustomScrollView(slivers: [
+      body: _isLoading
+          ? const Center(child: CircularProgressIndicator())
+          : units.isEmpty
+              ? const Center(child: Text('لا توجد دروس متاحة لهذه الدورة'))
+              : CustomScrollView(slivers: [
         SliverToBoxAdapter(child: Container(
           margin: const EdgeInsets.all(16), padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(gradient: const LinearGradient(colors: [_navy, Color(0xFF2B619D)]), borderRadius: BorderRadius.circular(22)),
@@ -77,7 +113,10 @@ class _CourseLessonsScreenState extends State<CourseLessonsScreen> {
         trailing: Icon(done ? Icons.check_circle : Icons.chevron_left_rounded, color: done ? const Color(0xFF22A887) : _muted),
         onTap: () async {
           final result = await Navigator.push<bool>(context, MaterialPageRoute(builder: (_) => LessonDetailScreen(lesson: lesson, number: lessonIndex + 1)));
-          if (result == true && mounted) setState(() => completed.add(key));
+          if (result == true && mounted) {
+            setState(() => completed.add(key));
+            await _saveProgress();
+          }
         },
       ),
     );
@@ -155,7 +194,7 @@ class _LessonDetailScreenState extends State<LessonDetailScreen> {
           onPressed: submitted && correct ? () => Navigator.pop(context, true) : null,
           icon: const Icon(Icons.task_alt_rounded), label: const Text('إكمال الدرس'))),
         const SizedBox(height: 10),
-        const Text('يُحفظ التقدم خلال جلسة التطبيق الحالية فقط. حفظه بحساب الطالب يتطلب ربط قاعدة بيانات وخدمة خلفية.',
+        const Text('يُحفظ تقدمك محلياً على هذا الجهاز. مزامنته بين الأجهزة تتطلب حساباً وقاعدة بيانات.',
           textAlign: TextAlign.center, style: TextStyle(color: _muted, fontSize: 10, height: 1.5)),
       ]),
     ));
