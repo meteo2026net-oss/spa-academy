@@ -79,7 +79,7 @@ void main() {
     final completeLesson = find.text('إكمال الدرس');
     await tester.tap(completeLesson);
     await tester.pumpAndSettle();
-    expect(find.text('1 من 12 درس مكتمل'), findsOneWidget);
+    expect(find.text('1 من 16 درس مكتمل'), findsOneWidget);
     final preferences = await SharedPreferences.getInstance();
     expect(
       DateTime.tryParse(preferences.getString('spa_academy_completed_at_english_a1_0-0') ?? ''),
@@ -90,7 +90,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('open-course-0')));
     await tester.pumpAndSettle();
-    expect(find.text('1 من 12 درس مكتمل'), findsOneWidget);
+    expect(find.text('1 من 16 درس مكتمل'), findsOneWidget);
   });
 
   testWidgets('continue learning opens the first course with unfinished lessons', (tester) async {
@@ -162,10 +162,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('03'), findsNWidgets(2));
-    expect(find.text('1 من 8 دروس'), findsOneWidget);
+    expect(find.text('1 من 16 دروس'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('2 من 7 دروس'), 280);
     expect(find.text('2 من 7 دروس'), findsOneWidget);
-    expect(find.text('12%'), findsOneWidget);
+    expect(find.text('10%'), findsOneWidget);
   });
 
   testWidgets('English A1 includes the extended family and home unit', (tester) async {
@@ -185,6 +185,27 @@ void main() {
     expect(find.text('أفراد الأسرة'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('التسوّق والأسعار'), 260);
     expect(find.text('التسوّق والأسعار'), findsOneWidget);
+  });
+
+  testWidgets('English A1 includes daily routine, time, weather, and clothes lessons', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    tester.view.physicalSize = const Size(800, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const SpaAcademyApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('open-course-0')));
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(find.text('الروتين والوقت والطقس'), 300);
+    expect(find.text('الروتين اليومي'), findsOneWidget);
+    expect(find.text('الساعة والمواعيد اليومية'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('الملابس والألوان'), 260);
+    expect(find.text('الطقس والفصول'), findsOneWidget);
+    expect(find.text('الملابس والألوان'), findsOneWidget);
+    expect(find.text('0 من 16 درس مكتمل'), findsOneWidget);
   });
 
 }
