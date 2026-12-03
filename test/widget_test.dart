@@ -40,7 +40,7 @@ void main() {
 
   testWidgets('course opens real lesson content and completes a lesson', (tester) async {
     await tester.pumpWidget(const SpaAcademyApp());
-    await tester.tap(find.byType(IconButton).first);
+    await tester.tap(find.byKey(const ValueKey('open-course-0')));
     await tester.pumpAndSettle();
 
     expect(find.text('محتوى الدورة'), findsOneWidget);
