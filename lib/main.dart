@@ -1,6 +1,7 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:flutter/material.dart';
+import 'features/lessons/lesson_experience.dart';
 
 void main() => runApp(const SpaAcademyApp());
 
@@ -150,31 +151,15 @@ class _AcademyHomeState extends State<AcademyHome> {
   }
 
   void _openCourse(List<String> course, int index) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (context) => Directionality(textDirection: TextDirection.rtl, child: Container(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
-        decoration: const BoxDecoration(color: Colors.white, borderRadius: BorderRadius.vertical(top: Radius.circular(26))),
-        child: SafeArea(top: false, child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Center(child: Container(width: 42, height: 4, decoration: BoxDecoration(color: const Color(0xFFE2E7EF), borderRadius: BorderRadius.circular(5)))),
-          const SizedBox(height: 20),
-          Text(course[0], style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w900, color: ink)),
-          const SizedBox(height: 5), Text(course[1], style: const TextStyle(color: Color(0xFF8792A5), fontSize: 12)),
-          const SizedBox(height: 17),
-          const Text('محتوى الدورة', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: ink)),
-          const SizedBox(height: 10),
-          ...List.generate(5, (lesson) => Padding(padding: const EdgeInsets.only(bottom: 8), child: Material(color: const Color(0xFFF6F8FC), borderRadius: BorderRadius.circular(14), child: ListTile(
-            leading: CircleAvatar(radius: 17, backgroundColor: const Color(0xFFEAF1FF), child: Text('${lesson + 1}', style: const TextStyle(color: blue, fontWeight: FontWeight.w800, fontSize: 12))),
-            title: Text(['مقدمة الدورة', 'المفردات الأساسية', 'التطبيق العملي', 'تمارين ومراجعة', 'اختبار قصير'][lesson], style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: ink)),
-            trailing: const Icon(Icons.play_circle_outline_rounded, color: blue),
-            onTap: () { Navigator.pop(context); notice('المحتوى التعليمي الحقيقي سيُربط لاحقاً'); },
-          )))),
-          const SizedBox(height: 8),
-          SizedBox(width: double.infinity, child: FilledButton(onPressed: () { Navigator.pop(context); notice('تم فتح الدورة'); }, child: const Text('متابعة الدورة'))),
-        ])),
-      )),
+    const courseIds = ['english_a1', 'grammar_basics', 'conversation'];
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => CourseLessonsScreen(
+          courseTitle: course[0],
+          courseId: courseIds[index],
+        ),
+      ),
     );
   }
 
