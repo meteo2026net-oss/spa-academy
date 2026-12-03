@@ -6,7 +6,7 @@ The Flutter client now includes a structured, in-app lesson experience for the t
 - Grammar basics: 7 lessons across 3 units.
 - Conversation: 6 lessons across 3 units.
 
-Each lesson includes a learning objective, key points, a worked example, and a short multiple-choice knowledge check. A learner can mark a lesson complete after selecting the correct answer. Course screens display unit groupings and session progress.
+Each lesson includes a learning objective, key points, a worked example, and a short multiple-choice knowledge check. A learner can retry after an incorrect answer and mark a lesson complete after selecting the correct answer. Course screens display unit groupings and session progress.
 
 ## Current scope and limitations
 
