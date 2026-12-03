@@ -37,10 +37,11 @@ Important limitations:
 
 Committed screens/features:
 - Arabic RTL dashboard, progress cards, weekly activity, and searchable course lists (including clear-search and empty-result states).
+- Three sample course tracks with a structured lesson catalogue: English A1 (8 lessons), grammar basics (7 lessons), and conversation (6 lessons).
+- Unit/lesson navigation, learning objectives, key points, worked examples, multiple-choice quizzes, answer feedback/retry, and in-session completion progress.
 - Bottom navigation for home, courses, explore, and profile.
-- Course list and sample course-detail sheet.
 - Explore categories and profile/achievement/settings views.
-- Widget tests for dashboard rendering and navigation.
+- Widget tests for dashboard rendering, navigation, search, lesson content, quiz retry, and lesson completion.
 
 The primary Flutter app currently uses sample data and local UI state. It is the only client to receive new product features going forward.
 
