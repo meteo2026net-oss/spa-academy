@@ -40,3 +40,7 @@ Flutter widget tests cover dashboard rendering, navigation, search, opening a co
 ### Vocabulary topic filters
 
 The starter vocabulary set is grouped into greetings, family, study, and daily life. Topic chips filter the remaining review queue without changing the overall mastered-word count. Selecting a topic resets the current card and hides any previously revealed answer.
+
+### Review-again queue
+
+When a learner chooses **أحتاج إلى مراجعتها**, the word ID is saved locally and moved to the front of the next review queue. The next unreviewed card remains selected after reordering. Marking a word as mastered removes it from the review-again list. Both mastered and review-again states use SharedPreferences and are device-local.

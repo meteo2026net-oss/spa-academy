@@ -162,3 +162,13 @@ Do not describe this project as production-ready until backend persistence, auth
 - Added topic chips to filter the review queue; the all-topics view remains available.
 - Added a widget test confirming topic filtering displays matching words and hides words from other topics.
 - The mastered count remains global across topics; mastery remains local to the device.
+
+
+## Follow-up update — saved review-again queue
+
+- Added a separate local list for words marked as needing another review.
+- Review-again words are prioritized at the front of the remaining practice queue.
+- The next card is preserved correctly when the queue is reordered.
+- Marking a word as mastered clears its review-again status.
+- Added widget coverage for persistence and priority after reopening the review screen.
+- These learning states remain local to the device; cross-device synchronization is not implemented.

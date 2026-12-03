@@ -78,3 +78,5 @@ The Flutter application currently contains a working UI prototype and CI build p
 See [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) for the tracked status and next milestones. For Firebase, App Check, Gemini configuration, and secret handling, see [docs/CONFIGURATION_AND_SECRETS.md](docs/CONFIGURATION_AND_SECRETS.md).
 
 - Vocabulary review is organized by topic: greetings, family, study, and daily life; learners can filter the remaining cards by topic.
+
+- Vocabulary review now saves words marked for another review and prioritizes them in the remaining practice queue. The review-again list is stored locally on the device.
