@@ -281,4 +281,24 @@ void main() {
     expect(find.text('Hello'), findsNothing);
   });
 
+  testWidgets('vocabulary marked for review is saved and prioritized', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(const MaterialApp(home: VocabularyReviewScreen()));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('إظهار المعنى'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('أحتاج إلى مراجعتها'));
+    await tester.pumpAndSettle();
+
+    final preferences = await SharedPreferences.getInstance();
+    expect(preferences.getStringList('spa_academy_review_again_v1'), ['hello']);
+    expect(find.text('1 كلمة بانتظار إعادة المراجعة'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpWidget(const MaterialApp(home: VocabularyReviewScreen()));
+    await tester.pumpAndSettle();
+    expect(find.text('Hello'), findsOneWidget);
+  });
+
 }
