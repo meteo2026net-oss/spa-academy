@@ -88,4 +88,18 @@ void main() {
     expect(find.text('1 من 8 درس مكتمل'), findsOneWidget);
   });
 
+  testWidgets('dashboard reflects saved course progress', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'spa_academy_completed_english_a1': ['0-0'],
+      'spa_academy_completed_grammar_basics': ['0-0', '1-0'],
+    });
+    await tester.pumpWidget(const SpaAcademyApp());
+    await tester.pumpAndSettle();
+
+    expect(find.text('01'), findsOneWidget);
+    expect(find.text('1 من 8 دروس'), findsOneWidget);
+    expect(find.text('2 من 7 دروس'), findsOneWidget);
+    expect(find.text('14%'), findsOneWidget);
+  });
+
 }
