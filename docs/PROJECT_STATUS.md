@@ -37,7 +37,7 @@ Important limitations:
 
 Committed screens/features:
 - Arabic RTL dashboard, progress cards, weekly activity, and searchable course lists (including clear-search and empty-result states). Dashboard course cards and overall completion statistics now derive from locally persisted lesson completions.
-- Three sample course tracks with a structured lesson catalogue: English A1 (8 lessons), grammar basics (7 lessons), and conversation (6 lessons).
+- Three sample course tracks with a structured lesson catalogue: English A1 (16 lessons), grammar basics (7 lessons), and conversation (6 lessons), for 29 sample lessons total.
 - Unit/lesson navigation, learning objectives, key points, worked examples, multiple-choice quizzes, answer feedback/retry, and lesson completion persisted locally on the current device (scoped by course).
 - Bottom navigation for home, courses, explore, and profile.
 - Explore categories and profile/achievement/settings views.
@@ -109,3 +109,13 @@ Do not describe this project as production-ready until backend persistence, auth
 - Updated the dashboard course catalogue total and overall progress denominator so progress remains consistent with the actual lesson catalogue (25 sample lessons across all three tracks).
 - Added a widget test that opens English A1 and verifies the new unit and shopping lesson are reachable.
 - This is an incremental sample-content expansion, not a complete accredited A1 syllabus. Audio, video, teacher-reviewed curriculum, and backend content management remain future work.
+
+
+## Follow-up update — 2026-12-03 (English A1 everyday-life expansion)
+
+- Expanded the Flutter English A1 sample catalogue from 12 to 16 lessons, adding a fifth unit on daily routines, telling the time, weather/seasons, and clothes/colours.
+- Updated the dashboard's A1 lesson total and overall progress denominator to 29 lessons across the three sample tracks.
+- Corrected the dashboard progress widget test, which still expected the old 8-lesson A1 total and 12% aggregate progress. With 3 saved completions across 29 lessons, the correct rounded aggregate is 10%.
+- Added a widget test covering the four new lessons and the updated A1 course total.
+- Previous CI run 47048937761 completed analysis successfully but its widget tests failed on the stale A1 count assertion; APK build and artifact upload were skipped. The corrected commit triggers a fresh CI run.
+- Content remains original sample material and is not a complete or accredited A1 syllabus. Audio, video, backend delivery, and cross-device progress sync remain outstanding.
