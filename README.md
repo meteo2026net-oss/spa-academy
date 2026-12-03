@@ -39,7 +39,7 @@ The primary Flutter application currently provides:
 - Arabic RTL dashboard and learning summary.
 - Three sample course tracks with a structured lesson catalogue: English A1 (8 lessons), grammar basics (7 lessons), and conversation (6 lessons).
 - Unit and lesson navigation, lesson explanations, key learning points, examples, and multiple-choice knowledge checks.
-- Quiz feedback, incorrect-answer retry, lesson completion, and in-session course progress.
+- Quiz feedback, incorrect-answer retry, lesson completion, and locally persisted course progress on the device.
 - Searchable course lists, explore categories, profile/achievements, and bottom navigation.
 - Widget tests for dashboard, navigation, search, lesson navigation, quiz retry, and completion.
 
@@ -69,6 +69,6 @@ GitHub Actions runs Flutter analysis, widget tests, and an Android debug build. 
 
 ## Current product maturity
 
-The Flutter application currently contains a working UI prototype and CI build pipeline, not yet a production learning service. Course/user data is currently sample/local state. Real authentication, persistent database, curriculum/media delivery, enrollment/payment rules, role authorization, progress synchronization, accessibility review, release signing, and store release still require implementation and verification.
+The Flutter application currently contains a working UI prototype and CI build pipeline, not yet a production learning service. Course/user data is currently sample/local state. Lesson completion is persisted locally on the current device, but is not synced across devices. Real authentication, persistent database, curriculum/media delivery, enrollment/payment rules, role authorization, progress synchronization, accessibility review, release signing, and store release still require implementation and verification.
 
 See [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) for the tracked status and next milestones. For Firebase, App Check, Gemini configuration, and secret handling, see [docs/CONFIGURATION_AND_SECRETS.md](docs/CONFIGURATION_AND_SECRETS.md).
