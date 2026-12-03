@@ -86,3 +86,10 @@ Do not describe this project as production-ready until backend persistence, auth
 - When all currently available lessons are complete, the action displays a completion message instead of opening an already-finished course.
 - Added a widget test that taps the dashboard action and verifies that it opens the English A1 course and its lesson catalogue.
 - This remains a local-progress workflow: it does not yet identify a signed-in learner or synchronize across devices.
+
+## Follow-up update — 2026-12-03 (weekly learning activity)
+
+- Each newly completed lesson now stores a local ISO-8601 completion timestamp alongside the existing course completion list.
+- The Flutter dashboard derives its last-seven-calendar-days activity chart from those timestamps across the three sample courses. Empty days display no activity; the total reflects only completions with recorded timestamps.
+- Added a widget test that seeds two completions from two days ago and verifies the weekly total and chart tooltip.
+- Previously completed lessons do not have historical timestamps, so they remain included in overall course progress but are not retroactively counted in the weekly chart. Activity is device-local and is not synchronized across devices.
