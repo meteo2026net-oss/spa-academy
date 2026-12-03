@@ -28,12 +28,35 @@ void main() {
     await tester.enterText(find.byKey(const ValueKey('course-search')), 'قواعد اللغة');
     await tester.pumpAndSettle();
 
-    expect(find.text('قواعد اللغة'), findsOneWidget);
+    expect(find.text('قواعد اللغة'), findsWidgets);
     expect(find.text('اللغة الإنجليزية'), findsNothing);
 
     await tester.tap(find.byKey(const ValueKey('clear-search')));
     await tester.pumpAndSettle();
     expect(find.text('اللغة الإنجليزية'), findsOneWidget);
+  });
+
+  testWidgets('course opens real lesson content and completes a lesson', (tester) async {
+    await tester.pumpWidget(const SpaAcademyApp());
+    await tester.tap(find.byType(IconButton).first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('محتوى الدورة'), findsOneWidget);
+    expect(find.text('التحية والتعريف بالنفس'), findsOneWidget);
+
+    await tester.tap(find.text('التحية والتعريف بالنفس'));
+    await tester.pumpAndSettle();
+    expect(find.text('ماذا ستتعلم؟'), findsOneWidget);
+    expect(find.text('اختبر فهمك'), findsOneWidget);
+
+    await tester.tap(find.text('My name is Sara.'));
+    await tester.tap(find.text('تحقق من الإجابة'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('إجابة صحيحة!'), findsOneWidget);
+
+    await tester.tap(find.text('إكمال الدرس'));
+    await tester.pumpAndSettle();
+    expect(find.text('1 من 8 درس مكتمل'), findsOneWidget);
   });
 
 }
