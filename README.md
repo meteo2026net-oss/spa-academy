@@ -36,9 +36,10 @@ The native Android CI workflow runs the unit tests and creates a debug APK. Its 
 
 The primary Flutter application currently provides:
 
-- Arabic RTL dashboard and learning summary.
+- Arabic RTL dashboard with live course completion cards and summary statistics calculated from locally saved lesson progress.
 - Three sample course tracks with a structured lesson catalogue: English A1 (8 lessons), grammar basics (7 lessons), and conversation (6 lessons).
 - Unit and lesson navigation, lesson explanations, key learning points, examples, and multiple-choice knowledge checks.
+- Course cards and dashboard completion statistics refresh from saved local progress when returning from a course.
 - Quiz feedback, incorrect-answer retry, lesson completion, and locally persisted course progress on the device.
 - Searchable course lists, explore categories, profile/achievements, and bottom navigation.
 - Widget tests for dashboard, navigation, search, lesson navigation, quiz retry, and completion.
