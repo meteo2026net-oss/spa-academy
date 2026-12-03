@@ -40,6 +40,7 @@ The primary Flutter application currently provides:
 - Three sample course tracks with a structured lesson catalogue: English A1 (8 lessons), grammar basics (7 lessons), and conversation (6 lessons).
 - Unit and lesson navigation, lesson explanations, key learning points, examples, and multiple-choice knowledge checks.
 - Course cards and dashboard completion statistics refresh from saved local progress when returning from a course.
+- The dashboard “Continue learning” action opens the first course that still has unfinished lessons, and shows a completion message when all current lessons are complete.
 - Quiz feedback, incorrect-answer retry, lesson completion, and locally persisted course progress on the device.
 - Searchable course lists, explore categories, profile/achievements, and bottom navigation.
 - Widget tests for dashboard, navigation, search, lesson navigation, quiz retry, and completion.
