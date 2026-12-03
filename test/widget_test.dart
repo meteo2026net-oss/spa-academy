@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:spa_academy/main.dart';
 
 void main() {
@@ -39,6 +40,7 @@ void main() {
   });
 
   testWidgets('course opens real lesson content and completes a lesson', (tester) async {
+    SharedPreferences.setMockInitialValues({});
     tester.view.physicalSize = const Size(800, 1800);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -76,6 +78,12 @@ void main() {
 
     final completeLesson = find.text('إكمال الدرس');
     await tester.tap(completeLesson);
+    await tester.pumpAndSettle();
+    expect(find.text('1 من 8 درس مكتمل'), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('open-course-0')));
     await tester.pumpAndSettle();
     expect(find.text('1 من 8 درس مكتمل'), findsOneWidget);
   });
