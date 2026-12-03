@@ -1,0 +1,113 @@
+name: Android signed release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GRADLE_OPTS: -Dorg.gradle.workers.max=2 -Dorg.gradle.parallel=false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Validate signing secrets
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+        run: |
+          test -n "$KEYSTORE" || (echo "Missing ANDROID_KEYSTORE_BASE64 secret" && exit 1)
+          test -n "$KEY_ALIAS" || (echo "Missing ANDROID_KEY_ALIAS secret" && exit 1)
+          test -n "$KEY_PASSWORD" || (echo "Missing ANDROID_KEY_PASSWORD secret" && exit 1)
+          test -n "$STORE_PASSWORD" || (echo "Missing ANDROID_STORE_PASSWORD secret" && exit 1)
+      - name: Generate Android project files
+        run: flutter create . --platforms=android
+      - name: Configure private release signing
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+        shell: bash
+        run: |
+          printf '%s' "$KEYSTORE" | base64 --decode > android/app/upload-keystore.jks
+          cat > android/key.properties <<EOF
+          storePassword=$STORE_PASSWORD
+          keyPassword=$KEY_PASSWORD
+          keyAlias=$KEY_ALIAS
+          storeFile=app/upload-keystore.jks
+          EOF
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path("android/app/build.gradle.kts")
+          if not p.exists():
+              raise SystemExit("Expected Flutter Kotlin Gradle file was not generated")
+          s = p.read_text()
+          if "val keystoreProperties" not in s:
+              marker = "android {"
+              if marker not in s:
+                  raise SystemExit("Could not locate android block in build.gradle.kts")
+              setup = '''val keystoreProperties = java.util.Properties()
+          val keystorePropertiesFile = rootProject.file("key.properties")
+          if (keystorePropertiesFile.exists()) {
+              keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
+          }
+
+          '''
+              s = s.replace(marker, setup + marker, 1)
+          if 'create("release")' not in s:
+              marker = "    buildTypes {"
+              signing = '''    signingConfigs {
+                  create("release") {
+                      keyAlias = keystoreProperties["keyAlias"] as String
+                      keyPassword = keystoreProperties["keyPassword"] as String
+                      storeFile = rootProject.file(keystoreProperties["storeFile"] as String)
+                      storePassword = keystoreProperties["storePassword"] as String
+                  }
+              }
+
+          '''
+              if marker not in s:
+                  raise SystemExit("Could not locate buildTypes block in build.gradle.kts")
+              s = s.replace(marker, signing + marker, 1)
+          m = re.search(r'(buildTypes\s*\{\s*release\s*\{)', s)
+          if not m:
+              raise SystemExit("Could not locate release build type")
+          start = m.end()
+          if 'signingConfig = signingConfigs.getByName("release")' not in s[start:start+300]:
+              s = s[:start] + '\n            signingConfig = signingConfigs.getByName("release")' + s[start:]
+          p.write_text(s)
+          PY
+      - name: Resolve packages
+        run: flutter pub get
+      - name: Analyze
+        run: flutter analyze
+      - name: Widget tests
+        run: flutter test
+      - name: Build signed release APK
+        run: flutter build apk --release
+      - name: Rename release APK
+        run: cp build/app/outputs/flutter-apk/app-release.apk spa-academy-release.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spa-academy-signed-release-apk
+          path: spa-academy-release.apk
+          if-no-files-found: error
+      - name: Publish GitHub Release for version tag
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "$GITHUB_REF_NAME" spa-academy-release.apk --title "SPA Academy $GITHUB_REF_NAME" --generate-notes
