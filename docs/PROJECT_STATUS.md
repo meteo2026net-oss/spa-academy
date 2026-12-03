@@ -154,3 +154,11 @@ Do not describe this project as production-ready until backend persistence, auth
 - Mastered-word IDs are persisted locally with SharedPreferences and reflected in the review progress indicator.
 - Added widget coverage for revealing a meaning and saving mastery progress.
 - This is a starter vocabulary set, not a complete curriculum; progress remains device-local until account and backend synchronization are implemented.
+
+
+## Follow-up update — vocabulary topic filters
+
+- Grouped the 12 starter words into greetings, family, study, and daily-life topics.
+- Added topic chips to filter the review queue; the all-topics view remains available.
+- Added a widget test confirming topic filtering displays matching words and hides words from other topics.
+- The mastered count remains global across topics; mastery remains local to the device.
