@@ -93,3 +93,9 @@ Do not describe this project as production-ready until backend persistence, auth
 - The Flutter dashboard derives its last-seven-calendar-days activity chart from those timestamps across the three sample courses. Empty days display no activity; the total reflects only completions with recorded timestamps.
 - Added a widget test that seeds two completions from two days ago and verifies the weekly total and chart tooltip.
 - Previously completed lessons do not have historical timestamps, so they remain included in overall course progress but are not retroactively counted in the weekly chart. Activity is device-local and is not synchronized across devices.
+
+## Follow-up update — 2026-12-03 (completion history integrity)
+
+- Lesson completion timestamps are now written only on the first completion. Repeating a completed lesson no longer changes its original activity date or artificially moves it into the current week.
+- Extended the lesson-completion widget test to verify that a valid timestamp is persisted with the completed lesson.
+- Updated the README to document the timestamp-retention behavior.
