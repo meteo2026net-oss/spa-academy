@@ -263,7 +263,7 @@ void main() {
     await tester.tap(find.text('أتقنت هذه الكلمة'));
     await tester.pumpAndSettle();
 
-    expect(find.text('أتقنت 1 من 12 كلمة'), findsOneWidget);
+    expect(find.text('أتقنت 1 من 24 كلمة'), findsOneWidget);
     final preferences = await SharedPreferences.getInstance();
     expect(preferences.getStringList('spa_academy_mastered_vocabulary_v1'), ['hello']);
   });
@@ -299,6 +299,20 @@ void main() {
     await tester.pumpWidget(const MaterialApp(home: VocabularyReviewScreen()));
     await tester.pumpAndSettle();
     expect(find.text('Hello'), findsOneWidget);
+  });
+
+  testWidgets('expanded vocabulary includes beginner words across topics', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(const MaterialApp(home: VocabularyReviewScreen()));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('التحية'));
+    await tester.pumpAndSettle();
+    expect(find.text('Goodbye'), findsOneWidget);
+
+    await tester.tap(find.text('العائلة'));
+    await tester.pumpAndSettle();
+    expect(find.text('Mother'), findsOneWidget);
   });
 
 }
