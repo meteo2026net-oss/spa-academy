@@ -34,7 +34,7 @@ class _AcademyHomeState extends State<AcademyHome> {
   final Map<String, int> completedCounts = {};
   List<int> weeklyCompletions = List<int>.filled(7, 0);
   static const courseIds = ['english_a1', 'grammar_basics', 'conversation'];
-  static const lessonTotals = [16, 10, 6];
+  static const lessonTotals = [16, 10, 9];
 
   @override
   void initState() {
