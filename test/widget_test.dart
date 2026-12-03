@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:spa_academy/main.dart';
 import 'package:spa_academy/features/vocabulary/vocabulary_review.dart';
+import 'package:spa_academy/features/vocabulary/vocabulary_quiz.dart';
 
 void main() {
   testWidgets('renders SPA Academy mobile dashboard', (tester) async {
