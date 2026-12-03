@@ -55,27 +55,31 @@ void main() {
     expect(find.text('ماذا ستتعلم؟'), findsOneWidget);
     expect(find.text('اختبر فهمك'), findsOneWidget);
 
+    final lessonList = find.byType(ListView).last;
     final wrongOption = find.byType(RadioListTile<int>).at(1);
-    await tester.ensureVisible(wrongOption);
-    await tester.pumpAndSettle();
+    await tester.dragUntilVisible(wrongOption, lessonList, const Offset(0, -260));
     await tester.tap(wrongOption);
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('تحقق من الإجابة'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('تحقق من الإجابة'));
+    final checkAnswer = find.text('تحقق من الإجابة');
+    await tester.dragUntilVisible(checkAnswer, lessonList, const Offset(0, -260));
+    await tester.tap(checkAnswer);
     await tester.pumpAndSettle();
     expect(find.textContaining('ليست الإجابة الصحيحة'), findsOneWidget);
 
     await tester.tap(find.text('إعادة المحاولة'));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('My name is Sara.'));
-    await tester.tap(find.text('My name is Sara.'));
-    await tester.tap(find.text('تحقق من الإجابة'));
+    final rightOption = find.text('My name is Sara.');
+    await tester.dragUntilVisible(rightOption, lessonList, const Offset(0, -260));
+    await tester.tap(rightOption);
+    await tester.pumpAndSettle();
+    await tester.dragUntilVisible(checkAnswer, lessonList, const Offset(0, -260));
+    await tester.tap(checkAnswer);
     await tester.pumpAndSettle();
     expect(find.textContaining('إجابة صحيحة!'), findsOneWidget);
 
-    await tester.ensureVisible(find.text('إكمال الدرس'));
-    await tester.tap(find.text('إكمال الدرس'));
+    final completeLesson = find.text('إكمال الدرس');
+    await tester.dragUntilVisible(completeLesson, lessonList, const Offset(0, -260));
+    await tester.tap(completeLesson);
     await tester.pumpAndSettle();
     expect(find.text('1 من 8 درس مكتمل'), findsOneWidget);
   });
