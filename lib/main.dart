@@ -1,6 +1,7 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'features/lessons/lesson_experience.dart';
 
 void main() => runApp(const SpaAcademyApp());
@@ -30,6 +31,35 @@ class _AcademyHomeState extends State<AcademyHome> {
   int selected = 0;
   String search = '';
   bool searching = false;
+  final Map<String, int> completedCounts = {};
+  static const courseIds = ['english_a1', 'grammar_basics', 'conversation'];
+  static const lessonTotals = [8, 7, 6];
+
+  @override
+  void initState() {
+    super.initState();
+    _loadCourseProgress();
+  }
+
+  Future<void> _loadCourseProgress() async {
+    try {
+      final preferences = await SharedPreferences.getInstance();
+      final values = <String, int>{};
+      for (final id in courseIds) {
+        values[id] = (preferences.getStringList('spa_academy_completed_$id') ?? const []).length;
+      }
+      if (mounted) setState(() {
+        completedCounts
+          ..clear()
+          ..addAll(values);
+      });
+    } catch (_) {
+      // The dashboard remains usable when local preferences are unavailable.
+    }
+  }
+
+  int get totalCompleted => completedCounts.values.fold(0, (sum, value) => sum + value);
+  int get overallProgress => (totalCompleted / lessonTotals.reduce((a, b) => a + b) * 100).round();
 
   List<List<String>> get filteredCourses => courseData
       .where((course) => course[0].toLowerCase().contains(search.trim().toLowerCase()))
@@ -118,8 +148,8 @@ class _AcademyHomeState extends State<AcademyHome> {
 
   Widget _stats() => Padding(padding: const EdgeInsets.fromLTRB(18, 0, 18, 22), child: Row(children: [
     _stat('الدورات', '03', Icons.library_books_rounded, const Color(0xFFEAF1FF), blue),
-    const SizedBox(width: 9), _stat('ساعات التعلّم', '12.5', Icons.timer_rounded, const Color(0xFFE5F8F2), const Color(0xFF22A887)),
-    const SizedBox(width: 9), _stat('الإنجاز', '68%', Icons.emoji_events_rounded, const Color(0xFFFFF2E4), const Color(0xFFE99A36)),
+    const SizedBox(width: 9), _stat('الدروس المكتملة', totalCompleted.toString().padLeft(2, '0'), Icons.menu_book_rounded, const Color(0xFFE5F8F2), const Color(0xFF22A887)),
+    const SizedBox(width: 9), _stat('الإنجاز الكلي', '$overallProgress%', Icons.emoji_events_rounded, const Color(0xFFFFF2E4), const Color(0xFFE99A36)),
   ]));
 
   Widget _stat(String label, String value, IconData icon, Color tint, Color color) => Expanded(child: Container(padding: const EdgeInsets.all(12), decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18)), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -136,23 +166,25 @@ class _AcademyHomeState extends State<AcademyHome> {
   Widget _course(List<String> c, int index) {
     final colors = [blue, const Color(0xFF8A62E8), const Color(0xFFEE9B42)];
     final icons = [Icons.language_rounded, Icons.menu_book_rounded, Icons.forum_rounded];
-    final progress = double.parse(c[3]);
+    final courseId = courseIds[index];
+    final completed = completedCounts[courseId] ?? 0;
+    final total = lessonTotals[index];
+    final progress = total == 0 ? 0.0 : (completed / total).clamp(0.0, 1.0);
     return Container(padding: const EdgeInsets.all(14), decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)), child: Row(children: [
       Container(width: 52, height: 52, decoration: BoxDecoration(color: colors[index].withValues(alpha: .11), borderRadius: BorderRadius.circular(16)), child: Icon(icons[index], color: colors[index], size: 26)),
       const SizedBox(width: 12),
       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(c[0], style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: ink)),
-        const SizedBox(height: 3), Text(c[1], style: const TextStyle(fontSize: 10, color: Color(0xFF8792A5))),
+        const SizedBox(height: 3), Text('$completed من $total دروس', style: const TextStyle(fontSize: 10, color: Color(0xFF8792A5))),
         const SizedBox(height: 9), ClipRRect(borderRadius: BorderRadius.circular(9), child: LinearProgressIndicator(value: progress, minHeight: 6, backgroundColor: const Color(0xFFEFF2F7), color: colors[index])),
-        const SizedBox(height: 5), Text('${c[2]}% مكتمل', style: TextStyle(fontSize: 10, color: colors[index], fontWeight: FontWeight.w700)),
+        const SizedBox(height: 5), Text('${(progress * 100).round()}% مكتمل', style: TextStyle(fontSize: 10, color: colors[index], fontWeight: FontWeight.w700)),
       ])),
       IconButton(key: ValueKey('open-course-$index'), onPressed: () => _openCourse(c, index), icon: const Icon(Icons.chevron_left_rounded, color: Color(0xFF9AA5B5))),
     ]));
   }
 
-  void _openCourse(List<String> course, int index) {
-    const courseIds = ['english_a1', 'grammar_basics', 'conversation'];
-    Navigator.push(
+  Future<void> _openCourse(List<String> course, int index) async {
+    await Navigator.push(
       context,
       MaterialPageRoute(
         builder: (_) => CourseLessonsScreen(
@@ -161,6 +193,7 @@ class _AcademyHomeState extends State<AcademyHome> {
         ),
       ),
     );
+    await _loadCourseProgress();
   }
 
   Widget _weekly() => Padding(padding: const EdgeInsets.fromLTRB(18, 8, 18, 0), child: Container(padding: const EdgeInsets.all(18), decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(21)), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
