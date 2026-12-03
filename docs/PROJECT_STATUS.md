@@ -100,3 +100,12 @@ Do not describe this project as production-ready until backend persistence, auth
 - Extended the lesson-completion widget test to verify that a valid timestamp is persisted with the completed lesson.
 - Updated the README to document the timestamp-retention behavior.
 - Added a regression test proving that completing a previously completed lesson again preserves its original timestamp.
+
+
+## Follow-up update — 2026-12-03 (English A1 content expansion)
+
+- Expanded the Flutter English A1 sample course from 8 to 12 lessons across 4 units.
+- Added original beginner-level lessons on family members, rooms and the home, food and drink, and shopping/prices. Each lesson includes a learning objective, key points, an example, and a multiple-choice check with feedback.
+- Updated the dashboard course catalogue total and overall progress denominator so progress remains consistent with the actual lesson catalogue (25 sample lessons across all three tracks).
+- Added a widget test that opens English A1 and verifies the new unit and shopping lesson are reachable.
+- This is an incremental sample-content expansion, not a complete accredited A1 syllabus. Audio, video, teacher-reviewed curriculum, and backend content management remain future work.
