@@ -99,3 +99,4 @@ Do not describe this project as production-ready until backend persistence, auth
 - Lesson completion timestamps are now written only on the first completion. Repeating a completed lesson no longer changes its original activity date or artificially moves it into the current week.
 - Extended the lesson-completion widget test to verify that a valid timestamp is persisted with the completed lesson.
 - Updated the README to document the timestamp-retention behavior.
+- Added a regression test proving that completing a previously completed lesson again preserves its original timestamp.
