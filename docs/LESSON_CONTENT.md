@@ -2,9 +2,11 @@
 
 The Flutter client includes a structured, in-app lesson experience for three sample courses:
 
-- English A1: 8 lessons across 3 units.
+- English A1: 12 lessons across 4 units (including family, home, food, and shopping vocabulary).
 - Grammar basics: 7 lessons across 3 units.
 - Conversation: 6 lessons across 3 units.
+
+The current sample catalogue therefore contains 25 lessons in total. The English A1 extension adds practical vocabulary and everyday shopping language; it remains original sample learning content, not a licensed or accredited curriculum.
 
 Each lesson includes a learning objective, key points, a worked example, and a multiple-choice knowledge check. Learners receive answer feedback, can retry an incorrect answer, and can mark a lesson complete after selecting the correct answer. Course screens show unit groupings and completion progress.
 
