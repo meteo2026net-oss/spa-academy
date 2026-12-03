@@ -32,6 +32,7 @@ class _AcademyHomeState extends State<AcademyHome> {
   String search = '';
   bool searching = false;
   final Map<String, int> completedCounts = {};
+  List<int> weeklyCompletions = List<int>.filled(7, 0);
   static const courseIds = ['english_a1', 'grammar_basics', 'conversation'];
   static const lessonTotals = [8, 7, 6];
 
@@ -45,14 +46,28 @@ class _AcademyHomeState extends State<AcademyHome> {
     try {
       final preferences = await SharedPreferences.getInstance();
       final values = <String, int>{};
+      final activity = List<int>.filled(7, 0);
+      final now = DateTime.now();
+      final today = DateTime.utc(now.year, now.month, now.day);
       for (final id in courseIds) {
-        values[id] = (preferences.getStringList('spa_academy_completed_$id') ?? const []).length;
+        final completed = preferences.getStringList('spa_academy_completed_$id') ?? const [];
+        values[id] = completed.length;
+        for (final lessonKey in completed) {
+          final rawDate = preferences.getString('spa_academy_completed_at_${id}_$lessonKey');
+          if (rawDate == null) continue;
+          final completedAt = DateTime.tryParse(rawDate);
+          if (completedAt == null) continue;
+          final completedDay = DateTime.utc(completedAt.year, completedAt.month, completedAt.day);
+          final daysAgo = today.difference(completedDay).inDays;
+          if (daysAgo >= 0 && daysAgo < 7) activity[6 - daysAgo]++;
+        }
       }
       if (mounted) {
         setState(() {
           completedCounts
             ..clear()
             ..addAll(values);
+          weeklyCompletions = activity;
         });
       }
     } catch (_) {
@@ -209,15 +224,36 @@ class _AcademyHomeState extends State<AcademyHome> {
     await _loadCourseProgress();
   }
 
-  Widget _weekly() => Padding(padding: const EdgeInsets.fromLTRB(18, 8, 18, 0), child: Container(padding: const EdgeInsets.all(18), decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(21)), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-    const Text('نشاطك هذا الأسبوع', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: ink)),
-    const SizedBox(height: 4), const Text('استمر، أنت تحقق تقدماً رائعاً', style: TextStyle(fontSize: 11, color: Color(0xFF8792A5))),
-    const SizedBox(height: 17),
-    SizedBox(height: 90, child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: List.generate(7, (i) {
-      const bars = [25.0, 38.0, 30.0, 54.0, 42.0, 68.0, 48.0]; const days = ['س', 'ح', 'ن', 'ث', 'ر', 'خ', 'ج'];
-      return Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.end, children: [Container(width: 17, height: bars[i], decoration: BoxDecoration(color: i == 5 ? blue : const Color(0xFFE7EEFC), borderRadius: BorderRadius.circular(8))), const SizedBox(height: 7), Text(days[i], style: const TextStyle(fontSize: 10, color: Color(0xFF8994A5)))]));
-    }))),
-  ])));
+  Widget _weekly() {
+    const weekdayLabels = ['ن', 'ث', 'ر', 'خ', 'ج', 'س', 'ح'];
+    final now = DateTime.now();
+    final totalThisWeek = weeklyCompletions.fold<int>(0, (sum, count) => sum + count);
+    final maxCount = weeklyCompletions.fold<int>(0, (max, count) => count > max ? count : max);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(18, 8, 18, 0),
+      child: Container(
+        padding: const EdgeInsets.all(18),
+        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(21)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Text('نشاطك خلال آخر 7 أيام', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: ink)),
+          const SizedBox(height: 4),
+          Text('$totalThisWeek درس مكتمل', style: const TextStyle(fontSize: 11, color: Color(0xFF8792A5))),
+          const SizedBox(height: 17),
+          SizedBox(height: 90, child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: List.generate(7, (i) {
+            final day = DateTime(now.year, now.month, now.day).subtract(Duration(days: 6 - i));
+            final count = weeklyCompletions[i];
+            final height = count == 0 ? 4.0 : 12.0 + (56.0 * count / (maxCount == 0 ? 1 : maxCount));
+            final label = weekdayLabels[day.weekday - 1];
+            return Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.end, children: [
+              Tooltip(message: '$count درس', child: Container(key: ValueKey('weekly-activity-$i'), width: 17, height: height, decoration: BoxDecoration(color: count > 0 ? blue : const Color(0xFFE7EEFC), borderRadius: BorderRadius.circular(8)))),
+              const SizedBox(height: 7),
+              Text(label, style: const TextStyle(fontSize: 10, color: Color(0xFF8994A5))),
+            ]));
+          }))),
+        ]),
+      ),
+    );
+  }
 
   Widget _explore() => Padding(padding: const EdgeInsets.symmetric(horizontal: 18), child: Column(children: [
     _exploreTile('اللغات', 'طوّر مهاراتك في اللغات العالمية', Icons.translate_rounded, const Color(0xFFEAF1FF), blue, () => setState(() => selected = 1)),
