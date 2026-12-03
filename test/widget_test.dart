@@ -51,6 +51,13 @@ void main() {
     expect(find.text('ماذا ستتعلم؟'), findsOneWidget);
     expect(find.text('اختبر فهمك'), findsOneWidget);
 
+    await tester.tap(find.text('How are you?'));
+    await tester.tap(find.text('تحقق من الإجابة'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('ليست الإجابة الصحيحة'), findsOneWidget);
+
+    await tester.tap(find.text('إعادة المحاولة'));
+    await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('My name is Sara.'));
     await tester.tap(find.text('My name is Sara.'));
     await tester.tap(find.text('تحقق من الإجابة'));
