@@ -41,7 +41,7 @@ The primary Flutter application currently provides:
 - Unit and lesson navigation, lesson explanations, key learning points, examples, and multiple-choice knowledge checks.
 - Course cards and dashboard completion statistics refresh from saved local progress when returning from a course.
 - The dashboard “Continue learning” action opens the first course that still has unfinished lessons, and shows a completion message when all current lessons are complete.
-- The weekly activity chart is calculated from lesson-completion timestamps saved locally on the device; it shows completions from the most recent seven calendar days rather than sample bars.
+- The weekly activity chart is calculated from lesson-completion timestamps saved locally on the device; it shows completions from the most recent seven calendar days rather than sample bars. A lesson's first completion date is retained if the learner revisits and completes it again, preventing repeat attempts from rewriting the activity history.
 - Quiz feedback, incorrect-answer retry, lesson completion, and locally persisted course progress on the device.
 - Searchable course lists, explore categories, profile/achievements, and bottom navigation.
 - Widget tests for dashboard, navigation, search, lesson navigation, quiz retry, and completion.
