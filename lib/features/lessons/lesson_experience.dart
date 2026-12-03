@@ -133,6 +133,14 @@ class _LessonDetailScreenState extends State<LessonDetailScreen> {
             if (submitted) Container(width: double.infinity, padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(color: correct ? const Color(0xFFE5F8F2) : const Color(0xFFFFF2E4), borderRadius: BorderRadius.circular(12)),
               child: Text((correct ? 'إجابة صحيحة! ' : 'ليست الإجابة الصحيحة. ') + lesson.explanation, style: const TextStyle(fontSize: 12, height: 1.5, color: _ink))),
+            if (submitted && !correct) Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: OutlinedButton.icon(
+                onPressed: () => setState(() { selected = null; submitted = false; }),
+                icon: const Icon(Icons.refresh_rounded),
+                label: const Text('إعادة المحاولة'),
+              ),
+            ),
             const SizedBox(height: 8),
             SizedBox(width: double.infinity, child: FilledButton(onPressed: submitted || selected == null ? null : () => setState(() => submitted = true), child: const Text('تحقق من الإجابة'))),
           ])),
