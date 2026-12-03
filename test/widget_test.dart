@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:spa_academy/main.dart';
+import 'package:spa_academy/features/vocabulary/vocabulary_review.dart';
 
 void main() {
   testWidgets('renders SPA Academy mobile dashboard', (tester) async {
@@ -248,6 +249,23 @@ void main() {
     await tester.scrollUntilVisible(find.text('اقتراح موعد وترتيب لقاء'), 260);
     expect(find.text('اقتراح موعد وترتيب لقاء'), findsOneWidget);
     expect(find.text('0 من 9 درس مكتمل'), findsOneWidget);
+  });
+
+  testWidgets('vocabulary review reveals meanings and persists mastered words', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(const MaterialApp(home: VocabularyReviewScreen()));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Hello'), findsOneWidget);
+    await tester.tap(find.text('إظهار المعنى'));
+    await tester.pumpAndSettle();
+    expect(find.text('مرحباً'), findsOneWidget);
+    await tester.tap(find.text('أتقنت هذه الكلمة'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('أتقنت 1 من 12 كلمة'), findsOneWidget);
+    final preferences = await SharedPreferences.getInstance();
+    expect(preferences.getStringList('spa_academy_mastered_vocabulary_v1'), ['hello']);
   });
 
 }
