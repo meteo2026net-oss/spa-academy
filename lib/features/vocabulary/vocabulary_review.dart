@@ -5,11 +5,12 @@ const _reviewBlue = Color(0xFF3978F6);
 const _reviewInk = Color(0xFF17243A);
 
 class VocabularyWord {
-  const VocabularyWord(this.id, this.word, this.meaning, this.example);
+  const VocabularyWord(this.id, this.word, this.meaning, this.example, [this.category = 'عام']);
   final String id;
   final String word;
   final String meaning;
   final String example;
+  final String category;
 }
 
 const starterVocabulary = <VocabularyWord>[
@@ -38,11 +39,15 @@ class _VocabularyReviewScreenState extends State<VocabularyReviewScreen> {
   static const _storageKey = 'spa_academy_mastered_vocabulary_v1';
   final Set<String> _mastered = {};
   int _index = 0;
+  String _selectedCategory = 'الكل';
   bool _revealed = false;
   bool _loading = true;
 
-  List<VocabularyWord> get _queue =>
-      starterVocabulary.where((word) => !_mastered.contains(word.id)).toList();
+  static const _categories = ['الكل', 'التحية', 'العائلة', 'الدراسة', 'الحياة اليومية'];
+
+  List<VocabularyWord> get _queue => starterVocabulary.where((word) =>
+      !_mastered.contains(word.id) &&
+      (_selectedCategory == 'الكل' || word.category == _selectedCategory)).toList();
 
   @override
   void initState() {
@@ -122,6 +127,20 @@ class _VocabularyReviewScreenState extends State<VocabularyReviewScreen> {
                         ),
                       ],
                     ),
+                  ),
+                  const SizedBox(height: 14),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: _categories.map((category) => ChoiceChip(
+                      label: Text(category),
+                      selected: _selectedCategory == category,
+                      onSelected: (_) => setState(() {
+                        _selectedCategory = category;
+                        _index = 0;
+                        _revealed = false;
+                      }),
+                    )).toList(),
                   ),
                   const SizedBox(height: 18),
                   if (current == null)
