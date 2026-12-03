@@ -37,7 +37,9 @@ class VocabularyReviewScreen extends StatefulWidget {
 
 class _VocabularyReviewScreenState extends State<VocabularyReviewScreen> {
   static const _storageKey = 'spa_academy_mastered_vocabulary_v1';
+  static const _reviewKey = 'spa_academy_review_again_v1';
   final Set<String> _mastered = {};
+  final Set<String> _reviewAgain = {};
   int _index = 0;
   String _selectedCategory = 'الكل';
   bool _revealed = false;
@@ -45,9 +47,17 @@ class _VocabularyReviewScreenState extends State<VocabularyReviewScreen> {
 
   static const _categories = ['الكل', 'التحية', 'العائلة', 'الدراسة', 'الحياة اليومية'];
 
-  List<VocabularyWord> get _queue => starterVocabulary.where((word) =>
-      !_mastered.contains(word.id) &&
-      (_selectedCategory == 'الكل' || word.category == _selectedCategory)).toList();
+  List<VocabularyWord> get _queue {
+    final words = starterVocabulary.where((word) =>
+        !_mastered.contains(word.id) &&
+        (_selectedCategory == 'الكل' || word.category == _selectedCategory)).toList();
+    words.sort((a, b) {
+      final aNeedsReview = _reviewAgain.contains(a.id) ? 0 : 1;
+      final bNeedsReview = _reviewAgain.contains(b.id) ? 0 : 1;
+      return aNeedsReview.compareTo(bNeedsReview);
+    });
+    return words;
+  }
 
   @override
   void initState() {
@@ -58,7 +68,12 @@ class _VocabularyReviewScreenState extends State<VocabularyReviewScreen> {
   Future<void> _loadMastered() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      if (mounted) setState(() => _mastered.addAll(prefs.getStringList(_storageKey) ?? const []));
+      if (mounted) {
+        setState(() {
+          _mastered.addAll(prefs.getStringList(_storageKey) ?? const []);
+          _reviewAgain.addAll(prefs.getStringList(_reviewKey) ?? const []);
+        });
+      }
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -69,19 +84,25 @@ class _VocabularyReviewScreenState extends State<VocabularyReviewScreen> {
     final word = _queue[_index % _queue.length];
     setState(() {
       _mastered.add(word.id);
+      _reviewAgain.remove(word.id);
       _revealed = false;
       _index = 0;
     });
     final prefs = await SharedPreferences.getInstance();
     await prefs.setStringList(_storageKey, _mastered.toList());
+    await prefs.setStringList(_reviewKey, _reviewAgain.toList());
   }
 
-  void _next() {
+  Future<void> _next() async {
     if (_queue.isEmpty) return;
+    final word = _queue[_index % _queue.length];
     setState(() {
+      _reviewAgain.add(word.id);
       _index = (_index + 1) % _queue.length;
       _revealed = false;
     });
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList(_reviewKey, _reviewAgain.toList());
   }
 
   @override
@@ -115,6 +136,8 @@ class _VocabularyReviewScreenState extends State<VocabularyReviewScreen> {
                         const Text('خطوة صغيرة كل يوم', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w900)),
                         const SizedBox(height: 8),
                         Text('أتقنت ${_mastered.length} من ${starterVocabulary.length} كلمة', style: const TextStyle(color: Color(0xFFD9E9FF))),
+                        const SizedBox(height: 5),
+                        Text('${_reviewAgain.length} كلمة بانتظار إعادة المراجعة', style: const TextStyle(color: Color(0xFFD9E9FF), fontSize: 12)),
                         const SizedBox(height: 12),
                         ClipRRect(
                           borderRadius: BorderRadius.circular(8),
