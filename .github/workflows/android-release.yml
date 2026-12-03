@@ -60,17 +60,17 @@ jobs:
               marker = "android {"
               if marker not in s:
                   raise SystemExit("Could not locate android block in build.gradle.kts")
-              setup = ```val keystoreProperties = java.util.Properties()
+              setup = '''val keystoreProperties = java.util.Properties()
           val keystorePropertiesFile = rootProject.file("key.properties")
           if (keystorePropertiesFile.exists()) {
               keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
           }
 
-          ```
+          '''
               s = s.replace(marker, setup + marker, 1)
           if 'create("release")' not in s:
               marker = "    buildTypes {"
-              signing = ```    signingConfigs {
+              signing = '''    signingConfigs {
                   create("release") {
                       keyAlias = keystoreProperties["keyAlias"] as String
                       keyPassword = keystoreProperties["keyPassword"] as String
@@ -79,16 +79,16 @@ jobs:
                   }
               }
 
-          ```
+          '''
               if marker not in s:
                   raise SystemExit("Could not locate buildTypes block in build.gradle.kts")
               s = s.replace(marker, signing + marker, 1)
-          m = re.search(r'(buildTypes\\s*\\{\\s*release\\s*\\{)', s)
+          m = re.search(r'(buildTypes\s*\{\s*release\s*\{)', s)
           if not m:
               raise SystemExit("Could not locate release build type")
           start = m.end()
           if 'signingConfig = signingConfigs.getByName("release")' not in s[start:start+300]:
-              s = s[:start] + '\\n            signingConfig = signingConfigs.getByName("release")' + s[start:]
+              s = s[:start] + '\n            signingConfig = signingConfigs.getByName("release")' + s[start:]
           p.write_text(s)
           PY
       - name: Resolve packages
