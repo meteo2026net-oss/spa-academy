@@ -28,12 +28,16 @@ class _VocabularyQuizScreenState extends State<VocabularyQuizScreen> {
 
   List<VocabularyWord> _optionsFor(VocabularyWord question) {
     final sourceIndex = starterVocabulary.indexOf(question);
-    return [
+    final options = [
       question,
       starterVocabulary[(sourceIndex + 3) % starterVocabulary.length],
       starterVocabulary[(sourceIndex + 7) % starterVocabulary.length],
       starterVocabulary[(sourceIndex + 11) % starterVocabulary.length],
     ];
+    // Rotate and alternate direction so the correct answer is not always first.
+    final shift = _questionIndex % options.length;
+    final rotated = [...options.skip(shift), ...options.take(shift)];
+    return _questionIndex.isOdd ? rotated.reversed.toList() : rotated;
   }
 
   int get _scorePercent => ((_correctAnswers / _questions.length) * 100).round();
@@ -53,14 +57,24 @@ class _VocabularyQuizScreenState extends State<VocabularyQuizScreen> {
     });
   }
 
-  void _selectAnswer(int optionIndex) {
+  Future<void> _selectAnswer(int optionIndex) async {
     if (_selectedOption != null || _finished) return;
     final question = _questions[_questionIndex];
     final options = _optionsFor(question);
+    final isCorrect = options[optionIndex].id == question.id;
     setState(() {
       _selectedOption = optionIndex;
-      if (options[optionIndex].id == question.id) _correctAnswers++;
+      if (isCorrect) _correctAnswers++;
     });
+    if (!isCorrect) {
+      // Reuse the review queue so missed quiz words appear first in vocabulary review.
+      final preferences = await SharedPreferences.getInstance();
+      final reviewIds = preferences.getStringList('spa_academy_review_again_v1') ?? <String>[];
+      if (!reviewIds.contains(question.id)) {
+        reviewIds.add(question.id);
+        await preferences.setStringList('spa_academy_review_again_v1', reviewIds);
+      }
+    }
   }
 
   Future<void> _advance() async {

@@ -349,4 +349,36 @@ void main() {
     expect(preferences.getInt('spa_academy_vocabulary_quiz_attempts_v1'), 1);
   });
 
+  testWidgets('vocabulary quiz varies correct answer position between questions', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    tester.view.physicalSize = const Size(800, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const MaterialApp(home: VocabularyQuizScreen()));
+    await tester.pumpAndSettle();
+    final firstPosition = tester.getTopLeft(find.byKey(const ValueKey('quiz-correct-answer'))).dy;
+    await tester.tap(find.byKey(const ValueKey('quiz-correct-answer')));
+    await tester.pumpAndSettle();
+    final next = find.byKey(const ValueKey('quiz-next'));
+    await tester.ensureVisible(next);
+    await tester.tap(next);
+    await tester.pumpAndSettle();
+    final secondPosition = tester.getTopLeft(find.byKey(const ValueKey('quiz-correct-answer'))).dy;
+    expect(secondPosition, isNot(firstPosition));
+  });
+
+  testWidgets('incorrect quiz answers are added to vocabulary review queue', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(const MaterialApp(home: VocabularyQuizScreen()));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const ValueKey('quiz-option-welcome')));
+    await tester.pumpAndSettle();
+    final preferences = await SharedPreferences.getInstance();
+    expect(preferences.getStringList('spa_academy_review_again_v1'), ['hello']);
+    expect(find.textContaining('ليست الإجابة الصحيحة'), findsOneWidget);
+  });
+
 }
