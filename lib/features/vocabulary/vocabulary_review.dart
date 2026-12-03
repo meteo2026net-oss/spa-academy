@@ -1,0 +1,191 @@
+import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+const _reviewBlue = Color(0xFF3978F6);
+const _reviewInk = Color(0xFF17243A);
+
+class VocabularyWord {
+  const VocabularyWord(this.id, this.word, this.meaning, this.example);
+  final String id;
+  final String word;
+  final String meaning;
+  final String example;
+}
+
+const starterVocabulary = <VocabularyWord>[
+  VocabularyWord('hello', 'Hello', 'مرحباً', 'Hello, my name is Adam.'),
+  VocabularyWord('welcome', 'Welcome', 'أهلاً وسهلاً', 'Welcome to our class.'),
+  VocabularyWord('family', 'Family', 'عائلة', 'My family is very kind.'),
+  VocabularyWord('friend', 'Friend', 'صديق', 'Sara is my friend.'),
+  VocabularyWord('school', 'School', 'مدرسة', 'I go to school every day.'),
+  VocabularyWord('teacher', 'Teacher', 'معلّم / معلّمة', 'Our teacher is helpful.'),
+  VocabularyWord('water', 'Water', 'ماء', 'Can I have some water?'),
+  VocabularyWord('breakfast', 'Breakfast', 'وجبة الإفطار', 'I eat breakfast at seven.'),
+  VocabularyWord('morning', 'Morning', 'الصباح', 'Good morning, everyone.'),
+  VocabularyWord('beautiful', 'Beautiful', 'جميل', 'It is a beautiful day.'),
+  VocabularyWord('important', 'Important', 'مهم', 'Practice is important.'),
+  VocabularyWord('usually', 'Usually', 'عادةً', 'I usually walk to school.'),
+];
+
+class VocabularyReviewScreen extends StatefulWidget {
+  const VocabularyReviewScreen({super.key});
+
+  @override
+  State<VocabularyReviewScreen> createState() => _VocabularyReviewScreenState();
+}
+
+class _VocabularyReviewScreenState extends State<VocabularyReviewScreen> {
+  static const _storageKey = 'spa_academy_mastered_vocabulary_v1';
+  final Set<String> _mastered = {};
+  int _index = 0;
+  bool _revealed = false;
+  bool _loading = true;
+
+  List<VocabularyWord> get _queue =>
+      starterVocabulary.where((word) => !_mastered.contains(word.id)).toList();
+
+  @override
+  void initState() {
+    super.initState();
+    _loadMastered();
+  }
+
+  Future<void> _loadMastered() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (mounted) setState(() => _mastered.addAll(prefs.getStringList(_storageKey) ?? const []));
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  Future<void> _markMastered() async {
+    if (_queue.isEmpty) return;
+    final word = _queue[_index % _queue.length];
+    setState(() {
+      _mastered.add(word.id);
+      _revealed = false;
+      _index = 0;
+    });
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList(_storageKey, _mastered.toList());
+  }
+
+  void _next() {
+    if (_queue.isEmpty) return;
+    setState(() {
+      _index = (_index + 1) % _queue.length;
+      _revealed = false;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final remaining = _queue;
+    final current = remaining.isEmpty ? null : remaining[_index % remaining.length];
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Scaffold(
+        backgroundColor: const Color(0xFFF5F7FB),
+        appBar: AppBar(
+          title: const Text('مراجعة المفردات'),
+          backgroundColor: Colors.white,
+          foregroundColor: _reviewInk,
+          elevation: 0,
+        ),
+        body: _loading
+            ? const Center(child: CircularProgressIndicator())
+            : ListView(
+                padding: const EdgeInsets.all(18),
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(18),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF17385F),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text('خطوة صغيرة كل يوم', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w900)),
+                        const SizedBox(height: 8),
+                        Text('أتقنت ${_mastered.length} من ${starterVocabulary.length} كلمة', style: const TextStyle(color: Color(0xFFD9E9FF))),
+                        const SizedBox(height: 12),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(8),
+                          child: LinearProgressIndicator(
+                            value: _mastered.length / starterVocabulary.length,
+                            minHeight: 8,
+                            backgroundColor: Colors.white24,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 18),
+                  if (current == null)
+                    Container(
+                      padding: const EdgeInsets.all(24),
+                      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
+                      child: const Column(children: [
+                        Icon(Icons.emoji_events_rounded, color: Color(0xFFE99A36), size: 48),
+                        SizedBox(height: 12),
+                        Text('أحسنت! راجعت كل الكلمات', style: TextStyle(color: _reviewInk, fontSize: 17, fontWeight: FontWeight.w900)),
+                        SizedBox(height: 6),
+                        Text('يمكنك العودة لاحقاً لمراجعتها من جديد.', textAlign: TextAlign.center, style: TextStyle(color: Color(0xFF8792A5))),
+                      ]),
+                    )
+                  else ...[
+                    Text('الكلمة ${_index + 1} من ${remaining.length} المتبقية', style: const TextStyle(color: Color(0xFF8792A5), fontSize: 12)),
+                    const SizedBox(height: 10),
+                    Container(
+                      constraints: const BoxConstraints(minHeight: 220),
+                      padding: const EdgeInsets.all(22),
+                      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(22)),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(current.word, textDirection: TextDirection.ltr, style: const TextStyle(color: _reviewInk, fontSize: 32, fontWeight: FontWeight.w900)),
+                          const SizedBox(height: 18),
+                          if (_revealed) ...[
+                            Text(current.meaning, style: const TextStyle(color: _reviewBlue, fontSize: 22, fontWeight: FontWeight.w800)),
+                            const SizedBox(height: 12),
+                            Text(current.example, textDirection: TextDirection.ltr, textAlign: TextAlign.center, style: const TextStyle(color: Color(0xFF68758A), fontSize: 14)),
+                          ] else
+                            const Text('حاول تذكّر المعنى ثم اكشف الإجابة', style: TextStyle(color: Color(0xFF8792A5), fontSize: 13)),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    if (!_revealed)
+                      FilledButton.icon(
+                        onPressed: () => setState(() => _revealed = true),
+                        icon: const Icon(Icons.visibility_rounded),
+                        label: const Text('إظهار المعنى'),
+                      )
+                    else ...[
+                      FilledButton.icon(
+                        onPressed: _markMastered,
+                        icon: const Icon(Icons.check_circle_rounded),
+                        label: const Text('أتقنت هذه الكلمة'),
+                      ),
+                      const SizedBox(height: 8),
+                      OutlinedButton.icon(
+                        onPressed: _next,
+                        icon: const Icon(Icons.refresh_rounded),
+                        label: const Text('أحتاج إلى مراجعتها'),
+                      ),
+                    ],
+                  ],
+                  const SizedBox(height: 16),
+                  TextButton(
+                    onPressed: () => Navigator.pop(context),
+                    child: const Text('العودة إلى الاستكشاف'),
+                  ),
+                ],
+              ),
+      ),
+    );
+  }
+}
