@@ -31,7 +31,7 @@ Flutter widget tests cover dashboard rendering, navigation, search, opening a co
 
 ## Vocabulary review
 
-- The Explore screen opens a vocabulary flashcard experience with 12 original beginner-level English words.
+- The Explore screen opens a vocabulary flashcard experience with 24 original beginner-level English words.
 - Each card reveals an Arabic meaning and a short English example sentence.
 - Learners can mark a word as mastered or keep it in the review queue.
 - Mastered word IDs are stored locally with SharedPreferences under a versioned key; this feature is device-local and is not synchronized across accounts or devices.
@@ -44,3 +44,7 @@ The starter vocabulary set is grouped into greetings, family, study, and daily l
 ### Review-again queue
 
 When a learner chooses **أحتاج إلى مراجعتها**, the word ID is saved locally and moved to the front of the next review queue. The next unreviewed card remains selected after reordering. Marking a word as mastered removes it from the review-again list. Both mastered and review-again states use SharedPreferences and are device-local.
+
+### Expanded beginner vocabulary set
+
+The starter review bank now contains 24 original A1-oriented words across greetings, family, study, and daily-life topics. Each card includes an Arabic meaning and a short English example sentence. This is still a starter set rather than a complete A1 curriculum.
