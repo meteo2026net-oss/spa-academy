@@ -1,20 +1,27 @@
 # Lesson content implementation
 
-The Flutter client now includes a structured, in-app lesson experience for the three sample courses:
+The Flutter client includes a structured, in-app lesson experience for three sample courses:
 
 - English A1: 8 lessons across 3 units.
 - Grammar basics: 7 lessons across 3 units.
 - Conversation: 6 lessons across 3 units.
 
-Each lesson includes a learning objective, key points, a worked example, and a short multiple-choice knowledge check. A learner can retry after an incorrect answer and mark a lesson complete after selecting the correct answer. Course screens display unit groupings and session progress.
+Each lesson includes a learning objective, key points, a worked example, and a multiple-choice knowledge check. Learners receive answer feedback, can retry an incorrect answer, and can mark a lesson complete after selecting the correct answer. Course screens show unit groupings and completion progress.
+
+## Progress storage
+
+- Completed lesson identifiers are stored locally with `SharedPreferences`, scoped by course ID.
+- Progress is restored when the learner reopens a course.
+- The dashboard reads the same saved values and refreshes after the learner returns from a course.
+- Storage is device-local. It is not linked to a user account and does not synchronize between devices.
+- If local preferences are unavailable, the lesson experience remains usable for the current session, but persistence cannot be guaranteed.
 
 ## Current scope and limitations
 
 - Lesson content is authored sample material intended to make the learning flow functional; it is not a complete accredited curriculum or a substitute for licensed course materials.
-- Completion state is held in the current in-memory screen session. It is not yet synchronized to an account or persisted to a backend.
-- Video, audio playback, downloadable resources, instructor tools, authentication, and server-managed course administration are not included in this milestone.
+- Video/audio playback, downloadable resources, instructor tools, authentication, and server-managed course administration are not included in this milestone.
 - The course catalogue is local Flutter data. A future backend milestone should migrate the catalogue and learner progress to a repository/API layer with access controls.
 
 ## Verification
 
-The Flutter widget tests cover dashboard rendering, navigation, search, opening a course, displaying lesson content, answering a quiz, and marking a lesson complete.
+Flutter widget tests cover dashboard rendering, navigation, search, opening a course, displaying lesson content, quiz feedback/retry, lesson completion, and saved progress reflected in the dashboard.
