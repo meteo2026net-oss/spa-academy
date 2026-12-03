@@ -88,6 +88,19 @@ void main() {
     expect(find.text('1 من 8 درس مكتمل'), findsOneWidget);
   });
 
+  testWidgets('continue learning opens the first course with unfinished lessons', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(const SpaAcademyApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const ValueKey('continue-learning')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('محتوى الدورة'), findsOneWidget);
+    expect(find.text('اللغة الإنجليزية'), findsOneWidget);
+    expect(find.text('التحية والتعريف بالنفس'), findsOneWidget);
+  });
+
   testWidgets('dashboard reflects saved course progress', (tester) async {
     SharedPreferences.setMockInitialValues({
       'spa_academy_completed_english_a1': ['0-0'],
