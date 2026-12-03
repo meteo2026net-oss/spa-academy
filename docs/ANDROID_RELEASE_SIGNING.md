@@ -25,7 +25,7 @@ Do not put any of these values in repository files, issues, or chat messages.
 
 ## 3. Build the signed release
 
-Open **Actions → Android signed release → Run workflow**. The workflow runs analysis and widget tests, creates a signed release APK, and uploads `spa-academy-signed-release-apk` as an artifact. Pushing a version tag such as `v1.0.0` also creates a GitHub Release with the APK attached.
+Open **Actions → Android signed release → Run workflow**. The workflow runs analysis and widget tests, creates a signed release APK and Google Play App Bundle (AAB), and uploads both in the `spa-academy-signed-release-packages` artifact. Pushing a version tag such as `v1.0.0` also creates a GitHub Release with both the APK and AAB attached.
 
 The workflow deliberately fails if signing secrets are missing. It never silently substitutes a debug key for a production signing key.
 
