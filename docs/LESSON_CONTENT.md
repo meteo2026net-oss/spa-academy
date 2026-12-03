@@ -27,3 +27,12 @@ Each lesson includes a learning objective, key points, a worked example, and a m
 ## Verification
 
 Flutter widget tests cover dashboard rendering, navigation, search, opening a course, displaying lesson content, quiz feedback/retry, lesson completion, and saved progress reflected in the dashboard.
+
+
+## Vocabulary review
+
+- The Explore screen opens a vocabulary flashcard experience with 12 original beginner-level English words.
+- Each card reveals an Arabic meaning and a short English example sentence.
+- Learners can mark a word as mastered or keep it in the review queue.
+- Mastered word IDs are stored locally with SharedPreferences under a versioned key; this feature is device-local and is not synchronized across accounts or devices.
+- A widget test verifies meaning reveal, mastery progress, and local persistence.
