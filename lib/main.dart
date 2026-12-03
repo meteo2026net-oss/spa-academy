@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'features/lessons/lesson_experience.dart';
+import 'features/vocabulary/vocabulary_review.dart';
 
 void main() => runApp(const SpaAcademyApp());
 
@@ -258,7 +259,7 @@ class _AcademyHomeState extends State<AcademyHome> {
   Widget _explore() => Padding(padding: const EdgeInsets.symmetric(horizontal: 18), child: Column(children: [
     _exploreTile('اللغات', 'طوّر مهاراتك في اللغات العالمية', Icons.translate_rounded, const Color(0xFFEAF1FF), blue, () => setState(() => selected = 1)),
     _exploreTile('المهارات الشخصية', 'تواصل، تفكير وإبداع', Icons.lightbulb_outline_rounded, const Color(0xFFFFF2E4), const Color(0xFFE99A36), () => notice('سيتم إضافة مسارات المهارات قريباً')),
-    _exploreTile('التعلّم اليومي', 'خطوات قصيرة نحو هدفك', Icons.today_rounded, const Color(0xFFE5F8F2), const Color(0xFF22A887), () => notice('تم اختيار خطة التعلّم اليومي')),
+    _exploreTile('مراجعة المفردات', 'تعلّم كلمات جديدة وراجعها مع أمثلة', Icons.style_rounded, const Color(0xFFE5F8F2), const Color(0xFF22A887), () => Navigator.push(context, MaterialPageRoute(builder: (_) => const VocabularyReviewScreen()))),
     const SizedBox(height: 14),
     Container(width: double.infinity, padding: const EdgeInsets.all(18), decoration: BoxDecoration(color: const Color(0xFF17385F), borderRadius: BorderRadius.circular(20)), child: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text('ابدأ اليوم', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 16)),
