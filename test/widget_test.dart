@@ -163,7 +163,7 @@ void main() {
 
     expect(find.text('03'), findsNWidgets(2));
     expect(find.text('1 من 16 دروس'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('2 من 7 دروس'), 280);
+    await tester.scrollUntilVisible(find.text('2 من 10 دروس'), 280);
     expect(find.text('2 من 10 دروس'), findsOneWidget);
     expect(find.text('9%'), findsOneWidget);
   });
@@ -227,6 +227,27 @@ void main() {
     await tester.scrollUntilVisible(find.text('حروف الجر الأساسية للمكان'), 260);
     expect(find.text('حروف الجر الأساسية للمكان'), findsOneWidget);
     expect(find.text('0 من 10 درس مكتمل'), findsOneWidget);
+  });
+
+  testWidgets('conversation course includes phone, help, and meeting dialogues', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    tester.view.physicalSize = const Size(800, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const SpaAcademyApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('open-course-2')));
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(find.text('التحدث عبر الهاتف'), 260);
+    expect(find.text('التحدث عبر الهاتف'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('طلب المساعدة بأدب'), 260);
+    expect(find.text('طلب المساعدة بأدب'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('اقتراح موعد وترتيب لقاء'), 260);
+    expect(find.text('اقتراح موعد وترتيب لقاء'), findsOneWidget);
+    expect(find.text('0 من 9 درس مكتمل'), findsOneWidget);
   });
 
 }
