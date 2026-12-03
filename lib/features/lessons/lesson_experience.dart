@@ -128,10 +128,13 @@ class _LessonDetailScreenState extends State<LessonDetailScreen> {
             const Text('اختبر فهمك', style: TextStyle(color: _ink, fontSize: 15, fontWeight: FontWeight.w900)),
             const SizedBox(height: 10),
             Text(lesson.question, style: const TextStyle(color: _ink, fontSize: 13, height: 1.6, fontWeight: FontWeight.w700)),
-            for (var i = 0; i < lesson.options.length; i++) RadioListTile<int>(
-              value: i, groupValue: selected, dense: true, contentPadding: EdgeInsets.zero, activeColor: _blue,
-              onChanged: submitted ? null : (v) => setState(() => selected = v),
-              title: Text(lesson.options[i], style: const TextStyle(fontSize: 12, color: _ink)),
+            for (var i = 0; i < lesson.options.length; i++) Material(
+              color: Colors.transparent,
+              child: RadioListTile<int>(
+                value: i, groupValue: selected, dense: true, contentPadding: EdgeInsets.zero, activeColor: _blue,
+                onChanged: submitted ? null : (v) => setState(() => selected = v),
+                title: Text(lesson.options[i], style: const TextStyle(fontSize: 12, color: _ink)),
+              ),
             ),
             if (submitted) Container(width: double.infinity, padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(color: correct ? const Color(0xFFE5F8F2) : const Color(0xFFFFF2E4), borderRadius: BorderRadius.circular(12)),
