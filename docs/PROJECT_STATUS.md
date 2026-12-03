@@ -36,14 +36,14 @@ Important limitations:
 ## Flutter implementation
 
 Committed screens/features:
-- Arabic RTL dashboard, progress cards, weekly activity, and searchable course lists (including clear-search and empty-result states).
+- Arabic RTL dashboard, progress cards, weekly activity, and searchable course lists (including clear-search and empty-result states). Dashboard course cards and overall completion statistics now derive from locally persisted lesson completions.
 - Three sample course tracks with a structured lesson catalogue: English A1 (8 lessons), grammar basics (7 lessons), and conversation (6 lessons).
 - Unit/lesson navigation, learning objectives, key points, worked examples, multiple-choice quizzes, answer feedback/retry, and lesson completion persisted locally on the current device (scoped by course).
 - Bottom navigation for home, courses, explore, and profile.
 - Explore categories and profile/achievement/settings views.
 - Widget tests for dashboard rendering, navigation, search, lesson content, quiz retry, and lesson completion.
 
-The primary Flutter app currently uses sample data and local UI state. Lesson completion is saved with local device preferences and restored when a course is reopened; it is not account-backed or synchronized between devices. It is the only client to receive new product features going forward.
+The primary Flutter app currently uses sample data and local UI state. Lesson completion is saved with local device preferences, restored when a course is reopened, and reflected in dashboard course cards/statistics; it is not account-backed or synchronized between devices. It is the only client to receive new product features going forward.
 
 ## CI and build outputs
 
