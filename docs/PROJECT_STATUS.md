@@ -144,3 +144,13 @@ Do not describe this project as production-ready until backend persistence, auth
 - The latest Flutter workflow on the 35-lesson update failed during `flutter analyze` because a comma was missing between two conversation lessons in `lib/features/lessons/lesson_experience.dart`.
 - Fixed the lesson catalog separator in commit `22db9630f8c45ff888bd64dce4cd850c4aad6c5b`.
 - A fresh workflow run must confirm analysis, widget tests, and Android APK build; no APK is considered available until the workflow artifact is verified.
+
+
+## Follow-up update — 2026-12-03 (vocabulary review)
+
+- Added a Flutter vocabulary review screen with 12 original beginner-level English words, Arabic meanings, and contextual example sentences.
+- Connected the Explore screen to the new review experience.
+- Added a reveal step and two learning actions: mark a word as mastered or keep it in the review queue.
+- Mastered-word IDs are persisted locally with SharedPreferences and reflected in the review progress indicator.
+- Added widget coverage for revealing a meaning and saving mastery progress.
+- This is a starter vocabulary set, not a complete curriculum; progress remains device-local until account and backend synchronization are implemented.
