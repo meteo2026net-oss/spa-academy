@@ -72,3 +72,9 @@ The native Android workflow uses JDK 17 and Gradle 9.3.1. It is triggered when n
 ## Release gate
 
 Do not describe this project as production-ready until backend persistence, authentication, authorization, content delivery, secrets/configuration, real-device validation, and release signing have been implemented and verified. A successful debug build proves compilation only; it does not prove those product capabilities.
+
+## Follow-up update — 2026-12-03
+
+- Fixed the dashboard progress widget test so it scrolls the lazily built course list to the grammar course before asserting its saved completion count. The previous failure was a test visibility issue; Flutter analysis had already passed.
+- Clarified the lesson-content documentation: completed lesson IDs are stored locally with SharedPreferences, restored when a course is reopened, and reflected in the dashboard. This is device-local persistence, not account synchronization.
+- CI was triggered for the code and documentation commits. Check the latest [Flutter checks workflow](https://github.com/meteo2026net-oss/spa-academy/actions) for the final analysis, widget-test, APK-build, and artifact-upload result.
