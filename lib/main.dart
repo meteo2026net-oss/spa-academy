@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'features/lessons/lesson_experience.dart';
 import 'features/vocabulary/vocabulary_review.dart';
+import 'features/vocabulary/vocabulary_quiz.dart';
 
 void main() => runApp(const SpaAcademyApp());
 
