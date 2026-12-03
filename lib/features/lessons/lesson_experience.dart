@@ -51,7 +51,10 @@ class _CourseLessonsScreenState extends State<CourseLessonsScreen> {
     try {
       final preferences = await SharedPreferences.getInstance();
       await preferences.setStringList(_progressStorageKey, completed.toList());
-      await preferences.setString('spa_academy_completed_at_${widget.courseId}_$lessonKey', DateTime.now().toIso8601String());
+      final timestampKey = 'spa_academy_completed_at_${widget.courseId}_$lessonKey';
+      if (!preferences.containsKey(timestampKey)) {
+        await preferences.setString(timestampKey, DateTime.now().toIso8601String());
+      }
     } catch (_) {
       // A storage issue must not block lesson completion in the current session.
     }
