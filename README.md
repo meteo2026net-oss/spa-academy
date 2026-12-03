@@ -44,7 +44,7 @@ The primary Flutter application currently provides:
 - The weekly activity chart is calculated from lesson-completion timestamps saved locally on the device; it shows completions from the most recent seven calendar days rather than sample bars. A lesson's first completion date is retained if the learner revisits and completes it again, preventing repeat attempts from rewriting the activity history.
 - Quiz feedback, incorrect-answer retry, lesson completion, and locally persisted course progress on the device.
 - Searchable course lists, explore categories, profile/achievements, and bottom navigation.
-- A vocabulary review feature with 12 original beginner words, revealable Arabic meanings, example sentences, and locally saved mastered-word progress.
+- A vocabulary review feature with 24 original beginner words across greetings, family, study, and daily life; it includes revealable Arabic meanings, contextual example sentences, topic filters, a saved review-again queue, and locally persisted mastery progress.
 - Widget tests for dashboard, navigation, search, lesson navigation, quiz retry, and completion.
 
 ### Run locally
