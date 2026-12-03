@@ -14,18 +14,18 @@ class VocabularyWord {
 }
 
 const starterVocabulary = <VocabularyWord>[
-  VocabularyWord('hello', 'Hello', 'مرحباً', 'Hello, my name is Adam.'),
-  VocabularyWord('welcome', 'Welcome', 'أهلاً وسهلاً', 'Welcome to our class.'),
-  VocabularyWord('family', 'Family', 'عائلة', 'My family is very kind.'),
-  VocabularyWord('friend', 'Friend', 'صديق', 'Sara is my friend.'),
-  VocabularyWord('school', 'School', 'مدرسة', 'I go to school every day.'),
-  VocabularyWord('teacher', 'Teacher', 'معلّم / معلّمة', 'Our teacher is helpful.'),
-  VocabularyWord('water', 'Water', 'ماء', 'Can I have some water?'),
-  VocabularyWord('breakfast', 'Breakfast', 'وجبة الإفطار', 'I eat breakfast at seven.'),
-  VocabularyWord('morning', 'Morning', 'الصباح', 'Good morning, everyone.'),
-  VocabularyWord('beautiful', 'Beautiful', 'جميل', 'It is a beautiful day.'),
-  VocabularyWord('important', 'Important', 'مهم', 'Practice is important.'),
-  VocabularyWord('usually', 'Usually', 'عادةً', 'I usually walk to school.'),
+  VocabularyWord('hello', 'Hello', 'مرحباً', 'Hello, my name is Adam.', 'التحية'),
+  VocabularyWord('welcome', 'Welcome', 'أهلاً وسهلاً', 'Welcome to our class.', 'التحية'),
+  VocabularyWord('family', 'Family', 'عائلة', 'My family is very kind.', 'العائلة'),
+  VocabularyWord('friend', 'Friend', 'صديق', 'Sara is my friend.', 'العائلة'),
+  VocabularyWord('school', 'School', 'مدرسة', 'I go to school every day.', 'الدراسة'),
+  VocabularyWord('teacher', 'Teacher', 'معلّم / معلّمة', 'Our teacher is helpful.', 'الدراسة'),
+  VocabularyWord('water', 'Water', 'ماء', 'Can I have some water?', 'الحياة اليومية'),
+  VocabularyWord('breakfast', 'Breakfast', 'وجبة الإفطار', 'I eat breakfast at seven.', 'الحياة اليومية'),
+  VocabularyWord('morning', 'Morning', 'الصباح', 'Good morning, everyone.', 'الحياة اليومية'),
+  VocabularyWord('beautiful', 'Beautiful', 'جميل', 'It is a beautiful day.', 'الحياة اليومية'),
+  VocabularyWord('important', 'Important', 'مهم', 'Practice is important.', 'الدراسة'),
+  VocabularyWord('usually', 'Usually', 'عادةً', 'I usually walk to school.', 'الحياة اليومية'),
 ];
 
 class VocabularyReviewScreen extends StatefulWidget {
