@@ -96,7 +96,7 @@ void main() {
     await tester.pumpWidget(const SpaAcademyApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('01'), findsOneWidget);
+    expect(find.text('03'), findsOneWidget);
     expect(find.text('1 من 8 دروس'), findsOneWidget);
     expect(find.text('2 من 7 دروس'), findsOneWidget);
     expect(find.text('14%'), findsOneWidget);
