@@ -95,10 +95,13 @@ class _VocabularyReviewScreenState extends State<VocabularyReviewScreen> {
 
   Future<void> _next() async {
     if (_queue.isEmpty) return;
-    final word = _queue[_index % _queue.length];
+    final currentQueue = _queue;
+    final word = currentQueue[_index % currentQueue.length];
+    final nextWord = currentQueue[( _index + 1) % currentQueue.length];
     setState(() {
       _reviewAgain.add(word.id);
-      _index = (_index + 1) % _queue.length;
+      _index = _queue.indexWhere((item) => item.id == nextWord.id);
+      if (_index < 0) _index = 0;
       _revealed = false;
     });
     final prefs = await SharedPreferences.getInstance();
