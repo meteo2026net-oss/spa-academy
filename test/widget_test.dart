@@ -101,6 +101,22 @@ void main() {
     expect(find.text('التحية والتعريف بالنفس'), findsOneWidget);
   });
 
+  testWidgets('weekly activity chart reflects saved lesson completion dates', (tester) async {
+    final now = DateTime.now();
+    final twoDaysAgo = DateTime(now.year, now.month, now.day).subtract(const Duration(days: 2));
+    SharedPreferences.setMockInitialValues({
+      'spa_academy_completed_english_a1': ['0-0', '0-1'],
+      'spa_academy_completed_at_english_a1_0-0': twoDaysAgo.toIso8601String(),
+      'spa_academy_completed_at_english_a1_0-1': twoDaysAgo.toIso8601String(),
+    });
+    await tester.pumpWidget(const SpaAcademyApp());
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(find.text('نشاطك خلال آخر 7 أيام'), 300);
+    expect(find.text('2 درس مكتمل'), findsOneWidget);
+    expect(find.byTooltip('2 درس'), findsOneWidget);
+  });
+
   testWidgets('dashboard reflects saved course progress', (tester) async {
     SharedPreferences.setMockInitialValues({
       'spa_academy_completed_english_a1': ['0-0'],
