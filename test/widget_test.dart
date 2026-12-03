@@ -268,4 +268,17 @@ void main() {
     expect(preferences.getStringList('spa_academy_mastered_vocabulary_v1'), ['hello']);
   });
 
+  testWidgets('vocabulary review filters words by topic', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(const MaterialApp(home: VocabularyReviewScreen()));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Hello'), findsOneWidget);
+    await tester.tap(find.text('الدراسة'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('School'), findsOneWidget);
+    expect(find.text('Hello'), findsNothing);
+  });
+
 }
