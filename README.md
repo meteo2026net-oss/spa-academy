@@ -76,3 +76,5 @@ GitHub Actions runs Flutter analysis, widget tests, and an Android debug build. 
 The Flutter application currently contains a working UI prototype and CI build pipeline, not yet a production learning service. Course/user data is currently sample/local state. Lesson completion is persisted locally on the current device, but is not synced across devices. Real authentication, persistent database, curriculum/media delivery, enrollment/payment rules, role authorization, progress synchronization, accessibility review, release signing, and store release still require implementation and verification.
 
 See [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) for the tracked status and next milestones. For Firebase, App Check, Gemini configuration, and secret handling, see [docs/CONFIGURATION_AND_SECRETS.md](docs/CONFIGURATION_AND_SECRETS.md).
+
+- Vocabulary review is organized by topic: greetings, family, study, and daily life; learners can filter the remaining cards by topic.
