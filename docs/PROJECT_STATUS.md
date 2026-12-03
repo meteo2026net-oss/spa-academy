@@ -79,3 +79,10 @@ Do not describe this project as production-ready until backend persistence, auth
 - Clarified the lesson-content documentation: completed lesson IDs are stored locally with SharedPreferences, restored when a course is reopened, and reflected in the dashboard. This is device-local persistence, not account synchronization.
 - CI was triggered for the code and documentation commits. Check the latest [Flutter checks workflow](https://github.com/meteo2026net-oss/spa-academy/actions) for the final analysis, widget-test, APK-build, and artifact-upload result.
 - CI reliability: added Gradle dependency caching and a workflow concurrency group so repeated pushes do not run multiple expensive Android builds at the same time. The first APK retry was blocked by Maven Central HTTP 429 rate limiting; this infrastructure mitigation is now committed and its fresh run must be checked before calling the APK build successful.
+
+## Follow-up update — 2026-12-03 (continue-learning flow)
+
+- Replaced the dashboard's placeholder “تابع التعلّم” notification with a real navigation action. It scans the three course tracks in catalogue order and opens the first course whose saved completion count is below its lesson total.
+- When all currently available lessons are complete, the action displays a completion message instead of opening an already-finished course.
+- Added a widget test that taps the dashboard action and verifies that it opens the English A1 course and its lesson catalogue.
+- This remains a local-progress workflow: it does not yet identify a signed-in learner or synchronize across devices.
