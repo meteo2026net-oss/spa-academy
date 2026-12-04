@@ -12,8 +12,8 @@ void main() {
   });
 
   testWidgets('programming academy opens a lesson and records a correct answer', (tester) async {
-    await tester.view.setPhysicalSize(const Size(1000, 1800));
-    await tester.view.setDevicePixelRatio(1);
+    tester.view.physicalSize = const Size(1000, 1800);
+    tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
@@ -42,8 +42,8 @@ void main() {
   });
 
   testWidgets('academy hub opens the programming learning path', (tester) async {
-    await tester.view.setPhysicalSize(const Size(1000, 1800));
-    await tester.view.setDevicePixelRatio(1);
+    tester.view.physicalSize = const Size(1000, 1800);
+    tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
