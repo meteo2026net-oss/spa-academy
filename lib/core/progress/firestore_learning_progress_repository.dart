@@ -11,16 +11,15 @@ import 'learning_progress_repository.dart';
 /// security boundary and must be deployed before this adapter is enabled.
 class FirestoreLearningProgressRepository implements LearningProgressRepository {
   FirestoreLearningProgressRepository({
-    required FirebaseFirestore firestore,
-    required FirebaseAuth auth,
-  })  : _firestore = firestore,
-        _auth = auth;
+    required this.firestore,
+    required this.auth,
+  });
 
-  final FirebaseFirestore _firestore;
-  final FirebaseAuth _auth;
+  final FirebaseFirestore firestore;
+  final FirebaseAuth auth;
 
   void _requireCurrentOwner(String userId) {
-    final currentUid = _auth.currentUser?.uid;
+    final currentUid = auth.currentUser?.uid;
     if (currentUid == null || currentUid != userId) {
       throw StateError('Learning progress is available only to its signed-in owner.');
     }
@@ -29,7 +28,7 @@ class FirestoreLearningProgressRepository implements LearningProgressRepository 
   DocumentReference<Map<String, dynamic>> _progressDocument(
     String userId,
     String courseId,
-  ) => _firestore
+  ) => firestore
       .collection('users')
       .doc(userId)
       .collection('progress')
@@ -62,7 +61,7 @@ class FirestoreLearningProgressRepository implements LearningProgressRepository 
     record.validate();
     _requireCurrentOwner(record.userId);
     final reference = _progressDocument(record.userId, record.courseId);
-    await _firestore.runTransaction((transaction) async {
+    await firestore.runTransaction((transaction) async {
       final snapshot = await transaction.get(reference);
       var value = record;
       if (snapshot.exists) {
