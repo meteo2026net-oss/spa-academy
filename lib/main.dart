@@ -3,6 +3,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'core/curriculum/curriculum_selection_screen.dart';
+import 'core/academies/academy_hub_screen.dart';
 import 'features/lessons/lesson_experience.dart';
 import 'features/vocabulary/vocabulary_review.dart';
 import 'features/vocabulary/vocabulary_quiz.dart';
@@ -259,6 +260,7 @@ class _AcademyHomeState extends State<AcademyHome> {
   }
 
   Widget _explore() => Padding(padding: const EdgeInsets.symmetric(horizontal: 18), child: Column(children: [
+    _exploreTile('الأكاديميات', 'تصفح مسارات اللغات والبرمجة والمحاسبة والذكاء الاصطناعي', Icons.school_rounded, const Color(0xFFEAF1FF), blue, () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AcademyHubScreen()))),
     _exploreTile('اللغات والمناهج', 'اختر منهج الإنجليزية أو التركية وأضف لغات أخرى لاحقاً', Icons.translate_rounded, const Color(0xFFEAF1FF), blue, () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CurriculumSelectionScreen()))),
     _exploreTile('المهارات الشخصية', 'تواصل، تفكير وإبداع', Icons.lightbulb_outline_rounded, const Color(0xFFFFF2E4), const Color(0xFFE99A36), () => notice('سيتم إضافة مسارات المهارات قريباً')),
     _exploreTile('مراجعة المفردات', 'تعلّم كلمات جديدة وراجعها مع أمثلة', Icons.style_rounded, const Color(0xFFE5F8F2), const Color(0xFF22A887), () => Navigator.push(context, MaterialPageRoute(builder: (_) => const VocabularyReviewScreen()))),
