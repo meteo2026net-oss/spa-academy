@@ -74,9 +74,11 @@ class CurriculumCatalog {
   ];
 
   static List<CurriculumOption> forLanguage(String languageTag) {
-    final normalized = languageTag.toLowerCase();
+    final normalized = languageTag.trim().toLowerCase();
+    if (normalized.isEmpty) return const [];
+    final primaryLanguage = normalized.split('-').first;
     return List.unmodifiable(
-      options.where((option) => option.languageTag == normalized),
+      options.where((option) => option.languageTag == primaryLanguage),
     );
   }
 
