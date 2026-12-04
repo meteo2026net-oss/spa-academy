@@ -287,3 +287,11 @@ The project owner approved **Firebase as the primary backend** and a **world-lan
 - Added widget coverage for opening the AI academy, answering a lesson, and persisting completion; updated catalogue tests for all four available academy previews.
 - This is an educational preview only. Gemini tutoring, live voice/pronunciation, remote progress sync, and AI-powered curriculum processing are not active until secure backend integration and owner configuration are completed.
 - Flutter CI run 197 on commit b6e2459842309232804e97fff2d7dc081354c6ba completed successfully: analysis, widget tests, Android debug APK build, and artifact upload. Artifact spa-academy-debug-apk: 83,844,703 bytes; SHA-256 54588455b054fca5908f76ab1e8d9817f1c7beab63581899ba581392ff10506d; expires 2027-03-04. This is a debug artifact, not a signed store release.
+
+
+## Follow-up update — 2026-12-04 (AI progress restoration validation)
+
+- Hardened AI academy progress restoration: locally stored lesson IDs are now filtered against the current lesson catalogue before being counted. Unknown or stale IDs can no longer inflate the learner's completion percentage.
+- Added a widget regression test that seeds one valid and one unknown lesson ID and verifies that only the valid lesson is counted.
+- Added focused curriculum catalogue tests for regional BCP 47 tags, normalized input, unsupported languages, stable-ID lookup, immutable filtered results, and publisher-rights review status.
+- These changes are on the review branch `work/curriculum-catalog-coverage`; they are not yet merged into `main`. The prior PR workflow run was cancelled by a subsequent branch update, so the latest head requires a fresh CI run before merge.
