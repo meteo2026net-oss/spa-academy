@@ -32,8 +32,8 @@ before(async () => {
     storage: { rules: await readFile("storage.rules", "utf8") },
   });
   await testEnv.withSecurityRulesDisabled(async (context) => {
-    await setDoc(doc(context.firestore(), "profiles/active-learner"), {
-      ...profile("active-learner", "active@example.com"),
+    await setDoc(doc(context.firestore(), "profiles/published-reader"), {
+      ...profile("published-reader", "reader@example.com"),
       status: "active",
     });
     await setDoc(doc(context.firestore(), "courses/course-published"), {
@@ -185,21 +185,21 @@ test("learners cannot delete progress records", async () => {
 
 
 test("only active verified learners can read published course documents", async () => {
-  const active = verifiedLearner("active-learner", "active@example.com");
+  const active = verifiedLearner("published-reader", "reader@example.com");
   await assertSucceeds(getDoc(doc(active, "courses/course-published")));
   await assertFails(getDoc(doc(active, "courses/course-draft")));
 
   const pending = verifiedLearner("learner-1", "learner@example.com");
   await assertFails(getDoc(doc(pending, "courses/course-published")));
 
-  const unverified = testEnv.authenticatedContext("active-learner", {
-    email: "active@example.com", email_verified: false,
+  const unverified = testEnv.authenticatedContext("published-reader", {
+    email: "reader@example.com", email_verified: false,
   }).firestore();
   await assertFails(getDoc(doc(unverified, "courses/course-published")));
 });
 
 test("course listing requires a published-status query and active profile", async () => {
-  const active = verifiedLearner("active-learner", "active@example.com");
+  const active = verifiedLearner("published-reader", "reader@example.com");
   const publishedOnly = query(
     collection(active, "courses"),
     where("status", "==", "published"),
@@ -215,7 +215,7 @@ test("course listing requires a published-status query and active profile", asyn
 });
 
 test("published lessons require both an active profile and a published parent course", async () => {
-  const active = verifiedLearner("active-learner", "active@example.com");
+  const active = verifiedLearner("published-reader", "reader@example.com");
   await assertSucceeds(getDoc(doc(
     active, "courses/course-published/lessons/lesson-published",
   )));
@@ -228,7 +228,7 @@ test("published lessons require both an active profile and a published parent co
 });
 
 test("clients cannot create or modify published course and lesson records", async () => {
-  const active = verifiedLearner("active-learner", "active@example.com");
+  const active = verifiedLearner("published-reader", "reader@example.com");
   await assertFails(setDoc(doc(active, "courses/client-course"), {
     id: "client-course", title: "Untrusted", status: "published",
   }));
