@@ -329,3 +329,12 @@ The project owner approved **Firebase as the primary backend** and a **world-lan
 - Added `docs/FIREBASE_EMULATOR_WORKFLOW.md` with the local startup sequence, policy implementation gates, and security boundaries.
 - This prepares local rule validation but does not itself run the Firebase Emulator Suite or establish production rules. The current rules intentionally deny all client reads and writes.
 - No real Firebase project is connected, no mobile Firebase configuration has been generated, and no client cloud feature is claimed as active.
+
+
+## Follow-up update — 2026-12-04 (owner-scoped self-service profiles)
+
+- Expanded Firestore rules to permit a learner to read only their own profile and create a profile only when the Firebase Auth email is verified and matches the profile email.
+- New client-created profiles are fixed to role `student` and status `pending`; client updates may change only `displayName` and `updatedAt`. UID, email, role, status, schema version, and creation time are protected; profile deletion is denied.
+- Added emulator tests for owner-only profile reads, verified-email registration, email mismatch/unverified rejection, staff-role and active-status self-promotion rejection, safe display-name updates, immutable identity/privilege fields, and deletion/cross-user denial.
+- Firebase Storage remains deny-all. Staff role assignment and account activation must be implemented through trusted server administration, not client writes.
+- This is a security-rules milestone only; it does not connect the Flutter client to a live Firebase project or implement Firebase Authentication UI.
