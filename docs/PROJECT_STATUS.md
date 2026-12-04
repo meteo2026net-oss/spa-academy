@@ -346,3 +346,12 @@ The project owner approved **Firebase as the primary backend** and a **world-lan
 - Added stable `AuthFailureCode` categories and an `AuthRepository` interface for account creation, sign-in, password reset, verification email, sign-out, and auth-state observation.
 - Added unit tests and documented Firebase adapter security requirements, credential-handling restrictions, and the current unconnected state.
 - No Firebase Auth SDK adapter, authentication UI, live Firebase project, or email delivery is claimed by this contract.
+
+
+## Follow-up update — 2026-12-04 (Arabic authentication UI)
+
+- Added an Arabic RTL sign-in and student registration screen behind the provider-neutral `AuthRepository` interface.
+- Added email/password validation, password visibility toggle, password-reset request, safe localized error messages, and email-verification gating.
+- Unverified sessions are not passed to the host application's authenticated callback; the screen offers a resend-verification action.
+- Added widget tests using a fake repository for validation, verified sign-in, unverified registration, safe failure messaging, and password reset.
+- The screen is not yet wired into the app startup route; Firebase initialization and an actual project configuration remain integration requirements.
