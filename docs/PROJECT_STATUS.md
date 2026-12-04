@@ -346,3 +346,12 @@ The project owner approved **Firebase as the primary backend** and a **world-lan
 - Added stable `AuthFailureCode` categories and an `AuthRepository` interface for account creation, sign-in, password reset, verification email, sign-out, and auth-state observation.
 - Added unit tests and documented Firebase adapter security requirements, credential-handling restrictions, and the current unconnected state.
 - No Firebase Auth SDK adapter, authentication UI, live Firebase project, or email delivery is claimed by this contract.
+
+
+## Follow-up update — 2026-12-04 (local learning progress repository)
+
+- Extracted SharedPreferences progress persistence from lesson and dashboard widgets into `LocalLearningProgressStore`.
+- Lesson completion and dashboard statistics now use the same storage boundary for course-scoped completed lesson IDs and completion timestamps.
+- The repository preserves the first completion timestamp, ignores malformed timestamps when reading activity, and rejects blank course/lesson identifiers.
+- Added unit tests for persistence, course isolation, timestamp retention, malformed dates, and identifier validation.
+- This remains device-local storage. No account identity, Firebase adapter, or cross-device synchronization is implemented by this change.
