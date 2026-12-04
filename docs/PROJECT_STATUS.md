@@ -321,3 +321,11 @@ The project owner approved **Firebase as the primary backend** and a **world-lan
 - Added unit tests for role boundaries, inactive account behavior, and immutable capability exposure.
 - Added docs/AUTHORIZATION_MATRIX.md with the role matrix, server enforcement requirements, and release checklist.
 - This contract controls client presentation only. It is not authorization; Firestore Rules and trusted Cloud Functions must enforce identity, role, account status, and resource scope independently.
+
+
+## Follow-up update — 2026-12-04 (Firebase CLI and emulator foundation)
+
+- Added a root `firebase.json` that explicitly points Firestore and Storage to the repository's deny-all starter rules and configures local Auth, Firestore, Storage, and Emulator UI ports.
+- Added `docs/FIREBASE_EMULATOR_WORKFLOW.md` with the local startup sequence, policy implementation gates, and security boundaries.
+- This prepares local rule validation but does not itself run the Firebase Emulator Suite or establish production rules. The current rules intentionally deny all client reads and writes.
+- No real Firebase project is connected, no mobile Firebase configuration has been generated, and no client cloud feature is claimed as active.
