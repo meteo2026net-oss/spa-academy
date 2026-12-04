@@ -11,8 +11,8 @@ void main() {
   });
 
   testWidgets('shows English curriculum choices and saves Oxford selection', (tester) async {
-    await tester.view.physicalSize = const Size(800, 1000);
-    await tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(800, 1000);
+    tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
