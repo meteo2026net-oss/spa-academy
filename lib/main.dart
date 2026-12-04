@@ -1,7 +1,7 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:material_ui/material_ui.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'core/progress/local_learning_progress_store.dart';
 import 'core/curriculum/curriculum_selection_screen.dart';
 import 'core/academies/academy_hub_screen.dart';
 import 'features/lessons/lesson_experience.dart';
@@ -48,19 +48,16 @@ class _AcademyHomeState extends State<AcademyHome> {
 
   Future<void> _loadCourseProgress() async {
     try {
-      final preferences = await SharedPreferences.getInstance();
+      const progressStore = LocalLearningProgressStore();
       final values = <String, int>{};
       final activity = List<int>.filled(7, 0);
       final now = DateTime.now();
       final today = DateTime.utc(now.year, now.month, now.day);
       for (final id in courseIds) {
-        final completed = preferences.getStringList('spa_academy_completed_$id') ?? const [];
+        final completed = await progressStore.loadCompletedLessonIds(id);
         values[id] = completed.length;
-        for (final lessonKey in completed) {
-          final rawDate = preferences.getString('spa_academy_completed_at_${id}_$lessonKey');
-          if (rawDate == null) continue;
-          final completedAt = DateTime.tryParse(rawDate);
-          if (completedAt == null) continue;
+        final timestamps = await progressStore.loadCompletionTimestamps(id, completed);
+        for (final completedAt in timestamps.values) {
           final completedDay = DateTime.utc(completedAt.year, completedAt.month, completedAt.day);
           final daysAgo = today.difference(completedDay).inDays;
           if (daysAgo >= 0 && daysAgo < 7) activity[6 - daysAgo]++;
