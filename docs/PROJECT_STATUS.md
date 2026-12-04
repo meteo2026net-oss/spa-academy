@@ -267,3 +267,13 @@ The project owner approved **Firebase as the primary backend** and a **world-lan
 - Added `docs/CI_VERIFICATION_2026-12-04.md` as a concise verification record.
 - The verified artifact is a debug build only. It is not signed for production distribution, and no Firebase connection, live Gemini service, approved publisher content, or live Drive/Telegram delivery is implied.
 - The documentation-only commit that records this verification does not itself have a new Flutter workflow run; the verified run applies to the exact application commit listed above.
+
+
+## Follow-up update — 2026-12-04 (modular academy hub)
+
+- Added a typed academy catalogue with stable IDs for the four approved domains: languages, programming, accounting, and artificial intelligence.
+- Added an Arabic RTL academy hub screen and connected it from Explore.
+- The languages card opens the existing curriculum selection flow. Programming, accounting, and AI are explicitly marked as planned rather than presented as functional courses; their learning content and workflows remain to be built.
+- Added unit tests for the four academy domains, the current preview availability, and stable-ID lookup.
+- This is a navigation and domain-foundation milestone only. It does not claim that all four academies contain lessons or that Firebase/backend services are live.
+- A fresh Flutter CI run is required to validate this batch after the academy-hub changes.
