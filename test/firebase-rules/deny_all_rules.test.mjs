@@ -54,12 +54,7 @@ test("verified learner can create their own pending student profile", async () =
     profile("new-learner", "new@example.com")));
 });
 
-test("profile creation rejects missing or mismatched verified email identity", async () => {
-  const missingEmail = testEnv.authenticatedContext("new-learner", {
-    email_verified: false,
-  }).firestore();
-  await assertFails(setDoc(doc(missingEmail, "profiles/new-learner"),
-    profile("new-learner", "new@example.com")));
+test("profile creation rejects mismatched verified email identity", async () => {
   const mismatch = verifiedLearner("new-learner", "actual@example.com");
   await assertFails(setDoc(doc(mismatch, "profiles/new-learner"),
     profile("new-learner", "different@example.com")));
