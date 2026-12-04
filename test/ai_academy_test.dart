@@ -41,6 +41,17 @@ void main() {
     expect(prefs.getStringList('spa_academy_ai_completed'), ['ai-introduction']);
   });
 
+  testWidgets('ignores unknown saved lesson IDs when restoring progress', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'spa_academy_ai_completed': ['ai-introduction', 'unknown-lesson'],
+    });
+
+    await tester.pumpWidget(const MaterialApp(home: AiAcademyScreen()));
+    await tester.pumpAndSettle();
+
+    expect(find.text('1 من 6 دروس مكتملة'), findsOneWidget);
+  });
+
   testWidgets('academy hub opens the AI learning path', (tester) async {
     tester.view.physicalSize = const Size(1000, 1800);
     tester.view.devicePixelRatio = 1;
