@@ -9,18 +9,19 @@ void main() {
     );
   });
 
-  test('languages and programming have working preview routes', () {
+  test('all four academies have a working learning preview', () {
     expect(
       AcademyCatalog.options
           .where((academy) => academy.availability == AcademyAvailability.previewAvailable)
           .map((academy) => academy.id)
           .toList(),
-      ['languages', 'programming', 'accounting'],
+      ['languages', 'programming', 'accounting', 'artificial-intelligence'],
     );
   });
 
   test('stable academy IDs can be resolved', () {
     expect(AcademyCatalog.byId('accounting')?.title, 'أكاديمية المحاسبة');
+    expect(AcademyCatalog.byId('artificial-intelligence')?.title, 'أكاديمية الذكاء الاصطناعي');
     expect(AcademyCatalog.byId('unknown'), isNull);
   });
 }

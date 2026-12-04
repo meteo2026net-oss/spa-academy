@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../accounting/accounting_academy_screen.dart';
+import '../ai/ai_academy_screen.dart';
 import '../curriculum/curriculum_selection_screen.dart';
 import '../programming/programming_academy_screen.dart';
 import 'academy_catalog.dart';
@@ -47,7 +48,7 @@ class AcademyHubScreen extends StatelessWidget {
                   ),
                   SizedBox(height: 7),
                   Text(
-                    'ابدأ بمسار اللغات أو أساسيات البرمجة. وستُضاف مسارات المحاسبة والذكاء الاصطناعي تدريجياً.',
+                    'ابدأ باللغات أو البرمجة أو المحاسبة أو أساسيات الذكاء الاصطناعي. وستتوسع المسارات تدريجياً.',
                     style: TextStyle(color: Color(0xFFD9E9FF), height: 1.5),
                   ),
                 ],
@@ -143,6 +144,7 @@ class _AcademyCard extends StatelessWidget {
                 final screen = switch (academy.id) {
                   'programming' => const ProgrammingAcademyScreen(),
                   'accounting' => const AccountingAcademyScreen(),
+                  'artificial-intelligence' => const AiAcademyScreen(),
                   _ => const CurriculumSelectionScreen(),
                 };
                 Navigator.push(

@@ -40,8 +40,8 @@ class AcademyCatalog {
     AcademyOption(
       id: 'artificial-intelligence',
       title: 'أكاديمية الذكاء الاصطناعي',
-      subtitle: 'مفاهيم الذكاء الاصطناعي والتعلّم الآلي والمشاريع العملية.',
-      availability: AcademyAvailability.planned,
+      subtitle: 'ستة دروس تمهيدية في المفاهيم والبيانات والتعلم الآلي والاستخدام المسؤول.',
+      availability: AcademyAvailability.previewAvailable,
     ),
   ];
 

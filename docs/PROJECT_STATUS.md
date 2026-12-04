@@ -277,3 +277,13 @@ The project owner approved **Firebase as the primary backend** and a **world-lan
 - Added unit tests for the four academy domains, the current preview availability, and stable-ID lookup.
 - This is a navigation and domain-foundation milestone only. It does not claim that all four academies contain lessons or that Firebase/backend services are live.
 - A fresh Flutter CI run is required to validate this batch after the academy-hub changes.
+
+
+## Follow-up update — 2026-12-04 (AI academy learning preview)
+
+- Added a functional Arabic RTL introductory AI academy with six original lessons: AI foundations, data and features, machine learning, generative AI, model evaluation, and responsible use/privacy.
+- Each lesson includes a learning goal, explanation, example, and multiple-choice knowledge check. Correct completion is saved locally with SharedPreferences.
+- Connected the AI academy to the academy hub and changed its catalogue state from planned to preview available.
+- Added widget coverage for opening the AI academy, answering a lesson, and persisting completion; updated catalogue tests for all four available academy previews.
+- This is an educational preview only. Gemini tutoring, live voice/pronunciation, remote progress sync, and AI-powered curriculum processing are not active until secure backend integration and owner configuration are completed.
+- Flutter CI run 197 on commit b6e2459842309232804e97fff2d7dc081354c6ba completed successfully: analysis, widget tests, Android debug APK build, and artifact upload. Artifact spa-academy-debug-apk: 83,844,703 bytes; SHA-256 54588455b054fca5908f76ab1e8d9817f1c7beab63581899ba581392ff10506d; expires 2027-03-04. This is a debug artifact, not a signed store release.
