@@ -211,3 +211,13 @@ The project owner approved **Firebase as the primary backend** and a **world-lan
 - Google Drive/Telegram support-team uploads remain a planned integration; credentials must be stored securely in trusted backend configuration and access limited by role.
 - No production Firebase connection is claimed yet. The Flutter app still needs owner-controlled Firebase project registration/configuration, authentication, Firestore rules, storage rules, trusted functions, App Check, data migration, and real-device/CI verification.
 - Detailed architecture, security principles, data domains, phases, and release gates are recorded in [ARCHITECTURE_DECISIONS.md](ARCHITECTURE_DECISIONS.md).
+
+
+## Follow-up update — 2026-12-04 (curriculum choice foundation)
+
+- Added a typed Flutter curriculum catalog using stable IDs and BCP 47 language tags.
+- Added selectable metadata entries for English Outcomes, Oxford (series/edition to be chosen later), and custom English curricula; Turkish İstanbul and custom Turkish curricula are also represented.
+- Added unit tests for language filtering, case-insensitive tags, stable-ID lookup, and the rights-review state.
+- Added `docs/CURRICULUM_SELECTION_AND_IMPORT.md` defining the future Firestore model, PDF/DOCX import flow, source-page traceability, human review, versioning, and rights checks.
+- These entries are catalog choices only: no publisher content is bundled, no specific edition is selected, and no license is implied. The catalog is not yet connected to a selection UI or Firestore.
+- Next: validate the new tests in CI, then build the curriculum selection UI and connect it after Firebase project configuration is available.
