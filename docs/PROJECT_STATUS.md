@@ -346,3 +346,12 @@ The project owner approved **Firebase as the primary backend** and a **world-lan
 - Added stable `AuthFailureCode` categories and an `AuthRepository` interface for account creation, sign-in, password reset, verification email, sign-out, and auth-state observation.
 - Added unit tests and documented Firebase adapter security requirements, credential-handling restrictions, and the current unconnected state.
 - No Firebase Auth SDK adapter, authentication UI, live Firebase project, or email delivery is claimed by this contract.
+
+
+## Follow-up update — 2026-12-04 (Firebase Auth adapter implementation)
+
+- Added a Firebase Authentication adapter implementing the provider-neutral repository contract for email/password registration, sign-in, password reset, email verification, sign-out, and auth-state observation.
+- Registration sends an email verification message; provider errors are mapped to stable app-level categories without displaying raw provider details.
+- Added tests for provider error-code mapping and documented initialization, verified-email, and server-authorization requirements.
+- Added `firebase_auth: ^7.1.0`, requiring Dart 3.12 or newer.
+- The adapter is not yet initialized from the Flutter app entry point. A live Firebase project, FlutterFire-generated app options, connected authentication screens, and end-to-end authentication tests remain pending.
