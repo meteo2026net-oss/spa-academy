@@ -229,3 +229,13 @@ The project owner approved **Firebase as the primary backend** and a **world-lan
 - Added `firestore.rules` and `storage.rules` with deny-by-default starter policies. These are safe baselines, not completed production authorization policies; collection-specific and upload policies must be implemented and emulator-tested before any client Firebase feature is enabled.
 - The Flutter client is not yet connected to a real Firebase project. The owner must select/register the project and app platforms and generate `lib/firebase_options.dart` with FlutterFire CLI. No project identifiers or credentials have been fabricated.
 - The curriculum catalog model and tests were committed, but the associated CI run (47234187764) was cancelled during rapid consecutive pushes. A successful test/build run has not yet been verified for this batch.
+
+
+## Follow-up update — 2026-12-04 (curriculum selection UI)
+
+- Added a Flutter curriculum selection screen accessible from Explore > Languages and curricula.
+- Learners can switch between English and Turkish, view the available catalog entries (Outcomes, Oxford, custom English; İstanbul, custom Turkish), and select one.
+- The selected curriculum ID is persisted locally with SharedPreferences and restored when the screen is reopened.
+- Added widget tests for English selection persistence, Turkish catalog filtering, and restoring a saved Turkish selection.
+- This selection is currently local to the device and is not synchronized through Firebase. The catalog entries remain metadata placeholders: no publisher textbook files, selected editions, licenses, or lesson content are bundled.
+- The new UI/tests have been committed to main. CI status for this latest batch has not yet been returned/verified, so analysis, widget tests, and APK build remain unconfirmed.
