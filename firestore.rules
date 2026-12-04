@@ -4,6 +4,20 @@ service cloud.firestore {
     function signedIn() { return request.auth != null; }
     function owns(uid) { return signedIn() && request.auth.uid == uid; }
 
+    function hasActiveVerifiedProfile() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email is string
+        && exists(/databases/$(database)/documents/profiles/$(request.auth.uid))
+        && get(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.status == 'active'
+        && get(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.email == request.auth.token.email;
+    }
+
+    function publishedCourse(courseId) {
+      return exists(/databases/$(database)/documents/courses/$(courseId))
+        && get(/databases/$(database)/documents/courses/$(courseId)).data.status == 'published';
+    }
+
     function validProgress(uid, courseId) {
       return request.resource.data.keys().hasAll([
           'schemaVersion', 'userId', 'courseId', 'completedLessonIds', 'completedAt', 'updatedAt'
@@ -58,6 +72,21 @@ service cloud.firestore {
       allow update: if owns(uid) && validProgress(uid, courseId)
         && request.resource.data.completedLessonIds.hasAll(resource.data.completedLessonIds);
       allow delete: if false;
+    }
+
+    // Published learning content is read-only to clients. A trusted backend
+    // publishes records; learners need a verified email and active profile.
+    match /courses/{courseId} {
+      allow get, list: if hasActiveVerifiedProfile()
+        && resource.data.status == 'published';
+      allow create, update, delete: if false;
+
+      match /lessons/{lessonId} {
+        allow get, list: if hasActiveVerifiedProfile()
+          && publishedCourse(courseId)
+          && resource.data.status == 'published';
+        allow create, update, delete: if false;
+      }
     }
 
     match /profiles/{uid} {
