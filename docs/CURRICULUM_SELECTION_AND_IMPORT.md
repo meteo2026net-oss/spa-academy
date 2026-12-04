@@ -49,3 +49,10 @@ The typed local catalog and unit tests are added. No publisher textbook files ha
 The app now exposes the catalog through Explore > Languages and curricula. The student can switch between English and Turkish, select a listed curriculum, and the selected stable ID is saved locally with SharedPreferences. The selection is restored when the screen is reopened.
 
 This is a first client-side selection workflow only. It is not yet account-scoped, synced to Firestore, connected to actual course content, or backed by publisher materials. The selection screen explicitly communicates that content and rights review are still required.
+
+
+## Implementation status correction — 2026-12-04
+
+The Flutter selection UI is now implemented at `lib/core/curriculum/curriculum_selection_screen.dart` and linked from Explore > Languages and curricula. It supports switching between English and Turkish, selecting a catalog entry, and saving/restoring the selected stable ID on the current device with SharedPreferences. Widget tests cover the selection flow.
+
+This supersedes the earlier statement above that no selection UI existed. The remaining limitations still apply: selection is device-local, the catalog contains metadata placeholders, and no licensed textbook files, active Firestore curriculum assignment, extraction/OCR pipeline, or reviewed lesson publication has been implemented.
