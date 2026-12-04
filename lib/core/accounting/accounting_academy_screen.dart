@@ -247,7 +247,9 @@ class _AccountingLessonScreenState extends State<AccountingLessonScreen> {
                   Text(lesson.question, style: const TextStyle(height: 1.5, fontWeight: FontWeight.w700)),
                   RadioGroup<int>(
                     groupValue: _selected,
-                    onChanged: _checked ? null : (value) => setState(() => _selected = value),
+                    onChanged: (value) {
+                      if (!_checked) setState(() => _selected = value);
+                    },
                     child: Column(
                       children: [
                         for (var i = 0; i < lesson.options.length; i++)
