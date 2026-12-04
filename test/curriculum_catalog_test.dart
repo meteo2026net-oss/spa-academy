@@ -3,34 +3,60 @@ import 'package:spa_academy/core/curriculum/curriculum_catalog.dart';
 
 void main() {
   group('CurriculumCatalog', () {
-    test('offers Outcomes and Oxford as English choices without claiming content is ready', () {
-      final english = CurriculumCatalog.forLanguage('en');
+    test('returns English choices for the base language tag', () {
+      final options = CurriculumCatalog.forLanguage('en');
 
-      expect(english.map((item) => item.id), containsAll(['en-outcomes', 'en-oxford']));
+      expect(options.map((option) => option.id), [
+        'en-outcomes',
+        'en-oxford',
+        'en-custom',
+      ]);
+    });
+
+    test('matches regional BCP 47 tags to their primary language', () {
       expect(
-        english.where((item) => item.id == 'en-outcomes' || item.id == 'en-oxford')
-            .every((item) => item.readiness == CurriculumReadiness.rightsReviewRequired),
-        isTrue,
+        CurriculumCatalog.forLanguage('en-GB').map((option) => option.id),
+        ['en-outcomes', 'en-oxford', 'en-custom'],
+      );
+      expect(
+        CurriculumCatalog.forLanguage('tr-TR').map((option) => option.id),
+        ['tr-istanbul', 'tr-custom'],
       );
     });
 
-    test('offers Istanbul and a custom option for Turkish', () {
-      final turkish = CurriculumCatalog.forLanguage('tr');
-
-      expect(turkish.map((item) => item.id), containsAll(['tr-istanbul', 'tr-custom']));
+    test('normalizes whitespace and case in language tags', () {
+      expect(
+        CurriculumCatalog.forLanguage(' EN-us ').map((option) => option.id),
+        ['en-outcomes', 'en-oxford', 'en-custom'],
+      );
     });
 
-    test('language matching is case-insensitive and unknown languages are empty', () {
-      expect(CurriculumCatalog.forLanguage('EN'), hasLength(3));
-      expect(CurriculumCatalog.forLanguage('en-GB'), hasLength(3));
-      expect(CurriculumCatalog.forLanguage('TR-tr'), hasLength(2));
-      expect(CurriculumCatalog.forLanguage('  '), isEmpty);
+    test('returns no choices for empty or unsupported language tags', () {
+      expect(CurriculumCatalog.forLanguage(''), isEmpty);
+      expect(CurriculumCatalog.forLanguage('   '), isEmpty);
       expect(CurriculumCatalog.forLanguage('xx'), isEmpty);
     });
 
-    test('finds a curriculum by stable id', () {
-      expect(CurriculumCatalog.byId('tr-istanbul')?.title, 'İstanbul');
-      expect(CurriculumCatalog.byId('missing'), isNull);
+    test('returns null for unknown curriculum identifiers', () {
+      expect(CurriculumCatalog.byId('unknown-curriculum'), isNull);
+    });
+
+    test('does not expose a mutable filtered catalogue', () {
+      final options = CurriculumCatalog.forLanguage('en');
+
+      expect(
+        () => options.add(options.first),
+        throwsUnsupportedError,
+      );
+    });
+
+    test('keeps publisher curriculum choices pending rights review', () {
+      for (final id in ['en-outcomes', 'en-oxford', 'tr-istanbul']) {
+        expect(
+          CurriculumCatalog.byId(id)!.readiness,
+          CurriculumReadiness.rightsReviewRequired,
+        );
+      }
     });
   });
 }
