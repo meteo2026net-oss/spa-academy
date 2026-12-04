@@ -84,3 +84,10 @@ See [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) for the tracked status and 
 - Vocabulary review now saves words marked for another review and prioritizes them in the remaining practice queue. The review-again list is stored locally on the device.
 
 - The beginner vocabulary starter set now contains 24 words across greetings, family, study, and daily-life topics.
+
+
+## Selectable curricula (foundation)
+
+SPA Academy is designed to let the owner choose curricula independently by language rather than locking the product to one publisher. The current typed catalog includes metadata choices for English Outcomes, Oxford (exact series/edition to be selected later), and custom English curricula; Turkish İstanbul and custom Turkish curricula are also represented. These are selection placeholders only: textbook files are not included, no edition has been selected, and rights must be verified before importing or distributing any publisher material.
+
+See [Curriculum selection and import](docs/CURRICULUM_SELECTION_AND_IMPORT.md). The catalog model is in `lib/core/curriculum/curriculum_catalog.dart`.
