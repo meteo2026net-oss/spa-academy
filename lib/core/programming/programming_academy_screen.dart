@@ -268,7 +268,9 @@ class _ProgrammingLessonScreenState extends State<ProgrammingLessonScreen> {
                   const Text('تحقق من فهمك', style: TextStyle(color: _programmingNavy, fontSize: 16, fontWeight: FontWeight.w900)),
                   const SizedBox(height: 8),
                   Text(lesson.question, style: const TextStyle(height: 1.5, fontWeight: FontWeight.w700)),
-                  RadioGroup<int>(
+                  Material(
+                    color: Colors.transparent,
+                    child: RadioGroup<int>(
                     groupValue: _selected,
                     onChanged: (value) {
                       if (!_checked) setState(() => _selected = value);
@@ -283,6 +285,7 @@ class _ProgrammingLessonScreenState extends State<ProgrammingLessonScreen> {
                             title: Text(lesson.options[i], style: const TextStyle(fontSize: 13)),
                           ),
                       ],
+                    ),
                     ),
                   ),
                   if (_checked)
