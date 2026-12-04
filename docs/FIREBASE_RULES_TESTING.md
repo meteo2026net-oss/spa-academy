@@ -49,3 +49,15 @@ Tests seed fixtures with rules disabled, then exercise authenticated and unauthe
 
 The `.github/workflows/firebase-rules-emulator.yml` workflow runs when Firebase
 configuration, rules, or these tests change, and can also be started manually.
+
+
+## Published learning content access
+
+The canonical read-only client paths are:
+
+- `/courses/{courseId}`
+- `/courses/{courseId}/lessons/{lessonId}`
+
+A client can read a course only when its status is `published` and the caller has a verified email plus an existing profile whose status is `active` and whose email matches the Auth token. A lesson additionally requires its parent course to be published and its own status to be `published`.
+
+Course list queries must constrain `status == 'published'`; Firestore rules are not filters. Clients cannot create, update, or delete course or lesson content. Trusted server-side publishing is not implemented by these rules and remains a separate backend workflow. The profile's transition from `pending` to `active` must be performed through a trusted administrative process, never by the learner.
