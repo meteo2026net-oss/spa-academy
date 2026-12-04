@@ -4,36 +4,37 @@ import 'package:spa_academy/core/content_import/curriculum_import_job.dart';
 void main() {
   final createdAt = DateTime.utc(2026, 12, 4, 12);
 
-  CurriculumImportJob makeJob({
-    CurriculumImportStatus status = CurriculumImportStatus.uploaded,
-  }) =>
-      CurriculumImportJob(
+  CurriculumImportJob makeJob() => CurriculumImportJob(
         id: 'import-001',
         academyId: 'languages',
         curriculumId: 'en-custom',
         sourceFileName: 'course-outline.pdf',
         sourceMimeType: 'application/pdf',
         sourceSizeBytes: 1024,
-        status: status,
+        status: CurriculumImportStatus.uploaded,
         createdAt: createdAt,
         updatedAt: createdAt,
       );
 
-  group('CurriculumImportJob lifecycle', () {
-    test('allows upload to extraction to human review', () {
-      final queued = makeJob().transitionTo(
+  CurriculumImportJob makeExtractingJob() => makeJob()
+      .transitionTo(
         CurriculumImportStatus.queuedForExtraction,
         at: createdAt.add(const Duration(minutes: 1)),
-      );
-      final extracting = queued.transitionTo(
+      )
+      .transitionTo(
         CurriculumImportStatus.extracting,
         at: createdAt.add(const Duration(minutes: 2)),
       );
-      final review = extracting.transitionTo(
+
+  CurriculumImportJob makeReviewJob() => makeExtractingJob().transitionTo(
         CurriculumImportStatus.awaitingReview,
         at: createdAt.add(const Duration(minutes: 3)),
         extractedPageCount: 12,
       );
+
+  group('CurriculumImportJob lifecycle', () {
+    test('allows upload to extraction to human review', () {
+      final review = makeReviewJob();
 
       expect(review.status, CurriculumImportStatus.awaitingReview);
       expect(review.extractedPageCount, 12);
@@ -41,7 +42,7 @@ void main() {
     });
 
     test('requires a reviewer before approving or rejecting content', () {
-      final review = makeJob(status: CurriculumImportStatus.awaitingReview);
+      final review = makeReviewJob();
 
       expect(
         () => review.transitionTo(CurriculumImportStatus.approved),
@@ -69,14 +70,11 @@ void main() {
         () => makeJob().transitionTo(CurriculumImportStatus.published),
         throwsStateError,
       );
-      final review = makeJob(status: CurriculumImportStatus.awaitingReview);
-      final approved = review.transitionTo(
+      final approved = makeReviewJob().transitionTo(
         CurriculumImportStatus.approved,
         reviewerUid: 'staff-01',
       );
-      final published = approved.transitionTo(
-        CurriculumImportStatus.published,
-      );
+      final published = approved.transitionTo(CurriculumImportStatus.published);
 
       expect(published.status, CurriculumImportStatus.published);
       expect(published.reviewerUid, 'staff-01');
@@ -84,8 +82,7 @@ void main() {
     });
 
     test('allows retry only after a failed extraction', () {
-      final failed = makeJob(status: CurriculumImportStatus.extracting)
-          .transitionTo(CurriculumImportStatus.failed);
+      final failed = makeExtractingJob().transitionTo(CurriculumImportStatus.failed);
       expect(failed.canTransitionTo(CurriculumImportStatus.queuedForExtraction), isTrue);
       expect(failed.canTransitionTo(CurriculumImportStatus.published), isFalse);
     });
@@ -99,16 +96,68 @@ void main() {
         ),
         throwsArgumentError,
       );
-      final extracting = job
-          .transitionTo(CurriculumImportStatus.queuedForExtraction)
-          .transitionTo(CurriculumImportStatus.extracting);
       expect(
-        () => extracting.transitionTo(
+        () => makeExtractingJob().transitionTo(
           CurriculumImportStatus.awaitingReview,
           extractedPageCount: 0,
         ),
         throwsArgumentError,
       );
+    });
+
+    test('rejects invalid reviewed states on direct construction', () {
+      CurriculumImportJob invalid({
+        required CurriculumImportStatus status,
+        int? pages,
+        String? reviewer,
+        String? note,
+      }) =>
+          CurriculumImportJob(
+            id: 'import-invalid',
+            academyId: 'languages',
+            curriculumId: 'en-custom',
+            sourceFileName: 'course-outline.pdf',
+            sourceMimeType: 'application/pdf',
+            sourceSizeBytes: 1024,
+            status: status,
+            createdAt: createdAt,
+            updatedAt: createdAt,
+            extractedPageCount: pages,
+            reviewerUid: reviewer,
+            reviewNote: note,
+          );
+
+      expect(
+        () => invalid(status: CurriculumImportStatus.awaitingReview),
+        throwsArgumentError,
+      );
+      expect(
+        () => invalid(status: CurriculumImportStatus.approved, pages: 12),
+        throwsArgumentError,
+      );
+      expect(
+        () => invalid(
+          status: CurriculumImportStatus.rejected,
+          pages: 12,
+          reviewer: 'staff-01',
+        ),
+        throwsArgumentError,
+      );
+      expect(
+        () => invalid(
+          status: CurriculumImportStatus.published,
+          pages: 12,
+          reviewer: 'staff-01',
+        ),
+        returnsNormally,
+      );
+    });
+
+    test('rejects tampered serialized review state', () {
+      final map = makeJob().toMap()
+        ..['status'] = CurriculumImportStatus.approved.name
+        ..['extractedPageCount'] = 12;
+      expect(() => CurriculumImportJob.fromMap(map), throwsArgumentError);
     });
 
     test('serializes and restores the import record', () {

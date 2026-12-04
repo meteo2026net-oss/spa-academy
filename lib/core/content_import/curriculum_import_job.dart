@@ -46,6 +46,31 @@ class CurriculumImportJob {
     if (extractedPageCount != null && extractedPageCount! < 0) {
       throw ArgumentError.value(extractedPageCount, 'extractedPageCount');
     }
+
+    // Validate invariants on every construction path, including fromMap().
+    const reviewableStatuses = {
+      CurriculumImportStatus.awaitingReview,
+      CurriculumImportStatus.approved,
+      CurriculumImportStatus.rejected,
+      CurriculumImportStatus.published,
+    };
+    if (reviewableStatuses.contains(status) &&
+        (extractedPageCount == null || extractedPageCount! <= 0)) {
+      throw ArgumentError('A positive extractedPageCount is required after extraction.');
+    }
+    const reviewerRequiredStatuses = {
+      CurriculumImportStatus.approved,
+      CurriculumImportStatus.rejected,
+      CurriculumImportStatus.published,
+    };
+    if (reviewerRequiredStatuses.contains(status) &&
+        (reviewerUid == null || reviewerUid!.trim().isEmpty)) {
+      throw ArgumentError('A reviewer identity is required for reviewed content.');
+    }
+    if (status == CurriculumImportStatus.rejected &&
+        (reviewNote == null || reviewNote!.trim().isEmpty)) {
+      throw ArgumentError('Rejected imports require a review note.');
+    }
   }
 
   factory CurriculumImportJob({
