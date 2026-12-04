@@ -295,3 +295,13 @@ The project owner approved **Firebase as the primary backend** and a **world-lan
 - Added a widget regression test that seeds one valid and one unknown lesson ID and verifies that only the valid lesson is counted.
 - Added focused curriculum catalogue tests for regional BCP 47 tags, normalized input, unsupported languages, stable-ID lookup, immutable filtered results, and publisher-rights review status.
 - These changes are on the review branch `work/curriculum-catalog-coverage`; they are not yet merged into `main`. The prior PR workflow run was cancelled by a subsequent branch update, so the latest head requires a fresh CI run before merge.
+
+
+## Verification correction — 2026-12-04 (curriculum and AI progress PR merged)
+
+- Pull Request #1 was merged successfully into `main` using squash merge. Merge commit: `942287900e3daa9c948f16d657e3b21d40d4b37b`.
+- The merged changes include expanded curriculum catalogue tests and AI progress restoration validation. The AI academy now filters persisted completion IDs against the current lesson catalogue; unknown IDs are ignored.
+- The exact PR-head workflow run [47370807066](https://github.com/meteo2026net-oss/spa-academy/actions/runs/47370807066) completed successfully: dependency resolution, Flutter analysis, widget tests, Android debug APK build, and artifact upload.
+- Verified artifact `spa-academy-debug-apk`: 83,857,330 bytes; SHA-256 `46a64dd65d1239667661f23be4ec6e1c70fee08c63ac5029a593063d3c0e9b99`; expires 2027-03-04.
+- This successful PR-head CI validates the merged source commit. It is a debug APK, not a signed production release.
+- This entry supersedes the earlier note above that described the branch as unmerged and its latest CI as cancelled.
