@@ -305,3 +305,19 @@ The project owner approved **Firebase as the primary backend** and a **world-lan
 - Verified artifact `spa-academy-debug-apk`: 83,857,330 bytes; SHA-256 `46a64dd65d1239667661f23be4ec6e1c70fee08c63ac5029a593063d3c0e9b99`; expires 2027-03-04.
 - This successful PR-head CI validates the merged source commit. It is a debug APK, not a signed production release.
 - This entry supersedes the earlier note above that described the branch as unmerged and its latest CI as cancelled.
+
+
+## Verification update — 2026-12-04 (account profile contract merged)
+
+- Pull Request #3 was merged into main with squash merge. Merge commit: bc4e50b410512be8d6bf9e2d2b61aca3bab8ef84.
+- The exact PR-head workflow run 47381365761 completed successfully: dependency resolution, Flutter analysis, widget tests, Android debug APK build, and artifact upload.
+- The account profile contract separates profile metadata from authentication secrets and documents that client-stored roles never grant authorization.
+- This verification covers the PR-head debug build, not a signed production release or a live Firebase connection.
+
+## Follow-up update — 2026-12-04 (account capability contract)
+
+- Added a typed client-side capability matrix for student, instructor, branch manager, content manager, and administrator roles.
+- Inactive accounts receive no client capabilities. Content managers can prepare/review lesson drafts but cannot publish; publication and privileged administration remain restricted to the administrator capability set.
+- Added unit tests for role boundaries, inactive account behavior, and immutable capability exposure.
+- Added docs/AUTHORIZATION_MATRIX.md with the role matrix, server enforcement requirements, and release checklist.
+- This contract controls client presentation only. It is not authorization; Firestore Rules and trusted Cloud Functions must enforce identity, role, account status, and resource scope independently.
