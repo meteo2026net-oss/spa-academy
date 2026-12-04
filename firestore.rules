@@ -1,0 +1,11 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Secure starter policy: deny client access until collection-specific,
+    // role-aware rules have been reviewed and tested in the Firebase Emulator.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
