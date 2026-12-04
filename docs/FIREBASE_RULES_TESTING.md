@@ -2,10 +2,25 @@
 
 ## Purpose
 
-The repository starts with deny-all Firestore and Storage rules. This test suite
-locks that security baseline in place: authenticated learners must not gain
-access merely because they are signed in, and unauthenticated clients must not
-write data.
+The Emulator Suite verifies the repository's current least-privilege baseline.
+Firestore allows a signed-in learner to read and update only their own course
+progress under `users/{uid}/progress/{courseId}`. Profile documents, staff roles,
+content, and all other Firestore collections remain closed. Firebase Storage
+remains deny-all until upload ownership, file constraints, and staff workflows
+are implemented and tested.
+
+## Learning progress policy
+
+- Requests must be authenticated and the path UID must equal the verified
+  Firebase Authentication UID.
+- The document's `userId` and `courseId` must match the path.
+- Only the documented schema-v1 fields are accepted.
+- Completed lesson IDs are bounded and cannot contain an empty ID.
+- Completion updates are monotonic: a client cannot remove previously
+  completed lesson IDs.
+- Learners cannot delete progress records.
+- This policy does not grant access to profiles, course content, staff actions,
+  or media.
 
 ## Run locally
 
@@ -17,8 +32,8 @@ npx firebase emulators:exec --project demo-spa-academy --only firestore,storage 
 ```
 
 The emulator uses the checked-in `firebase.json`, `firestore.rules`, and
-`storage.rules`. The tests seed fixture data with rules disabled, then verify
-that normal authenticated and unauthenticated client operations are rejected.
+`storage.rules`. Tests seed fixtures with rules disabled, then exercise normal
+authenticated and unauthenticated client operations.
 
 ## CI
 
@@ -28,8 +43,9 @@ started manually.
 
 ## Security boundary
 
-These tests validate the current deny-all baseline; they do not implement
-learner, instructor, branch-manager, or administrator access. When collection-
-specific access is introduced, add positive and negative tests for each role,
-resource owner, account state, and operation before changing the rules. Never
-treat client-side capability checks as server authorization.
+These rules are a narrowly scoped first policy, not complete production
+authorization. Account creation, profile writes, course enrollment, staff
+roles, curriculum publishing, storage uploads, and audit logging remain
+closed. Add positive and negative tests for each role, resource owner, account
+state, and operation before enabling each capability. Never treat client-side
+capability checks as server authorization.
