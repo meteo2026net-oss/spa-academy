@@ -257,3 +257,13 @@ The project owner approved **Firebase as the primary backend** and a **world-lan
 - The design requires Firebase Authentication, server-side staff roles, owner-managed OAuth/bot credentials in secret management, private source storage, idempotent delivery jobs, audit events, bounded retries, and provider-specific size/quota checks.
 - This is an implementation contract only. No Drive or Telegram integration is active until the owner connects Firebase and authorizes the provider destinations.
 - Latest Flutter test setup correction is in commit `d2977e7da7dc2800101cdfcb4f271a58eb82e862`: the test now sets `tester.view.physicalSize` and `devicePixelRatio` without `await`. A fresh CI run for that commit has not yet been observed.
+
+
+## Follow-up update — 2026-12-04 (verified Flutter CI and artifact)
+
+- Verified Flutter checks workflow run [47236340477](https://github.com/meteo2026net-oss/spa-academy/actions/runs/47236340477) on commit `6c246d457cf8b3911e9d101a5236e2dc83fc5fb1`: dependency resolution, Flutter analysis, widget tests, Android debug APK build, and artifact upload all completed successfully.
+- Confirmed artifact `spa-academy-debug-apk` (83,813,564 bytes; SHA-256 `c5647e568360b79356fb395762c3108666b1cb7d3ca609ff40b9289c838b6948`), available through the workflow run until 2027-03-04.
+- The curriculum selection UI is implemented in `lib/core/curriculum/curriculum_selection_screen.dart` and is reachable from Explore. The earlier statement that the catalog had no selection UI is superseded by the later UI implementation entry above.
+- Added `docs/CI_VERIFICATION_2026-12-04.md` as a concise verification record.
+- The verified artifact is a debug build only. It is not signed for production distribution, and no Firebase connection, live Gemini service, approved publisher content, or live Drive/Telegram delivery is implied.
+- The documentation-only commit that records this verification does not itself have a new Flutter workflow run; the verified run applies to the exact application commit listed above.
