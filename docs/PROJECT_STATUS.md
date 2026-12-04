@@ -249,3 +249,11 @@ The project owner approved **Firebase as the primary backend** and a **world-lan
 - Commit `192c9c4c9c5701fa9c800e7b79a24283ac7089a0` contains the latest test correction. Flutter workflow run [47235582867](https://github.com/meteo2026net-oss/spa-academy/actions/runs/47235582867) is the active verification for analysis, widget tests, and Android debug APK build.
 - The curriculum selector is still device-local metadata only. It does not yet import PDF/DOCX files, publish lessons, or synchronize selections through Firebase.
 - Release status remains **not production-ready**: Firebase project/configuration, authenticated accounts and server-side authorization, approved learning content, media/import pipelines, Gemini integration, Drive/Telegram server integration, final application ID, owner-managed signing, and real-device/store checks remain outstanding.
+
+
+## Follow-up update — 2026-12-04 (video delivery security design)
+
+- Added `docs/VIDEO_DELIVERY_INTEGRATIONS.md` defining the secure staff workflow for private Firebase Storage uploads and delivery to Google Drive and Telegram.
+- The design requires Firebase Authentication, server-side staff roles, owner-managed OAuth/bot credentials in secret management, private source storage, idempotent delivery jobs, audit events, bounded retries, and provider-specific size/quota checks.
+- This is an implementation contract only. No Drive or Telegram integration is active until the owner connects Firebase and authorizes the provider destinations.
+- Latest Flutter test setup correction is in commit `d2977e7da7dc2800101cdfcb4f271a58eb82e862`: the test now sets `tester.view.physicalSize` and `devicePixelRatio` without `await`. A fresh CI run for that commit has not yet been observed.
