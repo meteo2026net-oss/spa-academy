@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../accounting/accounting_academy_screen.dart';
 import '../curriculum/curriculum_selection_screen.dart';
 import '../programming/programming_academy_screen.dart';
 import 'academy_catalog.dart';
@@ -139,9 +140,11 @@ class _AcademyCard extends StatelessWidget {
               key: ValueKey('open-academy-${academy.id}'),
               tooltip: 'فتح الأكاديمية',
               onPressed: () {
-                final screen = academy.id == 'programming'
-                    ? const ProgrammingAcademyScreen()
-                    : const CurriculumSelectionScreen();
+                final screen = switch (academy.id) {
+                  'programming' => const ProgrammingAcademyScreen(),
+                  'accounting' => const AccountingAcademyScreen(),
+                  _ => const CurriculumSelectionScreen(),
+                };
                 Navigator.push(
                   context,
                   MaterialPageRoute(builder: (_) => screen),

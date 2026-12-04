@@ -35,7 +35,7 @@ class AcademyCatalog {
       id: 'accounting',
       title: 'أكاديمية المحاسبة',
       subtitle: 'المحاسبة المالية والإدارية والقيود والقوائم والتطبيقات.',
-      availability: AcademyAvailability.planned,
+      availability: AcademyAvailability.previewAvailable,
     ),
     AcademyOption(
       id: 'artificial-intelligence',

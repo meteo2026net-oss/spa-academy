@@ -15,7 +15,7 @@ void main() {
           .where((academy) => academy.availability == AcademyAvailability.previewAvailable)
           .map((academy) => academy.id)
           .toList(),
-      ['languages', 'programming'],
+      ['languages', 'programming', 'accounting'],
     );
   });
 
