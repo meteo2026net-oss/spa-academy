@@ -338,3 +338,12 @@ The project owner approved **Firebase as the primary backend** and a **world-lan
 - Added emulator tests for owner-only profile reads, verified-email registration, email mismatch/unverified rejection, staff-role and active-status self-promotion rejection, safe display-name updates, immutable identity/privilege fields, and deletion/cross-user denial.
 - Firebase Storage remains deny-all. Staff role assignment and account activation must be implemented through trusted server administration, not client writes.
 - This is a security-rules milestone only; it does not connect the Flutter client to a live Firebase project or implement Firebase Authentication UI.
+
+
+## Follow-up update — 2026-12-04 (local learning progress repository)
+
+- Extracted SharedPreferences progress persistence from lesson and dashboard widgets into `LocalLearningProgressStore`.
+- Lesson completion and dashboard statistics now use the same storage boundary for course-scoped completed lesson IDs and completion timestamps.
+- The repository preserves the first completion timestamp, ignores malformed timestamps when reading activity, and rejects blank course/lesson identifiers.
+- Added unit tests for persistence, course isolation, timestamp retention, malformed dates, and identifier validation.
+- This remains device-local storage. No account identity, Firebase adapter, or cross-device synchronization is implemented by this change.
