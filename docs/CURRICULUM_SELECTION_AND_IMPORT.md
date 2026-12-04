@@ -42,3 +42,10 @@ Recommended collections:
 ## Current status
 
 The typed local catalog and unit tests are added. No publisher textbook files have been imported, no curriculum has been selected as the active course, and no Firestore persistence or selection UI is claimed yet. The owner can choose the exact series/edition later without changing the shared learning engine.
+
+
+## Flutter selection UI implementation
+
+The app now exposes the catalog through Explore > Languages and curricula. The student can switch between English and Turkish, select a listed curriculum, and the selected stable ID is saved locally with SharedPreferences. The selection is restored when the screen is reopened.
+
+This is a first client-side selection workflow only. It is not yet account-scoped, synced to Firestore, connected to actual course content, or backed by publisher materials. The selection screen explicitly communicates that content and rights review are still required.
