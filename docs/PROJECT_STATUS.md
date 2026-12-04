@@ -364,3 +364,12 @@ The project owner approved **Firebase as the primary backend** and a **world-lan
 - Added tests for provider error-code mapping and documented initialization, verified-email, and server-authorization requirements.
 - Added `firebase_auth: ^7.1.0`, requiring Dart 3.12 or newer.
 - The adapter is not yet initialized from the Flutter app entry point. A live Firebase project, FlutterFire-generated app options, connected authentication screens, and end-to-end authentication tests remain pending.
+
+
+## Follow-up update — 2026-12-04 (published learning content access rules)
+
+- Added read-only Firestore access to /courses/{courseId} and /courses/{courseId}/lessons/{lessonId} for authenticated users with a verified email and a matching profile in active status.
+- Course documents must be published; lesson reads additionally require the parent course and lesson to be published. Course list queries must constrain status == published because Firestore rules are not filters.
+- Client writes to course and lesson content remain denied. Profile activation and content publishing require a trusted administrative/backend workflow.
+- Added Firebase Emulator tests for active, pending, and unverified learners; published and draft course/lesson records; constrained course listing; and client write denial.
+- The PR-head emulator suite and Flutter analysis/widget tests/Android debug APK build passed. The original PR branch became stale after the Firebase Auth adapter merge, so these same changes are being rebased onto current main and require a fresh CI run before merge.

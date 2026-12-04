@@ -2,7 +2,7 @@ import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { initializeTestEnvironment, assertFails, assertSucceeds } from "@firebase/rules-unit-testing";
-import { deleteDoc, doc, getDoc, setDoc, updateDoc } from "firebase/firestore";
+import { collection, deleteDoc, doc, getDoc, getDocs, query, setDoc, updateDoc, where } from "firebase/firestore";
 import { getBytes, ref, uploadBytes } from "firebase/storage";
 
 const projectId = "demo-spa-academy";
@@ -32,6 +32,25 @@ before(async () => {
     storage: { rules: await readFile("storage.rules", "utf8") },
   });
   await testEnv.withSecurityRulesDisabled(async (context) => {
+    await setDoc(doc(context.firestore(), "profiles/published-reader"), {
+      ...profile("published-reader", "reader@example.com"),
+      status: "active",
+    });
+    await setDoc(doc(context.firestore(), "courses/course-published"), {
+      id: "course-published", title: "Published course", status: "published",
+    });
+    await setDoc(doc(context.firestore(), "courses/course-draft"), {
+      id: "course-draft", title: "Draft course", status: "draft",
+    });
+    await setDoc(doc(context.firestore(), "courses/course-published/lessons/lesson-published"), {
+      id: "lesson-published", title: "Published lesson", status: "published",
+    });
+    await setDoc(doc(context.firestore(), "courses/course-published/lessons/lesson-draft"), {
+      id: "lesson-draft", title: "Draft lesson", status: "draft",
+    });
+    await setDoc(doc(context.firestore(), "courses/course-draft/lessons/lesson-published"), {
+      id: "lesson-published", title: "Lesson under draft course", status: "published",
+    });
     await setDoc(doc(context.firestore(), "profiles/learner-1"),
       profile("learner-1", "learner@example.com"));
     await setDoc(doc(context.firestore(), "users/learner-1/progress/course-1"), progress());
@@ -162,4 +181,63 @@ test("progress updates cannot remove completed lesson IDs", async () => {
 test("learners cannot delete progress records", async () => {
   const db = testEnv.authenticatedContext("learner-1").firestore();
   await assertFails(deleteDoc(doc(db, "users/learner-1/progress/course-1")));
+});
+
+
+test("only active verified learners can read published course documents", async () => {
+  const active = verifiedLearner("published-reader", "reader@example.com");
+  await assertSucceeds(getDoc(doc(active, "courses/course-published")));
+  await assertFails(getDoc(doc(active, "courses/course-draft")));
+
+  const pending = verifiedLearner("learner-1", "learner@example.com");
+  await assertFails(getDoc(doc(pending, "courses/course-published")));
+
+  const unverified = testEnv.authenticatedContext("published-reader", {
+    email: "reader@example.com", email_verified: false,
+  }).firestore();
+  await assertFails(getDoc(doc(unverified, "courses/course-published")));
+});
+
+test("course listing requires a published-status query and active profile", async () => {
+  const active = verifiedLearner("published-reader", "reader@example.com");
+  const publishedOnly = query(
+    collection(active, "courses"),
+    where("status", "==", "published"),
+  );
+  const result = await assertSucceeds(getDocs(publishedOnly));
+  assert.equal(result.size, 1);
+
+  const pending = verifiedLearner("learner-1", "learner@example.com");
+  await assertFails(getDocs(query(
+    collection(pending, "courses"),
+    where("status", "==", "published"),
+  )));
+});
+
+test("published lessons require both an active profile and a published parent course", async () => {
+  const active = verifiedLearner("published-reader", "reader@example.com");
+  await assertSucceeds(getDoc(doc(
+    active, "courses/course-published/lessons/lesson-published",
+  )));
+  await assertFails(getDoc(doc(
+    active, "courses/course-published/lessons/lesson-draft",
+  )));
+  await assertFails(getDoc(doc(
+    active, "courses/course-draft/lessons/lesson-published",
+  )));
+});
+
+test("clients cannot create or modify published course and lesson records", async () => {
+  const active = verifiedLearner("published-reader", "reader@example.com");
+  await assertFails(setDoc(doc(active, "courses/client-course"), {
+    id: "client-course", title: "Untrusted", status: "published",
+  }));
+  await assertFails(updateDoc(doc(active, "courses/course-published"), {
+    status: "draft",
+  }));
+  await assertFails(setDoc(doc(
+    active, "courses/course-published/lessons/client-lesson",
+  ), {
+    id: "client-lesson", title: "Untrusted", status: "published",
+  }));
 });
