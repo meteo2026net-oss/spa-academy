@@ -54,20 +54,27 @@ test("verified learner can create their own pending student profile", async () =
     profile("new-learner", "new@example.com")));
 });
 
-test("profile creation rejects mismatched verified email identity", async () => {
-  const mismatch = verifiedLearner("new-learner", "actual@example.com");
-  await assertFails(setDoc(doc(mismatch, "profiles/new-learner"),
-    profile("new-learner", "different@example.com")));
+test("profile creation rejects unverified or mismatched email identity", async () => {
+  const unverified = testEnv.authenticatedContext("unverified-learner", {
+    email: "unverified@example.com", email_verified: false,
+  }).firestore();
+  await assertFails(setDoc(doc(unverified, "profiles/unverified-learner"),
+    profile("unverified-learner", "unverified@example.com")));
+  const mismatch = verifiedLearner("mismatch-learner", "actual@example.com");
+  await assertFails(setDoc(doc(mismatch, "profiles/mismatch-learner"),
+    profile("mismatch-learner", "different@example.com")));
 });
 
 test("profile creation cannot self-assign staff roles or active status", async () => {
-  const db = verifiedLearner("new-learner", "new@example.com");
-  await assertFails(setDoc(doc(db, "profiles/new-learner"),
-    profile("new-learner", "new@example.com", { role: "administrator" })));
-  await assertFails(setDoc(doc(db, "profiles/new-learner"),
-    profile("new-learner", "new@example.com", { role: "instructor" })));
-  await assertFails(setDoc(doc(db, "profiles/new-learner"),
-    profile("new-learner", "new@example.com", { status: "active" })));
+  const adminDb = verifiedLearner("admin-learner", "admin@example.com");
+  await assertFails(setDoc(doc(adminDb, "profiles/admin-learner"),
+    profile("admin-learner", "admin@example.com", { role: "administrator" })));
+  const instructorDb = verifiedLearner("instructor-learner", "instructor@example.com");
+  await assertFails(setDoc(doc(instructorDb, "profiles/instructor-learner"),
+    profile("instructor-learner", "instructor@example.com", { role: "instructor" })));
+  const activeDb = verifiedLearner("active-learner", "active@example.com");
+  await assertFails(setDoc(doc(activeDb, "profiles/active-learner"),
+    profile("active-learner", "active@example.com", { status: "active" })));
 });
 
 test("learner can update display name but cannot change trusted profile fields", async () => {
