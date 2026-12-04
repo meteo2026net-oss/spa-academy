@@ -329,3 +329,11 @@ The project owner approved **Firebase as the primary backend** and a **world-lan
 - Added `docs/FIREBASE_EMULATOR_WORKFLOW.md` with the local startup sequence, policy implementation gates, and security boundaries.
 - This prepares local rule validation but does not itself run the Firebase Emulator Suite or establish production rules. The current rules intentionally deny all client reads and writes.
 - No real Firebase project is connected, no mobile Firebase configuration has been generated, and no client cloud feature is claimed as active.
+
+
+## Follow-up update — 2026-12-04 (authentication domain boundary)
+
+- Added a provider-neutral `AuthSession` model with validated UID, email, verification state, optional display name, and value equality.
+- Added stable provider-neutral authentication failure categories and an `AuthRepository` interface for account creation, sign-in, password reset, email verification, sign-out, and auth-state observation.
+- Added unit tests and documented Firebase adapter security requirements, credential-handling restrictions, and the current unconnected state.
+- No Firebase Auth SDK adapter, authentication UI, live Firebase project, or email delivery is claimed by this contract.
