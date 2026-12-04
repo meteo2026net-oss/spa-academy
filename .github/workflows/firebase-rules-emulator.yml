@@ -1,0 +1,52 @@
+name: Firebase rules emulator tests
+
+on:
+  pull_request:
+    paths:
+      - "firestore.rules"
+      - "storage.rules"
+      - "firebase.json"
+      - "test/firebase-rules/**"
+      - ".github/workflows/firebase-rules-emulator.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firebase-rules-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  firebase-rules:
+    name: Firestore and Storage rules
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Firebase test tools
+        run: |
+          npm install --no-save --no-audit --no-fund \
+            firebase@11.10.0 \
+            @firebase/rules-unit-testing@4.0.1 \
+            firebase-tools@14.12.0
+
+      - name: Run rules against Firebase emulators
+        run: |
+          npx firebase emulators:exec \
+            --project demo-spa-academy \
+            --only firestore,storage \
+            "node --test test/firebase-rules/*.test.mjs"
