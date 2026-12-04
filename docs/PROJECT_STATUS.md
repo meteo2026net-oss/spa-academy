@@ -355,3 +355,12 @@ The project owner approved **Firebase as the primary backend** and a **world-lan
 - The repository preserves the first completion timestamp, ignores malformed timestamps when reading activity, and rejects blank course/lesson identifiers.
 - Added unit tests for persistence, course isolation, timestamp retention, malformed dates, and identifier validation.
 - This remains device-local storage. No account identity, Firebase adapter, or cross-device synchronization is implemented by this change.
+
+
+## Follow-up update — 2026-12-04 (Firebase Auth adapter implementation)
+
+- Added a Firebase Authentication adapter implementing the provider-neutral repository contract for email/password registration, sign-in, password reset, email verification, sign-out, and auth-state observation.
+- Registration sends an email verification message; provider errors are mapped to stable app-level categories without displaying raw provider details.
+- Added tests for provider error-code mapping and documented initialization, verified-email, and server-authorization requirements.
+- Added `firebase_auth: ^7.1.0`, requiring Dart 3.12 or newer.
+- The adapter is not yet initialized from the Flutter app entry point. A live Firebase project, FlutterFire-generated app options, connected authentication screens, and end-to-end authentication tests remain pending.
