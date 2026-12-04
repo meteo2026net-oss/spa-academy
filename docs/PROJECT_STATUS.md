@@ -197,3 +197,17 @@ Do not describe this project as production-ready until backend persistence, auth
 - The review-again test used a text finder for an action label that was not reliably discoverable after the reveal interaction. Added a stable widget key to the review-again action and updated the test to tap that key.
 - The expanded-vocabulary test incorrectly expected a later word (such as “Goodbye”) to be displayed immediately after selecting a topic, even though the screen intentionally shows one flashcard at a time. Replaced that UI assumption with direct assertions against the 24-word vocabulary catalogue and its topic membership.
 - A fresh CI run must pass all widget tests and complete the Android debug APK build before an APK can be offered.
+
+
+## Approved architecture decisions — 2026-12-04
+
+The project owner approved **Firebase as the primary backend** and a **world-language-ready architecture**. The implementation plan must not use Supabase as the primary backend.
+
+- Flutter remains the only active product client; Kotlin/Compose remains a legacy prototype.
+- Planned Firebase services: Authentication, Cloud Firestore, Cloud Storage, Cloud Functions, App Check, Cloud Messaging, and Remote Config. Select and configure each service when its milestone begins.
+- Gemini is the selected AI family for tutoring and curriculum assistance. Use supported Firebase AI capabilities or trusted backend workflows; never expose privileged secrets in the mobile client.
+- Language support means an extensible BCP 47-based localization/content model for languages worldwide, with staged rollout and per-language verification of translations, fonts, TTS, STT, and pronunciation feedback. It does not mean every language is already fully available.
+- Roadmap now includes language, programming, accounting, and AI academies; Gemini-assisted voice/vocabulary practice; and a PDF/DOCX curriculum importer with OCR where needed, source-page traceability, human review, and versioned publishing.
+- Google Drive/Telegram support-team uploads remain a planned integration; credentials must be stored securely in trusted backend configuration and access limited by role.
+- No production Firebase connection is claimed yet. The Flutter app still needs owner-controlled Firebase project registration/configuration, authentication, Firestore rules, storage rules, trusted functions, App Check, data migration, and real-device/CI verification.
+- Detailed architecture, security principles, data domains, phases, and release gates are recorded in [ARCHITECTURE_DECISIONS.md](ARCHITECTURE_DECISIONS.md).
