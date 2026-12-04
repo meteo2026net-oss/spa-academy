@@ -11,13 +11,21 @@ void main() {
   });
 
   testWidgets('shows English curriculum choices and saves Oxford selection', (tester) async {
+    await tester.view.setPhysicalSize(const Size(800, 1000));
+    await tester.view.setDevicePixelRatio(1);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
     await tester.pumpWidget(const MaterialApp(home: CurriculumSelectionScreen()));
     await tester.pumpAndSettle();
 
     expect(find.text('Outcomes'), findsOneWidget);
     expect(find.text('Oxford'), findsOneWidget);
 
-    await tester.tap(find.byKey(const ValueKey('select-curriculum-en-oxford')));
+    final chooseOxford = find.byKey(const ValueKey('select-curriculum-en-oxford'));
+    await tester.ensureVisible(chooseOxford);
+    await tester.pumpAndSettle();
+    await tester.tap(chooseOxford);
     await tester.pumpAndSettle();
 
     final preferences = await SharedPreferences.getInstance();
