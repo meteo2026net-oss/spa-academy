@@ -338,3 +338,11 @@ The project owner approved **Firebase as the primary backend** and a **world-lan
 - Added emulator tests for owner-only profile reads, verified-email registration, email mismatch/unverified rejection, staff-role and active-status self-promotion rejection, safe display-name updates, immutable identity/privilege fields, and deletion/cross-user denial.
 - Firebase Storage remains deny-all. Staff role assignment and account activation must be implemented through trusted server administration, not client writes.
 - This is a security-rules milestone only; it does not connect the Flutter client to a live Firebase project or implement Firebase Authentication UI.
+
+
+## Follow-up update — 2026-12-04 (authentication domain boundary)
+
+- Added a provider-neutral `AuthSession` model with validated UID, email verification state, optional display name, and value equality.
+- Added stable `AuthFailureCode` categories and an `AuthRepository` interface for account creation, sign-in, password reset, verification email, sign-out, and auth-state observation.
+- Added unit tests and documented Firebase adapter security requirements, credential-handling restrictions, and the current unconnected state.
+- No Firebase Auth SDK adapter, authentication UI, live Firebase project, or email delivery is claimed by this contract.
