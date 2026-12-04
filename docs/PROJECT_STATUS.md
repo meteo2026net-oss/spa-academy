@@ -239,3 +239,13 @@ The project owner approved **Firebase as the primary backend** and a **world-lan
 - Added widget tests for English selection persistence, Turkish catalog filtering, and restoring a saved Turkish selection.
 - This selection is currently local to the device and is not synchronized through Firebase. The catalog entries remain metadata placeholders: no publisher textbook files, selected editions, licenses, or lesson content are bundled.
 - The new UI/tests have been committed to main. CI status for this latest batch has not yet been returned/verified, so analysis, widget tests, and APK build remain unconfirmed.
+
+
+## Follow-up update — 2026-12-04 (curriculum selection regression)
+
+- Added an owner-selectable curriculum screen to the Flutter app for English (Outcomes, Oxford, custom) and Turkish (İstanbul, custom). The selected curriculum ID is saved locally and restored when the screen is reopened.
+- Added BCP 47 language-tag normalization tests, including regional variants such as `en-GB` and `TR-tr`.
+- Fixed a widget-test viewport issue: the Oxford selection action is below the initial test viewport, so the test now uses a larger viewport and scrolls the control into view before tapping.
+- Commit `192c9c4c9c5701fa9c800e7b79a24283ac7089a0` contains the latest test correction. Flutter workflow run [47235582867](https://github.com/meteo2026net-oss/spa-academy/actions/runs/47235582867) is the active verification for analysis, widget tests, and Android debug APK build.
+- The curriculum selector is still device-local metadata only. It does not yet import PDF/DOCX files, publish lessons, or synchronize selections through Firebase.
+- Release status remains **not production-ready**: Firebase project/configuration, authenticated accounts and server-side authorization, approved learning content, media/import pipelines, Gemini integration, Drive/Telegram server integration, final application ID, owner-managed signing, and real-device/store checks remain outstanding.
