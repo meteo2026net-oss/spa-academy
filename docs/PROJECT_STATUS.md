@@ -329,3 +329,12 @@ The project owner approved **Firebase as the primary backend** and a **world-lan
 - Added `docs/FIREBASE_EMULATOR_WORKFLOW.md` with the local startup sequence, policy implementation gates, and security boundaries.
 - This prepares local rule validation but does not itself run the Firebase Emulator Suite or establish production rules. The current rules intentionally deny all client reads and writes.
 - No real Firebase project is connected, no mobile Firebase configuration has been generated, and no client cloud feature is claimed as active.
+
+
+## Follow-up update — 2026-12-04 (local learning progress repository)
+
+- Extracted SharedPreferences progress persistence from lesson and dashboard widgets into `LocalLearningProgressStore`.
+- Lesson completion and dashboard statistics now use the same storage boundary for course-scoped completed lesson IDs and completion timestamps.
+- The repository preserves the first completion timestamp, ignores malformed timestamps when reading activity, and rejects blank course/lesson identifiers.
+- Added unit tests for persistence, course isolation, timestamp retention, malformed dates, and identifier validation.
+- This remains device-local storage. No account identity, Firebase adapter, or cross-device synchronization is implemented by this change.
