@@ -22,6 +22,9 @@ void main() {
 
     test('language matching is case-insensitive and unknown languages are empty', () {
       expect(CurriculumCatalog.forLanguage('EN'), hasLength(3));
+      expect(CurriculumCatalog.forLanguage('en-GB'), hasLength(3));
+      expect(CurriculumCatalog.forLanguage('TR-tr'), hasLength(2));
+      expect(CurriculumCatalog.forLanguage('  '), isEmpty);
       expect(CurriculumCatalog.forLanguage('xx'), isEmpty);
     });
 
