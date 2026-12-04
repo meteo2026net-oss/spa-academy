@@ -245,15 +245,21 @@ class _AccountingLessonScreenState extends State<AccountingLessonScreen> {
                   const Text('تحقق من فهمك', style: TextStyle(color: _accountingNavy, fontSize: 16, fontWeight: FontWeight.w900)),
                   const SizedBox(height: 8),
                   Text(lesson.question, style: const TextStyle(height: 1.5, fontWeight: FontWeight.w700)),
-                  for (var i = 0; i < lesson.options.length; i++)
-                    RadioListTile<int>(
-                      key: ValueKey('accounting-option-$i'),
-                      value: i,
-                      groupValue: _selected,
-                      contentPadding: EdgeInsets.zero,
-                      onChanged: _checked ? null : (value) => setState(() => _selected = value),
-                      title: Text(lesson.options[i], style: const TextStyle(fontSize: 13)),
+                  RadioGroup<int>(
+                    groupValue: _selected,
+                    onChanged: _checked ? null : (value) => setState(() => _selected = value),
+                    child: Column(
+                      children: [
+                        for (var i = 0; i < lesson.options.length; i++)
+                          RadioListTile<int>(
+                            key: ValueKey('accounting-option-$i'),
+                            value: i,
+                            contentPadding: EdgeInsets.zero,
+                            title: Text(lesson.options[i], style: const TextStyle(fontSize: 13)),
+                          ),
+                      ],
                     ),
+                  ),
                   if (_checked)
                     Container(
                       key: const ValueKey('accounting-feedback'),
