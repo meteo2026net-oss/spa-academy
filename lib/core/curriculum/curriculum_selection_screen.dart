@@ -17,6 +17,7 @@ class _CurriculumSelectionScreenState extends State<CurriculumSelectionScreen> {
   String _language = 'en';
   String? _selectedId;
   bool _loading = true;
+  bool _saving = false;
 
   @override
   void initState() {
@@ -44,11 +45,17 @@ class _CurriculumSelectionScreenState extends State<CurriculumSelectionScreen> {
   }
 
   Future<void> _select(CurriculumOption option) async {
-    setState(() => _selectedId = option.id);
+    if (_saving || _selectedId == option.id) return;
+    setState(() => _saving = true);
     try {
       final preferences = await SharedPreferences.getInstance();
-      await preferences.setString('spa_academy_curriculum_selection', option.id);
+      final saved = await preferences.setString(
+        'spa_academy_curriculum_selection',
+        option.id,
+      );
       if (!mounted) return;
+      if (!saved) throw StateError('Curriculum selection was not persisted');
+      setState(() => _selectedId = option.id);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('تم حفظ اختيار ' + option.title + ' على هذا الجهاز'),
@@ -60,6 +67,8 @@ class _CurriculumSelectionScreenState extends State<CurriculumSelectionScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('تعذر حفظ الاختيار على هذا الجهاز')),
       );
+    } finally {
+      if (mounted) setState(() => _saving = false);
     }
   }
 
@@ -243,8 +252,14 @@ class _CurriculumSelectionScreenState extends State<CurriculumSelectionScreen> {
             width: double.infinity,
             child: OutlinedButton(
               key: ValueKey('select-curriculum-' + option.id),
-              onPressed: selected ? null : () => _select(option),
-              child: Text(selected ? 'المنهج المختار' : 'اختيار هذا المنهج'),
+              onPressed: selected || _saving ? null : () => _select(option),
+              child: Text(
+                _saving && !selected
+                    ? 'جارٍ الحفظ...'
+                    : selected
+                        ? 'المنهج المختار'
+                        : 'اختيار هذا المنهج',
+              ),
             ),
           ),
         ],
