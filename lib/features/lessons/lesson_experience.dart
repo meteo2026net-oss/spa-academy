@@ -1,7 +1,7 @@
 // ignore_for_file: deprecated_member_use, prefer_interpolation_to_compose_strings
 
 import 'package:material_ui/material_ui.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import '../../core/progress/local_learning_progress_store.dart';
 
 const _navy = Color(0xFF17385F), _blue = Color(0xFF3978F6), _ink = Color(0xFF17243A), _muted = Color(0xFF8792A5);
 
@@ -27,7 +27,7 @@ class _CourseLessonsScreenState extends State<CourseLessonsScreen> {
   final Set<String> completed = {};
   bool _isLoading = true;
 
-  String get _progressStorageKey => 'spa_academy_completed_${widget.courseId}';
+  final LocalLearningProgressStore _progressStore = const LocalLearningProgressStore();
 
   @override
   void initState() {
@@ -37,8 +37,7 @@ class _CourseLessonsScreenState extends State<CourseLessonsScreen> {
 
   Future<void> _loadProgress() async {
     try {
-      final preferences = await SharedPreferences.getInstance();
-      final saved = preferences.getStringList(_progressStorageKey) ?? const [];
+      final saved = await _progressStore.loadCompletedLessonIds(widget.courseId);
       if (mounted) setState(() => completed.addAll(saved));
     } catch (_) {
       // Keep the in-memory experience available if local storage is unavailable.
@@ -49,12 +48,7 @@ class _CourseLessonsScreenState extends State<CourseLessonsScreen> {
 
   Future<void> _saveProgress(String lessonKey) async {
     try {
-      final preferences = await SharedPreferences.getInstance();
-      await preferences.setStringList(_progressStorageKey, completed.toList());
-      final timestampKey = 'spa_academy_completed_at_${widget.courseId}_$lessonKey';
-      if (!preferences.containsKey(timestampKey)) {
-        await preferences.setString(timestampKey, DateTime.now().toIso8601String());
-      }
+      await _progressStore.completeLesson(widget.courseId, lessonKey);
     } catch (_) {
       // A storage issue must not block lesson completion in the current session.
     }
