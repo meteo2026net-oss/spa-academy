@@ -221,3 +221,11 @@ The project owner approved **Firebase as the primary backend** and a **world-lan
 - Added `docs/CURRICULUM_SELECTION_AND_IMPORT.md` defining the future Firestore model, PDF/DOCX import flow, source-page traceability, human review, versioning, and rights checks.
 - These entries are catalog choices only: no publisher content is bundled, no specific edition is selected, and no license is implied. The catalog is not yet connected to a selection UI or Firestore.
 - Next: validate the new tests in CI, then build the curriculum selection UI and connect it after Firebase project configuration is available.
+
+
+## Follow-up update — 2026-12-04 (Firebase Flutter onboarding and security baseline)
+
+- Added `docs/FIREBASE_FLUTTER_SETUP.md` with the owner-controlled Firebase project registration and FlutterFire configuration sequence, plugin-by-milestone plan, security requirements, and explicit configuration blocker.
+- Added `firestore.rules` and `storage.rules` with deny-by-default starter policies. These are safe baselines, not completed production authorization policies; collection-specific and upload policies must be implemented and emulator-tested before any client Firebase feature is enabled.
+- The Flutter client is not yet connected to a real Firebase project. The owner must select/register the project and app platforms and generate `lib/firebase_options.dart` with FlutterFire CLI. No project identifiers or credentials have been fabricated.
+- The curriculum catalog model and tests were committed, but the associated CI run (47234187764) was cancelled during rapid consecutive pushes. A successful test/build run has not yet been verified for this batch.
