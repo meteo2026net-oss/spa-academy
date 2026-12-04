@@ -58,7 +58,7 @@ class _CurriculumSelectionScreenState extends State<CurriculumSelectionScreen> {
       setState(() => _selectedId = option.id);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('تم حفظ اختيار ' + option.title + ' على هذا الجهاز'),
+          content: Text('تم حفظ اختيار ${option.title} على هذا الجهاز'),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -174,7 +174,7 @@ class _CurriculumSelectionScreenState extends State<CurriculumSelectionScreen> {
   Widget _languageChip(String value, String label) {
     final selected = _language == value;
     return ChoiceChip(
-      key: ValueKey('curriculum-language-' + value),
+      key: ValueKey('curriculum-language-$value'),
       label: Text(label),
       selected: selected,
       onSelected: (_) => setState(() => _language = value),
@@ -194,7 +194,7 @@ class _CurriculumSelectionScreenState extends State<CurriculumSelectionScreen> {
       CurriculumReadiness.notConfigured => 'لم تتم إضافة المحتوى بعد',
     };
     return Container(
-      key: ValueKey('curriculum-card-' + option.id),
+      key: ValueKey('curriculum-card-${option.id}'),
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(15),
       decoration: BoxDecoration(
@@ -251,7 +251,7 @@ class _CurriculumSelectionScreenState extends State<CurriculumSelectionScreen> {
           SizedBox(
             width: double.infinity,
             child: OutlinedButton(
-              key: ValueKey('select-curriculum-' + option.id),
+              key: ValueKey('select-curriculum-${option.id}'),
               onPressed: selected || _saving ? null : () => _select(option),
               child: Text(
                 _saving && !selected
