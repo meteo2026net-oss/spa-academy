@@ -14,9 +14,7 @@ class LearningProgressRecord {
     required Map<String, DateTime> completedAt,
     required this.updatedAt,
     this.schemaVersion = 1,
-  })  : completedLessonIds = List.unmodifiable(
-          LinkedHashSet<String>.from(completedLessonIds),
-        ),
+  })  : completedLessonIds = List.unmodifiable(completedLessonIds),
         completedAt = Map.unmodifiable(completedAt) {
     validate();
   }
