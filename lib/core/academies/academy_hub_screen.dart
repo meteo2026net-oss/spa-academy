@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../curriculum/curriculum_selection_screen.dart';
+import '../programming/programming_academy_screen.dart';
 import 'academy_catalog.dart';
 
 const _academyNavy = Color(0xFF17385F);
@@ -45,7 +46,7 @@ class AcademyHubScreen extends StatelessWidget {
                   ),
                   SizedBox(height: 7),
                   Text(
-                    'مسارات تعليمية مستقلة ضمن منصة واحدة. تتوفر حالياً معاينة أولية لأكاديمية اللغات، وتُجهّز بقية الأكاديميات على مراحل.',
+                    'ابدأ بمسار اللغات أو أساسيات البرمجة. وستُضاف مسارات المحاسبة والذكاء الاصطناعي تدريجياً.',
                     style: TextStyle(color: Color(0xFFD9E9FF), height: 1.5),
                   ),
                 ],
@@ -138,11 +139,12 @@ class _AcademyCard extends StatelessWidget {
               key: ValueKey('open-academy-${academy.id}'),
               tooltip: 'فتح الأكاديمية',
               onPressed: () {
+                final screen = academy.id == 'programming'
+                    ? const ProgrammingAcademyScreen()
+                    : const CurriculumSelectionScreen();
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (_) => const CurriculumSelectionScreen(),
-                  ),
+                  MaterialPageRoute(builder: (_) => screen),
                 );
               },
               icon: const Icon(Icons.chevron_left_rounded),

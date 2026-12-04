@@ -5,23 +5,17 @@ void main() {
   test('catalog contains the four approved academy domains', () {
     expect(
       AcademyCatalog.options.map((academy) => academy.id).toList(),
-      [
-        'languages',
-        'programming',
-        'accounting',
-        'artificial-intelligence',
-      ],
+      ['languages', 'programming', 'accounting', 'artificial-intelligence'],
     );
   });
 
-  test('only the language academy is marked as an available preview', () {
+  test('languages and programming have working preview routes', () {
     expect(
       AcademyCatalog.options
-          .where((academy) =>
-              academy.availability == AcademyAvailability.previewAvailable)
+          .where((academy) => academy.availability == AcademyAvailability.previewAvailable)
           .map((academy) => academy.id)
           .toList(),
-      ['languages'],
+      ['languages', 'programming'],
     );
   });
 

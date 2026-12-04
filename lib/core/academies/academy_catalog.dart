@@ -28,8 +28,8 @@ class AcademyCatalog {
     AcademyOption(
       id: 'programming',
       title: 'أكاديمية البرمجة',
-      subtitle: 'أساسيات البرمجة وتطوير التطبيقات والويب وقواعد البيانات.',
-      availability: AcademyAvailability.planned,
+      subtitle: 'مسار تأسيسي تفاعلي في التفكير البرمجي والمفاهيم الأساسية.',
+      availability: AcademyAvailability.previewAvailable,
     ),
     AcademyOption(
       id: 'accounting',
