@@ -91,3 +91,8 @@ See [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) for the tracked status and 
 SPA Academy is designed to let the owner choose curricula independently by language rather than locking the product to one publisher. The current typed catalog includes metadata choices for English Outcomes, Oxford (exact series/edition to be selected later), and custom English curricula; Turkish İstanbul and custom Turkish curricula are also represented. These are selection placeholders only: textbook files are not included, no edition has been selected, and rights must be verified before importing or distributing any publisher material.
 
 See [Curriculum selection and import](docs/CURRICULUM_SELECTION_AND_IMPORT.md). The catalog model is in `lib/core/curriculum/curriculum_catalog.dart`.
+
+
+## Firebase setup and security baseline
+
+The canonical Flutter client still requires owner-controlled Firebase project registration and FlutterFire configuration. Follow [docs/FIREBASE_FLUTTER_SETUP.md](docs/FIREBASE_FLUTTER_SETUP.md). The repository contains deny-by-default starter policies in `firestore.rules` and `storage.rules`; these are not production access rules and must be expanded and emulator-tested before Firebase features are enabled.
