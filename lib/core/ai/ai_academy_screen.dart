@@ -118,7 +118,9 @@ class _AiAcademyScreenState extends State<AiAcademyScreen> {
   Future<void> _loadProgress() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      _completed.addAll(prefs.getStringList(_aiProgressKey) ?? const []);
+      final savedIds = prefs.getStringList(_aiProgressKey) ?? const <String>[];
+      final validIds = aiAcademyLessons.map((lesson) => lesson.id).toSet();
+      _completed.addAll(savedIds.where(validIds.contains));
     } catch (_) {
       // Lessons remain available if local storage is unavailable.
     } finally {
